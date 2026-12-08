@@ -18,18 +18,19 @@ type Placed = Point & {
 function resolve(
   pts: { code: string; name: string; salary: number; x: number; ox: number; oy: number }[],
   r: number,
-  showLabels: boolean,
+  labeled: Set<string>,
   bounds: { minX: number; maxX: number; minY: number; maxY: number },
 ): Placed[] {
   const gap = 7;
   const fontW = 6.4; // approx px per char at 12px
-  // Compact (mobile) has no labels: keep vertical boxes short so all flags fit,
-  // but add a little horizontal breathing room between bare flags.
-  const padX = showLabels ? 0 : 5;
-  const halfH = r + (showLabels ? 7 : 3);
   const n = pts.map((p) => {
+    const hasLabel = labeled.has(p.code);
+    // Labeled points reserve room for their name; bare flags just get a little
+    // horizontal breathing room so dense clusters stay legible.
+    const padX = hasLabel ? 0 : 5;
+    const halfH = r + (hasLabel ? 7 : 3);
     const labelRight = p.ox < (bounds.minX + bounds.maxX) / 2 + 20;
-    const labelW = showLabels ? p.name.length * fontW + 6 : 0;
+    const labelW = hasLabel ? p.name.length * fontW + 6 : 0;
     // box relative to center: flag radius both sides + label on one side
     const extendRight = (labelRight ? r + gap + labelW : r) + padX;
     const extendLeft = (labelRight ? r : r + gap + labelW) + padX;
@@ -136,16 +137,37 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
   const yTicks = [0, maxSalary / 2, maxSalary];
   const ease = "cubic-bezier(0.34, 1.4, 0.5, 1)";
 
+  // Featured countries get a permanent label + highlight; everything else is a
+  // clean flag that reveals its name on hover/tap. Keeps a dense map readable.
+  const { featured, bestCode } = useMemo(() => {
+    if (compact || points.length === 0)
+      return { featured: new Set<string>(), bestCode: "" };
+    const sMax = Math.max(...points.map((p) => p.salary));
+    const sMin = Math.min(...points.map((p) => p.salary));
+    const xMax = Math.max(...points.map((p) => p.x));
+    const xMin = Math.min(...points.map((p) => p.x));
+    const nz = (a: number, b: number, v: number) => (b > a ? (v - a) / (b - a) : 0);
+    const top = points.reduce((a, b) => (b.salary > a.salary ? b : a));
+    const low = points.reduce((a, b) => (b.salary < a.salary ? b : a));
+    const hiQ = points.reduce((a, b) => (b.x > a.x ? b : a));
+    const score = (p: Point) => nz(sMin, sMax, p.salary) + nz(xMin, xMax, p.x);
+    const best = points.reduce((a, b) => (score(b) > score(a) ? b : a));
+    return {
+      featured: new Set([top.code, low.code, hiQ.code, best.code]),
+      bestCode: best.code,
+    };
+  }, [points, compact]);
+
   const placed = useMemo(
     () =>
       resolve(
         points.map((p) => ({ ...p, ox: x(p.x), oy: y(p.salary) })),
         r,
-        !compact,
+        featured,
         { minX: m.left, maxX: m.left + iw, minY: m.top + r, maxY: m.top + ih - r },
       ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [points, w, h, r, compact, maxSalary],
+    [points, w, h, r, compact, maxSalary, featured],
   );
   const hovered = placed.find((p) => p.code === hover) ?? null;
 
@@ -205,7 +227,10 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
           const cx = p.px;
           const cy = p.py;
           const isHover = hover === p.code;
-          const rr = isHover ? r + 3 : r;
+          const isFeatured = featured.has(p.code);
+          const isBest = p.code === bestCode;
+          const showLabel = !compact && (isFeatured || isHover);
+          const rr = isHover ? r + 3 : isFeatured ? r + 1 : r;
           const labelRight = p.labelRight;
           const delay = entered ? 0 : 0.1 + i * 0.03;
           const cid = `clip-${p.code}`;
@@ -228,6 +253,13 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
               <clipPath id={cid}>
                 <circle r={rr} />
               </clipPath>
+              {/* pulsing halo on the best overall country */}
+              {isBest && !isHover && (
+                <>
+                  <circle r={rr + 3} className="scatter-pulse" fill="none" stroke="#34e3b0" strokeWidth={2} />
+                  <circle r={rr + 3} fill="#34e3b0" opacity={0.12} filter="url(#softGlow)" />
+                </>
+              )}
               {isHover && <circle r={rr + 7} fill="#34e3b0" opacity={0.2} filter="url(#softGlow)" />}
               <image
                 href={flagUrl(p.code)}
@@ -242,19 +274,19 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
               <circle
                 r={rr}
                 fill="none"
-                stroke={isHover ? "#34e3b0" : "rgba(255,255,255,0.35)"}
-                strokeWidth={isHover ? 2.5 : 1.5}
+                stroke={isHover || isBest ? "#34e3b0" : isFeatured ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.35)"}
+                strokeWidth={isHover ? 2.5 : isFeatured ? 2 : 1.5}
                 style={{ transition: "all 0.18s ease" }}
               />
-              {!compact && (
+              {showLabel && (
                 <text
                   x={labelRight ? rr + 7 : -rr - 7}
                   y={4}
                   textAnchor={labelRight ? "start" : "end"}
                   fontSize={12.5}
-                  fontWeight={isHover ? 700 : 500}
-                  fill={isHover ? "#eafff8" : "var(--text)"}
-                  opacity={isHover ? 1 : 0.9}
+                  fontWeight={isHover || isFeatured ? 700 : 500}
+                  fill={isHover ? "#eafff8" : isBest ? "#34e3b0" : "var(--text)"}
+                  opacity={1}
                   style={{ pointerEvents: "none", paintOrder: "stroke" }}
                   stroke="var(--bg)"
                   strokeWidth={3.5}
