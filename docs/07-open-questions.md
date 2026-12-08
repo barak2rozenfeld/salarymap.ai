@@ -11,8 +11,16 @@
 ## הוכרע (8 Dec 2026) ✅
 - **היקף MVP:** מתחילים מגרף ה-hero יחיד — מקצוע אחד + נתוני דוגמה, כדי לראות את ה-WOW.
 - **נתונים:** מתחילים עם **"Illustrative data"**, מחברים מקורות אמיתיים בהמשך.
-- **סטאק:** **Next.js + Tailwind + visx/D3 + Vercel** — אושר.
-- **מקצוע/מיתוג ראשוני:** המשתמש רוצה מקצוע/מיתוג ספציפי — ממתין לפירוט.
+- **סטאק:** **Next.js + Tailwind + Vercel** — אושר. (גרפים → Apache ECharts לפי הסטאק המעודכן.)
+- **מקצוע פתיחה:** Software Engineer. פלטת צבעים מה-doc.
+
+## הוכרע (מחקר מקורות, 8 Dec 2026) ✅ — ראה [DATA_SOURCES.md](./DATA_SOURCES.md)
+- **מקורות שכר:** ILOSTAT (גלובלי, לפי מקצוע, CC BY 4.0) + BLS OEWS (ארה"ב, public domain).
+- **יוקר מחיה:** World Bank Price Level Index + ICP PPP (CC BY 4.0). **Numbeo נפסל** (אוסר פרסום מחדש).
+- **איכות חיים:** UNDP HDI (CC BY 3.0 IGO). (OECD Better Life Index — נמנעים, מסחרי דורש אישור.)
+- **מטבע:** Frankfurter (ECB, חינם, מסחרי מותר).
+- **מונטיזציה:** **Google AdSense ל-MVP** (היחיד בלי סף תנועה; תוכניתנו עומדת בכללי התוכן שלו).
+  שכבת הפרסום תישאר אגנוסטית כדי לשדרג בעתיד ל-Journey/Mediavine/Raptive (RPM גבוה) בלי כתיבה מחדש.
 
 ## צריך החלטה ❓
 

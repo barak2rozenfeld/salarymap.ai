@@ -26,8 +26,8 @@ Owners: ARCH, RES(Research), DE(Data Eng), FE(Frontend), SEO, MON, DEVOPS, QA
 | DE-4 | Atomic promote + preserve-last-valid on failure | DE | DE-1 | Failed validation keeps prior data; promote only on pass | ⬜ |
 | FE-5 | Config-driven viz engine (`lib/viz` ChartSpec→option) | FE | FE-1 | One engine renders scatter; user picks dimension/axes | ⬜ |
 | FE-6 | Shareable URL (spec in URL) + OG preview image | FE | FE-5,SEO-1 | Share link reproduces chart; OG image renders | ⬜ |
-| RES-1 | Source research → `docs/DATA_SOURCES.md` | RES | — | ≥1 licensed source per metric | ⬜ |
-| DE-3 | First real source adapter (post-RES-1) | DE | RES-1,DE-1 | Real data for 1 metric validated | 🔒 |
+| RES-1 | Source research → `docs/DATA_SOURCES.md` | RES | — | ≥1 licensed source per metric | ✅ |
+| DE-3 | Source adapters: ILOSTAT (salary), World Bank (PPP/price), UNDP HDI, BLS OEWS, Frankfurter (FX) | DE | RES-1,DE-1 | Real data per metric, validated, cited in `meta` | ⬜ |
 
 ### i18n foundation (do before page proliferation — see docs/I18N.md)
 | ID | Task | Owner | Deps | Acceptance | Status |
