@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  /* Palette from docs/03-design.md */
+  --bg: #0b0e14; /* near-black navy */
+  --surface: #12161f; /* cards / panels */
+  --surface-2: #161c28;
+  --border: #212939;
+  --text: #e8ecf2;
+  --text-muted: #8a94a6;
+  --accent: #34e3b0; /* mint-teal — the ".ai" */
+  --accent-dim: #1f7f66;
+  --dot: #9fb3c8;
+
+  /* quadrant tints */
+  --quad-good: rgba(52, 227, 176, 0.06);
+  --quad-bad: rgba(227, 92, 92, 0.06);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-dot: var(--dot);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* subtle radial glow, like dots on a dark map */
+  background-image: radial-gradient(
+      900px 600px at 78% 8%,
+      rgba(52, 227, 176, 0.05),
+      transparent 60%
+    ),
+    radial-gradient(700px 500px at 10% 90%, rgba(80, 120, 200, 0.05), transparent 60%);
+  background-attachment: fixed;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* thin, elegant scrollbars for dropdown lists */
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
