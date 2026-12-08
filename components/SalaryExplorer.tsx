@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Dropdown from "./Dropdown";
 import ScatterChart from "./ScatterChart";
 import SalaryBars from "./SalaryBars";
+import InsightSummary from "./InsightSummary";
 import AdSlot from "./AdSlot";
 import {
   METRICS,
@@ -82,6 +83,8 @@ export default function SalaryExplorer() {
       </header>
 
       {view === "map" ? <ScatterChart points={points} metric={metric} /> : <SalaryBars points={ranking} />}
+
+      <InsightSummary occupation={occ.label} points={points} metric={metric} />
 
       {/* controls */}
       <div className={`mt-7 grid grid-cols-1 gap-3 ${view === "map" ? "sm:grid-cols-2" : ""}`}>

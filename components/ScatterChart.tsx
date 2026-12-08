@@ -5,42 +5,76 @@ import { scaleLinear } from "d3-scale";
 import { AnimatePresence, motion } from "framer-motion";
 import { flagUrl, type Metric, type Point } from "@/lib/data";
 
-type Placed = Point & { px: number; py: number };
+type Placed = Point & {
+  px: number;
+  py: number;
+  labelRight: boolean;
+  hw: number; // half-width of flag+label box (for layout)
+};
 
-// Resolve overlaps: push apart flags closer than the min distance, while gently
-// pulling each back toward its true data position. Keeps meaning + readability.
+// Label-aware overlap resolver. Each node is an axis-aligned box covering its
+// flag AND its country-name label; boxes are pushed apart (least-penetration
+// axis) while gently anchored to the true data position, so names never collide.
 function resolve(
   pts: { code: string; name: string; salary: number; x: number; ox: number; oy: number }[],
   r: number,
+  showLabels: boolean,
   bounds: { minX: number; maxX: number; minY: number; maxY: number },
 ): Placed[] {
-  const min = 2 * r + 4;
-  const n = pts.map((p) => ({ ...p, px: p.ox, py: p.oy }));
-  for (let it = 0; it < 80; it++) {
+  const gap = 7;
+  const fontW = 6.4; // approx px per char at 12px
+  const halfH = r + 9;
+  const n = pts.map((p) => {
+    const labelRight = p.ox < (bounds.minX + bounds.maxX) / 2 + 20;
+    const labelW = showLabels ? p.name.length * fontW + 6 : 0;
+    // box relative to center: flag radius both sides + label on one side
+    const extendRight = labelRight ? r + gap + labelW : r;
+    const extendLeft = labelRight ? r : r + gap + labelW;
+    return { ...p, px: p.ox, py: p.oy, labelRight, extendLeft, extendRight, halfH };
+  });
+
+  const cx = (p: (typeof n)[number]) => p.px + (p.extendRight - p.extendLeft) / 2;
+  const hw = (p: (typeof n)[number]) => (p.extendLeft + p.extendRight) / 2;
+
+  for (let it = 0; it < 120; it++) {
     for (let i = 0; i < n.length; i++) {
       for (let j = i + 1; j < n.length; j++) {
-        const dx = n[j].px - n[i].px;
-        const dy = n[j].py - n[i].py;
-        const d = Math.hypot(dx, dy) || 0.01;
-        if (d < min) {
-          const push = (min - d) / 2;
-          const ux = dx / d;
-          const uy = dy / d;
-          n[i].px -= ux * push;
-          n[i].py -= uy * push;
-          n[j].px += ux * push;
-          n[j].py += uy * push;
+        const a = n[i];
+        const b = n[j];
+        const dx = cx(b) - cx(a);
+        const dy = b.py - a.py;
+        const ox = hw(a) + hw(b) - Math.abs(dx);
+        const oy = a.halfH + b.halfH - Math.abs(dy);
+        if (ox > 0 && oy > 0) {
+          if (ox < oy) {
+            const s = (ox / 2) * (dx >= 0 ? 1 : -1);
+            a.px -= s;
+            b.px += s;
+          } else {
+            const s = (oy / 2) * (dy >= 0 ? 1 : -1);
+            a.py -= s;
+            b.py += s;
+          }
         }
       }
     }
     for (const p of n) {
-      p.px += (p.ox - p.px) * 0.03; // weak anchor to true position
-      p.py += (p.oy - p.py) * 0.03;
-      p.px = Math.max(bounds.minX, Math.min(bounds.maxX, p.px));
+      p.px += (p.ox - p.px) * 0.025;
+      p.py += (p.oy - p.py) * 0.025;
+      p.px = Math.max(bounds.minX + p.extendLeft, Math.min(bounds.maxX - p.extendRight, p.px));
       p.py = Math.max(bounds.minY, Math.min(bounds.maxY, p.py));
     }
   }
-  return n.map(({ ox: _ox, oy: _oy, ...rest }) => rest);
+  return n.map((p) => ({
+    code: p.code,
+    name: p.name,
+    salary: p.salary,
+    x: p.x,
+    px: p.px,
+    py: p.py,
+    labelRight: p.labelRight,
+    hw: hw(p),
+  }));
 }
 
 function niceMax(v: number) {
@@ -92,10 +126,11 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
       resolve(
         points.map((p) => ({ ...p, ox: x(p.x), oy: y(p.salary) })),
         r,
-        { minX: m.left + r, maxX: m.left + iw - r, minY: m.top + r, maxY: m.top + ih - r },
+        !compact,
+        { minX: m.left, maxX: m.left + iw, minY: m.top + r, maxY: m.top + ih - r },
       ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [points, w, h, r, maxSalary],
+    [points, w, h, r, compact, maxSalary],
   );
   const hovered = placed.find((p) => p.code === hover) ?? null;
 
@@ -148,7 +183,7 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
           const cy = p.py;
           const isHover = hover === p.code;
           const rr = isHover ? r + 3 : r;
-          const labelRight = cx < m.left + iw * 0.7;
+          const labelRight = p.labelRight;
           const delay = entered ? 0 : 0.1 + i * 0.03;
           const cid = `clip-${p.code}`;
           return (
@@ -188,17 +223,18 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
                 strokeWidth={isHover ? 2.5 : 1.5}
                 style={{ transition: "all 0.18s ease" }}
               />
-              {isHover && (
+              {!compact && (
                 <text
-                  x={labelRight ? rr + 8 : -rr - 8}
+                  x={labelRight ? rr + 7 : -rr - 7}
                   y={4}
                   textAnchor={labelRight ? "start" : "end"}
-                  fontSize={13}
-                  fontWeight={700}
-                  fill="var(--text)"
+                  fontSize={12.5}
+                  fontWeight={isHover ? 700 : 500}
+                  fill={isHover ? "#eafff8" : "var(--text)"}
+                  opacity={isHover ? 1 : 0.9}
                   style={{ pointerEvents: "none", paintOrder: "stroke" }}
                   stroke="var(--bg)"
-                  strokeWidth={3}
+                  strokeWidth={3.5}
                 >
                   {p.name}
                 </text>

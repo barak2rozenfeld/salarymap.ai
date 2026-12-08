@@ -1,4 +1,5 @@
 import SalaryExplorer from "@/components/SalaryExplorer";
+import Sources from "@/components/Sources";
 
 export default function Home() {
   return (
@@ -24,6 +25,8 @@ export default function Home() {
       </div>
 
       <SalaryExplorer />
+
+      <Sources />
 
       <footer className="mt-8 px-1 text-center text-xs text-text-muted">
         Illustrative data for demonstration · Real sources coming soon ·{" "}
