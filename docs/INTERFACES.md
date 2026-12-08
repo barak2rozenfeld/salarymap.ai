@@ -58,6 +58,20 @@ buildJsonLd(input): object        // Dataset / FAQPage / Table
 // app/sitemap.ts, app/robots.ts   — generated from getOccupations()/getCountries()
 ```
 
+## i18n — Frontend + SEO (see `docs/I18N.md`)
+```ts
+// lib/i18n/config.ts
+locales: readonly string[]; defaultLocale: string; rtlLocales: readonly string[]
+localeLabels: Record<string,string>; localePrefix: "always"; localeDetection: false
+isRtl(locale): boolean; dirFor(locale): "rtl"|"ltr"
+// messages/<locale>.json — namespaced keys: nav, hero, controls, metrics, chart,
+//   footer, seo. English is the fallback; missing keys fall back to en.
+// Pages live under app/[locale]/**; params: { locale: string }.
+// Selection state (independent): { locale, country, currency } — currency default USD.
+// SEO helpers emit hreflang alternates for every locale + x-default (/en) +
+//   self-referencing canonical; sitemap includes per-locale alternates.
+```
+
 ## Python pipeline output — Data Engineering
 Writes files exactly per `docs/DATA_SCHEMA.md`. Provides `scripts/validate.py`
 returning non-zero on any schema violation (used by CI).

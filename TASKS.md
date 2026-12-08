@@ -26,12 +26,20 @@ Owners: ARCH, RES(Research), DE(Data Eng), FE(Frontend), SEO, MON, DEVOPS, QA
 | RES-1 | Source research → `docs/DATA_SOURCES.md` | RES | — | ≥1 licensed source per metric | ⬜ |
 | DE-3 | First real source adapter (post-RES-1) | DE | RES-1,DE-1 | Real data for 1 metric validated | 🔒 |
 
+### i18n foundation (do before page proliferation — see docs/I18N.md)
+| ID | Task | Owner | Deps | Acceptance | Status |
+|----|------|-------|------|------------|--------|
+| I18N-1 | Install next-intl; `i18n/routing.ts`,`request.ts`,`middleware.ts` from `lib/i18n/config.ts` | FE | P-6 | `/en`,`/he` resolve; `/`→308 `/en`; no Accept-Language redirect | ⬜ |
+| I18N-2 | Move routes under `app/[locale]`; `<html lang dir>` per locale; Tailwind logical props | FE | I18N-1 | en (LTR) + he (RTL) render correctly | ⬜ |
+| I18N-3 | Wire UI strings to `messages/*.json` (en, he) | FE | I18N-2 | No hardcoded UI copy; en fallback works | ⬜ |
+| I18N-4 | Language picker (switch keeps country/currency) | FE | I18N-2 | Switch locale preserves other state | ⬜ |
+
 ## Milestone 3 — Business fit (SEO ∥ MON)
 | ID | Task | Owner | Deps | Acceptance | Status |
 |----|------|-------|------|------------|--------|
-| SEO-1 | Route scheme + dynamic pages | SEO | FE-3 | salary/compare/cost routes build | ⬜ |
-| SEO-2 | Metadata + JSON-LD + OG images | SEO | SEO-1 | Unique meta; rich-results valid | ⬜ |
-| SEO-3 | sitemap.xml + robots.txt | SEO | SEO-1 | Valid sitemap from data | ⬜ |
+| SEO-1 | Locale-aware route scheme + dynamic pages | SEO | FE-3,I18N-2 | `/<locale>/salary|compare|cost` build | ⬜ |
+| SEO-2 | Localized metadata + JSON-LD + OG + hreflang/x-default/canonical | SEO | SEO-1 | Per-locale meta; hreflang cluster valid | ⬜ |
+| SEO-3 | Multilingual sitemap(s) + robots.txt | SEO | SEO-1 | Sitemap lists all locales w/ alternates | ⬜ |
 | MON-1 | Config-driven ad slots + AdSlot | MON | FE-3 | Slots render, fixed height, CLS~0 | ⬜ |
 | MON-2 | AdSense + GA4 + consent (config-gated) | MON | MON-1 | Load only w/ IDs; consent works | ⬜ |
 
@@ -50,11 +58,13 @@ Owners: ARCH, RES(Research), DE(Data Eng), FE(Frontend), SEO, MON, DEVOPS, QA
 - M4: OPS-1 can start once M2 lands; QA runs before OPS-3.
 
 ## MVP Release Criteria
-- [ ] Hero `/salary/<occupation>` builds statically for all seeded occupations.
+- [ ] Hero `/<locale>/salary/<occupation>` builds statically (en + he at minimum).
 - [ ] Scatter chart in **ECharts**: animated transitions, tooltip, mobile-clean.
+- [ ] i18n: `/en` + `/he` render (LTR + RTL); language picker; en fallback; `/`→/en.
 - [ ] Data served from `data/*.json` via typed readers; validator passes.
-- [ ] Each page: unique title/meta, H1 question, summary, data table, JSON-LD.
-- [ ] sitemap.xml + robots.txt generated; internal links present.
-- [ ] Ad slots present (config-gated) with zero CLS; GA4 wired (stub ok).
+- [ ] Each page: localized title/meta/H1/summary/table; hreflang + x-default +
+      self-referencing canonical; JSON-LD.
+- [ ] Multilingual sitemap + robots.txt; internal links present; no forced redirects.
+- [ ] Ad slots present (config-gated) with zero CLS; GA4 wired (lang+country params).
 - [ ] Lighthouse Performance + SEO green; WCAG AA basics; no client secrets.
-- [ ] CI green; deployable to Vercel.
+- [ ] CI green; deployable to Vercel. Adding a language = config + file (verified).

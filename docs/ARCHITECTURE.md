@@ -35,16 +35,26 @@ a swap of the render layer).
 
 ## Directory structure (target)
 ```
-app/            Next.js routes (hero, /salary, /compare, /cost-of-living, sitemap)
-components/     EChart wrapper, selectors, chips, ads, tables, layout
-lib/            types.ts, data.ts, seo/, ads.config.ts
+app/[locale]/   Locale-scoped routes (hero, salary, compare, cost-of-living)
+app/            sitemap.ts, robots.ts, root redirect / → /en
+components/     EChart wrapper, selectors, chips, ads, tables, layout, lang picker
+lib/            types.ts, data.ts, seo/, ads.config.ts, i18n/config.ts
+i18n/           routing.ts, request.ts (next-intl wiring)
+messages/       en.json, he.json, de.json, ...  (static translations; add a lang here)
 data/           occupations.json, countries.json, salaries/, indices/, sample.json
 scripts/        Python pipeline (fetch/normalize/validate)
 tests/          QA tests
 .github/workflows/  ci.yml, update-data.yml
-docs/           PRD, ARCHITECTURE, DATA_SCHEMA, INTERFACES, sources, 00..07
+docs/           PRD, ARCHITECTURE, DATA_SCHEMA, INTERFACES, I18N, sources, 00..07
 .cursor/        rules/ + agents/
+middleware.ts   next-intl locale prefixing (localeDetection off — crawl-safe)
 ```
+
+## Internationalization
+Single domain with **language subdirectories** (`/en/`, `/he/`, …) via Next.js App
+Router + **next-intl**. Data/components/charts are shared and language-agnostic;
+only `messages/<locale>.json` differ. Supports 30+ languages via config + file,
+no extra infra/DNS/deploys. Full spec in `docs/I18N.md`.
 
 ## Environments & config
 - Env (Vercel + `.env.example`): `NEXT_PUBLIC_ADSENSE_CLIENT`,

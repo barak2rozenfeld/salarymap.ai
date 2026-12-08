@@ -1,0 +1,35 @@
+{
+  "nav": {
+    "brand": "SalaryMap",
+    "menu": "תפריט"
+  },
+  "hero": {
+    "titleBefore": "איפה כדאי ל",
+    "titleAfter": " לחיות?",
+    "subtitle": "שכר מול {metric} · נתונים להמחשה"
+  },
+  "controls": {
+    "compareBy": "השוואה לפי",
+    "occupation": "מקצוע",
+    "explore": "חקרו מקצועות נוספים"
+  },
+  "metrics": {
+    "quality-of-life": "איכות חיים",
+    "cost-of-living": "יוקר מחיה",
+    "take-home": "כוח קנייה אמיתי"
+  },
+  "chart": {
+    "salary": "שכר",
+    "advertisement": "פרסומת"
+  },
+  "footer": {
+    "note": "נתונים להמחשה בלבד · מקורות אמיתיים בקרוב",
+    "updated": "עודכן {date}"
+  },
+  "seo": {
+    "homeTitle": "SalaryMap.ai — ויזואליזציה של שכר בעולם",
+    "homeDescription": "חקרו שכר לפי מקצוע ומדינה באמצעות גרפים אינטראקטיביים.",
+    "salaryTitle": "שכר {occupation} ברחבי העולם",
+    "salaryDescription": "היכן {occupation} מרוויח הכי הרבה — ואיפה באמת כדאי לחיות?"
+  }
+}

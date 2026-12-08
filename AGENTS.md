@@ -48,4 +48,5 @@ Acceptance criteria in `TASKS.md` met · typecheck/lint pass · targeted tests p
 
 ## Key docs
 `docs/PRD.md` · `docs/ARCHITECTURE.md` · `docs/DATA_SCHEMA.md` ·
-`docs/INTERFACES.md` · `TASKS.md` · existing `docs/00..07` (vision → open questions).
+`docs/INTERFACES.md` · `docs/I18N.md` (multilingual) · `TASKS.md` ·
+existing `docs/00..07` (vision → open questions).

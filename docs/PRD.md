@@ -30,6 +30,11 @@ Primary device: **mobile**. Primary language: **English**.
 - FR6 Each profession/country/comparison = its own indexable page (unique URL).
 - FR7 Text summary + data table + sources + last-updated on every page.
 - FR8 Configurable ad slots above/below content; GA4; consent.
+- FR9 **Multilingual**: language subdirectories (`/en/`, `/he/`, …), next-intl,
+  English default, RTL+LTR, 30+ languages via config + translation file. Each
+  localized page is its own indexable URL with hreflang + x-default + canonical.
+- FR10 Language, country, and currency are **independent** selections (not derived
+  from each other). Spec: `docs/I18N.md`.
 
 ## 6. Data requirements
 Occupations, countries, salaries (median/range/by experience), cost-of-living &

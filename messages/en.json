@@ -1,0 +1,35 @@
+{
+  "nav": {
+    "brand": "SalaryMap",
+    "menu": "Menu"
+  },
+  "hero": {
+    "titleBefore": "Where should a ",
+    "titleAfter": " live?",
+    "subtitle": "Salary vs. {metric} · Illustrative data"
+  },
+  "controls": {
+    "compareBy": "Compare by",
+    "occupation": "Occupation",
+    "explore": "Explore other professions"
+  },
+  "metrics": {
+    "quality-of-life": "Quality of life",
+    "cost-of-living": "Cost of living",
+    "take-home": "Real spending power"
+  },
+  "chart": {
+    "salary": "Salary",
+    "advertisement": "ADVERTISEMENT"
+  },
+  "footer": {
+    "note": "Illustrative data for demonstration · Real sources coming soon",
+    "updated": "Updated {date}"
+  },
+  "seo": {
+    "homeTitle": "SalaryMap.ai — Visualizing the World's Salaries",
+    "homeDescription": "Explore salaries by profession and country through interactive charts.",
+    "salaryTitle": "{occupation} Salary Around the World",
+    "salaryDescription": "Where does a {occupation} earn the most — and where is it actually worth living?"
+  }
+}

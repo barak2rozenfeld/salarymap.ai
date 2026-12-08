@@ -26,6 +26,13 @@ state, chatbots, or heavy UI libraries.
   internal links, JSON-LD. Reserve ad slot heights (zero CLS).
 - Python scripts are deterministic and idempotent; write to `data/`.
 
+## Internationalization
+- Locale subdirectories (`/en/`, `/he/`, …) via next-intl; routes under `app/[locale]`.
+- Add a language ONLY via `lib/i18n/config.ts` + `messages/<locale>.json`.
+- Use Tailwind logical properties (`ms/me/ps/pe`, `text-start`) for RTL+LTR.
+- No runtime/paid translation. English is the fallback locale.
+- Keep language, country, and currency as independent state.
+
 ## Source of truth
 `AGENTS.md`, `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SCHEMA.md`,
 `docs/INTERFACES.md`, and `TASKS.md`. Update `TASKS.md` as work progresses.
