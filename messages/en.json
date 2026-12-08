@@ -22,6 +22,38 @@
     "salary": "Salary",
     "advertisement": "ADVERTISEMENT"
   },
+  "categories": {
+    "Technology": "Technology",
+    "Healthcare": "Healthcare",
+    "Engineering": "Engineering",
+    "Business": "Business",
+    "Finance": "Finance",
+    "Science": "Science",
+    "Legal": "Legal",
+    "Education": "Education",
+    "Creative": "Creative",
+    "Trades": "Trades",
+    "Transport": "Transport",
+    "Hospitality": "Hospitality",
+    "Public Service": "Public Service"
+  },
+  "insight": {
+    "topBottom": "A {occupation} earns the most in {topCountry} ({topSalary}) and the least in {bottomCountry} ({bottomSalary}) — a {spread}× gap across these {count} countries, with an illustrative average of {avg}.",
+    "balance": "Balancing pay with {metric}, {bestCountry} stands out as a strong overall choice."
+  },
+  "sources": {
+    "heading": "Sources & methodology",
+    "intro": "The figures shown here are currently illustrative placeholders used to build the experience. The live site will draw on the public, commercially licensed datasets below. Salaries are normalized to gross annual USD; cost-of-living and quality-of-life are indices (0–100). Each published page will cite its exact source and the date it was last updated.",
+    "items": {
+      "ilostat": { "name": "ILOSTAT — International Labour Organization", "use": "Salaries by occupation & country", "license": "CC BY 4.0" },
+      "bls": { "name": "U.S. Bureau of Labor Statistics (OEWS)", "use": "US salaries & percentiles", "license": "Public domain" },
+      "oecd": { "name": "OECD", "use": "Average wages, taxes, working hours", "license": "OECD Terms (commercial OK)" },
+      "eurostat": { "name": "Eurostat", "use": "EU earnings & price levels", "license": "CC BY 4.0 (EU data)" },
+      "worldbank": { "name": "World Bank — ICP / Price Level Index", "use": "Cost of living & PPP", "license": "CC BY 4.0" },
+      "undp": { "name": "UNDP — Human Development Reports", "use": "Quality of life (HDI)", "license": "CC BY 3.0 IGO" },
+      "frankfurter": { "name": "Frankfurter (European Central Bank)", "use": "Currency conversion", "license": "Free, commercial OK" }
+    }
+  },
   "footer": {
     "note": "Illustrative data for demonstration · Real sources coming soon",
     "updated": "Updated {date}"

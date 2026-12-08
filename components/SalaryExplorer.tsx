@@ -56,10 +56,15 @@ export default function SalaryExplorer() {
               </>
             )}
           </h1>
-          <p className="mt-1 text-sm text-text-muted">
-            {view === "map"
-              ? `Salary vs. ${metric.label} · Illustrative data`
-              : "Gross annual salary, USD · Illustrative data"}
+          <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-text-muted">
+            <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs font-medium text-accent">
+              {occ.category}
+            </span>
+            <span>
+              {view === "map"
+                ? `Salary vs. ${metric.label} · Illustrative data`
+                : "Gross annual salary, USD · Illustrative data"}
+            </span>
           </p>
         </div>
 
@@ -99,7 +104,7 @@ export default function SalaryExplorer() {
         <Dropdown
           caption="Occupation"
           value={occId}
-          options={OCCUPATIONS}
+          options={OCCUPATIONS.map((o) => ({ id: o.id, label: o.label, group: o.category }))}
           onChange={setOccId}
           searchable
         />

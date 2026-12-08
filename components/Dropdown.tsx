@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-export type Option = { id: string; label: string };
+export type Option = { id: string; label: string; group?: string };
 
 export default function Dropdown({
   caption,
@@ -25,6 +25,19 @@ export default function Dropdown({
   const filtered = query
     ? options.filter((o) => o.label.toLowerCase().includes(query.toLowerCase()))
     : options;
+
+  // Preserve insertion order of groups; `null` key = ungrouped.
+  const grouped: { group: string | null; items: Option[] }[] = [];
+  for (const o of filtered) {
+    const key = o.group ?? null;
+    let bucket = grouped.find((g) => g.group === key);
+    if (!bucket) {
+      bucket = { group: key, items: [] };
+      grouped.push(bucket);
+    }
+    bucket.items.push(o);
+  }
+  const showHeaders = options.some((o) => o.group);
 
   useEffect(() => {
     function onDoc(e: MouseEvent) {
@@ -91,39 +104,48 @@ export default function Dropdown({
                 className="mb-1.5 w-full rounded-xl border border-border bg-bg/60 px-3 py-2 text-sm text-text outline-none placeholder:text-text-muted focus:border-accent/50"
               />
             )}
-            <div className="scroll-thin max-h-60 overflow-auto">
-            {filtered.map((o) => {
-              const active = o.id === value;
-              return (
-                <li key={o.id} role="option" aria-selected={active}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onChange(o.id);
-                      setOpen(false);
-                    }}
-                    className={`flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-left text-sm transition-colors ${
-                      active
-                        ? "bg-accent/15 text-accent"
-                        : "text-text hover:bg-white/5"
-                    }`}
-                  >
-                    {o.label}
-                    {active && (
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M5 13l4 4L19 7"
-                          stroke="currentColor"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    )}
-                  </button>
-                </li>
-              );
-            })}
+            <div className="scroll-thin max-h-72 overflow-auto">
+            {grouped.map((g) => (
+              <div key={g.group ?? "_"}>
+                {showHeaders && g.group && (
+                  <div className="sticky top-0 z-10 bg-surface-2 px-4 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-text-muted/80">
+                    {g.group}
+                  </div>
+                )}
+                {g.items.map((o) => {
+                  const active = o.id === value;
+                  return (
+                    <li key={o.id} role="option" aria-selected={active}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onChange(o.id);
+                          setOpen(false);
+                        }}
+                        className={`flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-left text-sm transition-colors ${
+                          active
+                            ? "bg-accent/15 text-accent"
+                            : "text-text hover:bg-white/5"
+                        }`}
+                      >
+                        {o.label}
+                        {active && (
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path
+                              d="M5 13l4 4L19 7"
+                              stroke="currentColor"
+                              strokeWidth="2.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
+              </div>
+            ))}
             {filtered.length === 0 && (
               <li className="px-4 py-3 text-sm text-text-muted">No matches</li>
             )}

@@ -45,34 +45,102 @@ export const COUNTRIES: Country[] = [
   { code: "PT", name: "Portugal", qualityOfLife: 30, costOfLiving: 48, salaryFactor: 0.34 },
 ];
 
+/** Display order for category groups in the picker (popular groups first). */
+export const CATEGORY_ORDER = [
+  "Technology",
+  "Healthcare",
+  "Engineering",
+  "Business",
+  "Finance",
+  "Science",
+  "Legal",
+  "Education",
+  "Creative",
+  "Trades",
+  "Transport",
+  "Hospitality",
+  "Public Service",
+] as const;
+
 // Popular first. Add a profession by appending one line.
 export const OCCUPATIONS: Occupation[] = [
+  // ── Technology ──
   { id: "software-engineer", label: "Software Engineer", category: "Technology", baseUsd: 135000 },
-  { id: "doctor", label: "Doctor", category: "Healthcare", baseUsd: 240000 },
-  { id: "nurse", label: "Nurse", category: "Healthcare", baseUsd: 86000 },
-  { id: "teacher", label: "Teacher", category: "Education", baseUsd: 58000 },
   { id: "data-scientist", label: "Data Scientist", category: "Technology", baseUsd: 140000 },
-  { id: "product-manager", label: "Product Manager", category: "Business", baseUsd: 150000 },
-  { id: "lawyer", label: "Lawyer", category: "Legal", baseUsd: 150000 },
-  { id: "accountant", label: "Accountant", category: "Business", baseUsd: 78000 },
+  { id: "web-developer", label: "Web Developer", category: "Technology", baseUsd: 95000 },
+  { id: "devops-engineer", label: "DevOps Engineer", category: "Technology", baseUsd: 130000 },
+  { id: "cybersecurity-analyst", label: "Cybersecurity Analyst", category: "Technology", baseUsd: 120000 },
+  { id: "ux-designer", label: "UX Designer", category: "Technology", baseUsd: 105000 },
+  { id: "qa-engineer", label: "QA Engineer", category: "Technology", baseUsd: 92000 },
+  { id: "it-support", label: "IT Support Specialist", category: "Technology", baseUsd: 60000 },
+  // ── Healthcare ──
+  { id: "doctor", label: "Doctor", category: "Healthcare", baseUsd: 240000 },
+  { id: "surgeon", label: "Surgeon", category: "Healthcare", baseUsd: 320000 },
+  { id: "nurse", label: "Nurse", category: "Healthcare", baseUsd: 86000 },
+  { id: "dentist", label: "Dentist", category: "Healthcare", baseUsd: 180000 },
+  { id: "pharmacist", label: "Pharmacist", category: "Healthcare", baseUsd: 130000 },
+  { id: "veterinarian", label: "Veterinarian", category: "Healthcare", baseUsd: 110000 },
+  { id: "physiotherapist", label: "Physiotherapist", category: "Healthcare", baseUsd: 85000 },
+  { id: "psychologist", label: "Psychologist", category: "Healthcare", baseUsd: 95000 },
+  // ── Engineering ──
   { id: "mechanical-engineer", label: "Mechanical Engineer", category: "Engineering", baseUsd: 98000 },
   { id: "civil-engineer", label: "Civil Engineer", category: "Engineering", baseUsd: 92000 },
   { id: "electrical-engineer", label: "Electrical Engineer", category: "Engineering", baseUsd: 105000 },
   { id: "architect", label: "Architect", category: "Engineering", baseUsd: 95000 },
-  { id: "web-developer", label: "Web Developer", category: "Technology", baseUsd: 95000 },
-  { id: "financial-analyst", label: "Financial Analyst", category: "Business", baseUsd: 95000 },
+  { id: "aerospace-engineer", label: "Aerospace Engineer", category: "Engineering", baseUsd: 118000 },
+  { id: "chemical-engineer", label: "Chemical Engineer", category: "Engineering", baseUsd: 108000 },
+  // ── Business ──
+  { id: "product-manager", label: "Product Manager", category: "Business", baseUsd: 150000 },
   { id: "marketing-manager", label: "Marketing Manager", category: "Business", baseUsd: 110000 },
   { id: "sales-manager", label: "Sales Manager", category: "Business", baseUsd: 120000 },
-  { id: "dentist", label: "Dentist", category: "Healthcare", baseUsd: 180000 },
-  { id: "pharmacist", label: "Pharmacist", category: "Healthcare", baseUsd: 130000 },
-  { id: "pilot", label: "Airline Pilot", category: "Transport", baseUsd: 160000 },
+  { id: "hr-manager", label: "HR Manager", category: "Business", baseUsd: 100000 },
+  { id: "business-analyst", label: "Business Analyst", category: "Business", baseUsd: 95000 },
+  { id: "management-consultant", label: "Management Consultant", category: "Business", baseUsd: 145000 },
+  // ── Finance ──
+  { id: "accountant", label: "Accountant", category: "Finance", baseUsd: 78000 },
+  { id: "financial-analyst", label: "Financial Analyst", category: "Finance", baseUsd: 95000 },
+  { id: "investment-banker", label: "Investment Banker", category: "Finance", baseUsd: 200000 },
+  { id: "actuary", label: "Actuary", category: "Finance", baseUsd: 125000 },
+  { id: "economist", label: "Economist", category: "Finance", baseUsd: 115000 },
+  // ── Science ──
+  { id: "research-scientist", label: "Research Scientist", category: "Science", baseUsd: 100000 },
+  { id: "biologist", label: "Biologist", category: "Science", baseUsd: 82000 },
+  { id: "chemist", label: "Chemist", category: "Science", baseUsd: 85000 },
+  // ── Legal ──
+  { id: "lawyer", label: "Lawyer", category: "Legal", baseUsd: 150000 },
+  { id: "paralegal", label: "Paralegal", category: "Legal", baseUsd: 60000 },
+  // ── Education ──
+  { id: "teacher", label: "Teacher", category: "Education", baseUsd: 58000 },
+  { id: "professor", label: "University Professor", category: "Education", baseUsd: 105000 },
+  // ── Creative ──
   { id: "graphic-designer", label: "Graphic Designer", category: "Creative", baseUsd: 60000 },
-  { id: "chef", label: "Chef", category: "Hospitality", baseUsd: 55000 },
+  { id: "photographer", label: "Photographer", category: "Creative", baseUsd: 52000 },
+  { id: "journalist", label: "Journalist", category: "Creative", baseUsd: 58000 },
+  // ── Trades ──
   { id: "electrician", label: "Electrician", category: "Trades", baseUsd: 62000 },
   { id: "plumber", label: "Plumber", category: "Trades", baseUsd: 60000 },
-  { id: "police-officer", label: "Police Officer", category: "Public Service", baseUsd: 65000 },
+  { id: "carpenter", label: "Carpenter", category: "Trades", baseUsd: 56000 },
+  { id: "welder", label: "Welder", category: "Trades", baseUsd: 58000 },
+  // ── Transport ──
+  { id: "pilot", label: "Airline Pilot", category: "Transport", baseUsd: 160000 },
   { id: "truck-driver", label: "Truck Driver", category: "Transport", baseUsd: 55000 },
+  { id: "flight-attendant", label: "Flight Attendant", category: "Transport", baseUsd: 50000 },
+  // ── Hospitality ──
+  { id: "chef", label: "Chef", category: "Hospitality", baseUsd: 55000 },
+  { id: "hotel-manager", label: "Hotel Manager", category: "Hospitality", baseUsd: 70000 },
+  // ── Public Service ──
+  { id: "police-officer", label: "Police Officer", category: "Public Service", baseUsd: 65000 },
+  { id: "firefighter", label: "Firefighter", category: "Public Service", baseUsd: 60000 },
+  { id: "social-worker", label: "Social Worker", category: "Public Service", baseUsd: 55000 },
 ];
+
+/** Occupations grouped by category in display order (for grouped pickers). */
+export function occupationsByCategory(): { category: string; items: Occupation[] }[] {
+  return CATEGORY_ORDER.map((category) => ({
+    category,
+    items: OCCUPATIONS.filter((o) => o.category === category),
+  })).filter((g) => g.items.length > 0);
+}
 
 export function salaryFor(occupationId: string, country: Country): number {
   const occ = OCCUPATIONS.find((o) => o.id === occupationId);

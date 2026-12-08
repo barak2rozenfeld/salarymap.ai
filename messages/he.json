@@ -22,6 +22,38 @@
     "salary": "שכר",
     "advertisement": "פרסומת"
   },
+  "categories": {
+    "Technology": "טכנולוגיה",
+    "Healthcare": "בריאות",
+    "Engineering": "הנדסה",
+    "Business": "עסקים",
+    "Finance": "פיננסים",
+    "Science": "מדע",
+    "Legal": "משפטים",
+    "Education": "חינוך",
+    "Creative": "יצירה ועיצוב",
+    "Trades": "מקצועות הדרכה",
+    "Transport": "תחבורה",
+    "Hospitality": "אירוח",
+    "Public Service": "שירות ציבורי"
+  },
+  "insight": {
+    "topBottom": "{occupation} מרוויח הכי הרבה ב{topCountry} ({topSalary}) והכי מעט ב{bottomCountry} ({bottomSalary}) — פער של פי {spread} בין {count} המדינות, עם ממוצע להמחשה של {avg}.",
+    "balance": "בשקלול שכר מול {metric}, {bestCountry} בולטת כבחירה כוללת חזקה."
+  },
+  "sources": {
+    "heading": "מקורות ומתודולוגיה",
+    "intro": "המספרים המוצגים כאן הם כרגע נתוני המחשה זמניים לבניית החוויה. האתר החי יתבסס על מאגרי הנתונים הציבוריים והמורשים מסחרית שלהלן. השכר מנורמל לשכר שנתי ברוטו בדולר; יוקר המחיה ואיכות החיים הם אינדקסים (0–100). כל עמוד שיפורסם יציין את המקור המדויק שלו ואת תאריך העדכון האחרון.",
+    "items": {
+      "ilostat": { "name": "ILOSTAT — ארגון העבודה הבינלאומי", "use": "שכר לפי מקצוע ומדינה", "license": "CC BY 4.0" },
+      "bls": { "name": "הלשכה האמריקאית לסטטיסטיקת עבודה (OEWS)", "use": "שכר ואחוזונים בארה\"ב", "license": "נחלת הכלל" },
+      "oecd": { "name": "OECD", "use": "שכר ממוצע, מסים ושעות עבודה", "license": "תנאי OECD (מסחרי מותר)" },
+      "eurostat": { "name": "Eurostat", "use": "שכר ורמות מחירים באיחוד האירופי", "license": "CC BY 4.0 (נתוני האיחוד)" },
+      "worldbank": { "name": "הבנק העולמי — ICP / מדד רמת מחירים", "use": "יוקר מחיה ו-PPP", "license": "CC BY 4.0" },
+      "undp": { "name": "UNDP — דוחות הפיתוח האנושי", "use": "איכות חיים (HDI)", "license": "CC BY 3.0 IGO" },
+      "frankfurter": { "name": "Frankfurter (הבנק המרכזי האירופי)", "use": "המרת מטבעות", "license": "חינמי, מסחרי מותר" }
+    }
+  },
   "footer": {
     "note": "נתונים להמחשה בלבד · מקורות אמיתיים בקרוב",
     "updated": "עודכן {date}"
