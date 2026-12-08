@@ -27,6 +27,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body>
+        <div className="aurora" aria-hidden>
+          <span className="a1" />
+          <span className="a2" />
+          <span className="a3" />
+        </div>
+        <div className="grid-overlay" aria-hidden />
         <LocaleProvider>{children}</LocaleProvider>
       </body>
     </html>

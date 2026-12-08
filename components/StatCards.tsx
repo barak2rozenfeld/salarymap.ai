@@ -4,6 +4,21 @@ import { motion } from "framer-motion";
 import { flagUrl, formatUsd, type KeyStats } from "@/lib/data";
 import { useI18n } from "./LocaleProvider";
 
+const ICONS: Record<string, React.ReactNode> = {
+  highest: (
+    <path d="M4 18L10 12l4 4 6-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  ),
+  bestValue: (
+    <path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5L12 3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+  ),
+  average: (
+    <path d="M4 15c3 0 3-6 6-6s3 6 6 6 3-6 4-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+  ),
+  lowest: (
+    <path d="M4 6l6 6 4-4 6 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  ),
+};
+
 export default function StatCards({ stats }: { stats: KeyStats | null }) {
   const { t } = useI18n();
   if (!stats) return null;
@@ -23,22 +38,32 @@ export default function StatCards({ stats }: { stats: KeyStats | null }) {
   ];
 
   return (
-    <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+    <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
       {cards.map((c, i) => (
         <motion.div
           key={c.key}
-          initial={{ opacity: 0, y: 8 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, delay: i * 0.05 }}
-          className={`rounded-2xl border p-3 ${
-            c.accent ? "border-accent/40 bg-accent/10" : "border-border bg-surface/60"
+          transition={{ duration: 0.35, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+          className={`lift group relative overflow-hidden rounded-2xl border p-3 sm:p-3.5 ${
+            c.accent
+              ? "border-accent/50 bg-accent/10 shadow-[0_0_0_1px_rgba(52,227,176,0.25),0_8px_30px_-8px_rgba(52,227,176,0.45)]"
+              : "border-border bg-surface/70 hover:border-accent/35 hover:shadow-[0_10px_30px_-12px_rgba(0,0,0,0.8)]"
           }`}
         >
-          <div className="text-[10px] uppercase tracking-[0.14em] text-text-muted">{c.label}</div>
-          <div className={`mt-1 text-lg font-bold tabular sm:text-xl ${c.accent ? "text-accent" : "text-text"}`}>
+          {/* glow sweep on hover */}
+          <span className="pointer-events-none absolute -inset-px rounded-2xl bg-gradient-to-br from-accent/0 via-accent/0 to-accent/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <div className="relative flex items-center justify-between">
+            <span className="text-[10px] uppercase tracking-[0.14em] text-text-muted">{c.label}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+              className={c.accent ? "text-accent" : "text-text-muted group-hover:text-accent"} aria-hidden>
+              {ICONS[c.key]}
+            </svg>
+          </div>
+          <div className={`relative mt-1 text-lg font-bold tabular sm:text-xl ${c.accent ? "text-accent" : "text-text"}`}>
             {c.value}
           </div>
-          <div className="mt-1 flex items-center gap-1.5 text-xs text-text-muted">
+          <div className="relative mt-1 flex items-center gap-1.5 text-xs text-text-muted">
             {c.row ? (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}

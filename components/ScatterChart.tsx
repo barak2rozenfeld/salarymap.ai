@@ -23,13 +23,16 @@ function resolve(
 ): Placed[] {
   const gap = 7;
   const fontW = 6.4; // approx px per char at 12px
-  const halfH = r + 9;
+  // Compact (mobile) has no labels: keep vertical boxes short so all flags fit,
+  // but add a little horizontal breathing room between bare flags.
+  const padX = showLabels ? 0 : 5;
+  const halfH = r + (showLabels ? 7 : 3);
   const n = pts.map((p) => {
     const labelRight = p.ox < (bounds.minX + bounds.maxX) / 2 + 20;
     const labelW = showLabels ? p.name.length * fontW + 6 : 0;
     // box relative to center: flag radius both sides + label on one side
-    const extendRight = labelRight ? r + gap + labelW : r;
-    const extendLeft = labelRight ? r : r + gap + labelW;
+    const extendRight = (labelRight ? r + gap + labelW : r) + padX;
+    const extendLeft = (labelRight ? r : r + gap + labelW) + padX;
     return { ...p, px: p.ox, py: p.oy, labelRight, extendLeft, extendRight, halfH };
   });
 
@@ -135,7 +138,7 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
   const hovered = placed.find((p) => p.code === hover) ?? null;
 
   return (
-    <div ref={wrapRef} className="relative h-[460px] w-full select-none sm:h-[520px]">
+    <div ref={wrapRef} className="relative h-[500px] w-full select-none sm:h-[540px]">
       <svg width={w} height={h} className="overflow-visible">
         <defs>
           <linearGradient id="quadGood" x1="0" y1="1" x2="1" y2="0">

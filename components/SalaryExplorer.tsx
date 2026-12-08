@@ -39,7 +39,7 @@ export default function SalaryExplorer() {
   const quickPicks = OCCUPATIONS.filter((o) => o.id !== occId).slice(0, 5);
 
   return (
-    <section className="rounded-3xl border border-border bg-surface/60 p-4 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-7">
+    <section className="ring-glow rounded-3xl border border-border bg-surface/50 p-4 shadow-2xl shadow-black/50 backdrop-blur-md sm:p-7">
       <AdSlot className="mb-5" />
 
       {/* title + view toggle */}

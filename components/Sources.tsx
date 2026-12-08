@@ -24,7 +24,7 @@ export default function Sources() {
       </p>
       <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {SOURCES.map((s) => (
-          <li key={s.id} className="rounded-xl border border-border/70 bg-surface/50 px-3 py-2">
+          <li key={s.id} className="lift rounded-xl border border-border/70 bg-surface/50 px-3 py-2 hover:border-accent/35">
             <a href={s.href} target="_blank" rel="noopener noreferrer"
               className="text-sm font-medium text-text transition-colors hover:text-accent">
               {t(`sources.items.${s.id}.name`)}
