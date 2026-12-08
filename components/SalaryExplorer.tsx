@@ -4,76 +4,108 @@ import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import Dropdown from "./Dropdown";
 import ScatterChart from "./ScatterChart";
+import SalaryBars from "./SalaryBars";
 import AdSlot from "./AdSlot";
 import {
   METRICS,
   OCCUPATIONS,
   buildPoints,
+  buildRanking,
   type MetricId,
 } from "@/lib/data";
+
+type View = "map" | "ranking";
 
 export default function SalaryExplorer() {
   const [occId, setOccId] = useState("software-engineer");
   const [metricId, setMetricId] = useState<MetricId>("quality-of-life");
+  const [view, setView] = useState<View>("map");
 
   const occ = OCCUPATIONS.find((o) => o.id === occId)!;
   const metric = METRICS.find((m) => m.id === metricId)!;
   const points = useMemo(() => buildPoints(occId, metric), [occId, metric]);
+  const ranking = useMemo(() => buildRanking(occId), [occId]);
 
-  const quickPicks = OCCUPATIONS.filter((o) => o.id !== occId).slice(0, 4);
+  const quickPicks = OCCUPATIONS.filter((o) => o.id !== occId).slice(0, 5);
 
   return (
-    <section className="rounded-3xl border border-border bg-surface/60 p-5 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-7">
-      {/* top ad */}
-      <AdSlot className="mb-6" />
+    <section className="rounded-3xl border border-border bg-surface/60 p-4 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-7">
+      <AdSlot className="mb-5" />
 
-      {/* title as a human question */}
-      <header className="mb-2 text-right sm:mb-3">
-        <h1 className="text-2xl font-bold leading-tight tracking-tight sm:text-[32px]">
-          <span className="text-text-muted">Where should a </span>
-          <motion.span
-            key={occId}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25 }}
-            className="text-accent"
-          >
-            {occ.label.toLowerCase()}
-          </motion.span>
-          <span className="text-text"> live?</span>
-        </h1>
-        <p className="mt-1 text-sm text-text-muted">
-          Salary vs. {metric.label} · Illustrative data
-        </p>
+      {/* title + view toggle */}
+      <header className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold leading-tight tracking-tight sm:text-[34px]">
+            {view === "map" ? (
+              <>
+                <span className="text-text-muted">Where should a </span>
+                <motion.span key={occId} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25 }} className="gradient-text">
+                  {occ.label.toLowerCase()}
+                </motion.span>
+                <span className="text-text"> live?</span>
+              </>
+            ) : (
+              <>
+                <motion.span key={occId} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25 }} className="gradient-text">
+                  {occ.label}
+                </motion.span>
+                <span className="text-text"> salary by country</span>
+              </>
+            )}
+          </h1>
+          <p className="mt-1 text-sm text-text-muted">
+            {view === "map"
+              ? `Salary vs. ${metric.label} · Illustrative data`
+              : "Gross annual salary, USD · Illustrative data"}
+          </p>
+        </div>
+
+        <div className="flex shrink-0 rounded-full border border-border bg-surface p-1 text-sm">
+          {(["map", "ranking"] as View[]).map((v) => (
+            <button
+              key={v}
+              onClick={() => setView(v)}
+              className={`relative rounded-full px-4 py-1.5 font-medium transition-colors ${
+                view === v ? "text-bg" : "text-text-muted hover:text-text"
+              }`}
+            >
+              {view === v && (
+                <motion.span layoutId="viewpill" className="absolute inset-0 rounded-full bg-accent"
+                  transition={{ type: "spring", stiffness: 350, damping: 30 }} />
+              )}
+              <span className="relative z-10">{v === "map" ? "Salary map" : "Salary only"}</span>
+            </button>
+          ))}
+        </div>
       </header>
 
-      {/* the hero chart */}
-      <ScatterChart points={points} metric={metric} />
+      {view === "map" ? <ScatterChart points={points} metric={metric} /> : <SalaryBars points={ranking} />}
 
       {/* controls */}
-      <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Dropdown
-          caption="Compare by"
-          value={metricId}
-          options={METRICS.map((m) => ({ id: m.id, label: m.label }))}
-          onChange={(id) => setMetricId(id as MetricId)}
-        />
+      <div className={`mt-7 grid grid-cols-1 gap-3 ${view === "map" ? "sm:grid-cols-2" : ""}`}>
+        {view === "map" && (
+          <Dropdown
+            caption="Compare by"
+            value={metricId}
+            options={METRICS.map((m) => ({ id: m.id, label: m.label }))}
+            onChange={(id) => setMetricId(id as MetricId)}
+          />
+        )}
         <Dropdown
           caption="Occupation"
           value={occId}
           options={OCCUPATIONS}
           onChange={setOccId}
+          searchable
         />
       </div>
 
-      {/* bottom ad */}
       <AdSlot className="mt-6" />
 
-      {/* internal links — gold for SEO */}
       <div className="mt-6">
-        <p className="mb-3 text-sm font-medium text-text-muted">
-          Explore other professions
-        </p>
+        <p className="mb-3 text-sm font-medium text-text-muted">Explore other professions</p>
         <div className="flex flex-wrap gap-2.5">
           {quickPicks.map((o) => (
             <button

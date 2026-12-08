@@ -10,15 +10,21 @@ export default function Dropdown({
   value,
   options,
   onChange,
+  searchable = false,
 }: {
   caption: string;
   value: string;
   options: Option[];
   onChange: (id: string) => void;
+  searchable?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
   const ref = useRef<HTMLDivElement>(null);
   const selected = options.find((o) => o.id === value) ?? options[0];
+  const filtered = query
+    ? options.filter((o) => o.label.toLowerCase().includes(query.toLowerCase()))
+    : options;
 
   useEffect(() => {
     function onDoc(e: MouseEvent) {
@@ -27,6 +33,10 @@ export default function Dropdown({
     document.addEventListener("mousedown", onDoc);
     return () => document.removeEventListener("mousedown", onDoc);
   }, []);
+
+  useEffect(() => {
+    if (!open) setQuery("");
+  }, [open]);
 
   return (
     <div ref={ref} className="relative w-full">
@@ -70,9 +80,19 @@ export default function Dropdown({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.16 }}
-            className="scroll-thin absolute z-20 mt-2 max-h-64 w-full overflow-auto rounded-2xl border border-border bg-surface-2 p-1.5 shadow-2xl shadow-black/50"
+            className="absolute z-20 mt-2 w-full rounded-2xl border border-border bg-surface-2 p-1.5 shadow-2xl shadow-black/50"
           >
-            {options.map((o) => {
+            {searchable && (
+              <input
+                autoFocus
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search…"
+                className="mb-1.5 w-full rounded-xl border border-border bg-bg/60 px-3 py-2 text-sm text-text outline-none placeholder:text-text-muted focus:border-accent/50"
+              />
+            )}
+            <div className="scroll-thin max-h-60 overflow-auto">
+            {filtered.map((o) => {
               const active = o.id === value;
               return (
                 <li key={o.id} role="option" aria-selected={active}>
@@ -104,6 +124,10 @@ export default function Dropdown({
                 </li>
               );
             })}
+            {filtered.length === 0 && (
+              <li className="px-4 py-3 text-sm text-text-muted">No matches</li>
+            )}
+            </div>
           </motion.ul>
         )}
       </AnimatePresence>
