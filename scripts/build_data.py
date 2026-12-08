@@ -282,12 +282,12 @@ def main():
                 "directly measured."
             ),
             "sources": [
-                {"id": "worldbank", "name": "World Bank — World Development Indicators",
+                {"id": "worldbank", "name": "World Bank (World Development Indicators)",
                  "indicators": ["NY.GNP.PCAP.PP.CD", "PA.NUS.PPP", "PA.NUS.FCRF"],
                  "license": "CC BY 4.0", "url": "https://data.worldbank.org/"},
-                {"id": "undp", "name": "UNDP — Human Development Report (HDI)",
+                {"id": "undp", "name": "UNDP Human Development Report (HDI)",
                  "license": "CC BY 3.0 IGO", "url": "https://hdr.undp.org/"},
-                {"id": "bls", "name": "US BLS — Occupational Employment and Wage Statistics (OEWS) May 2023",
+                {"id": "bls", "name": "US BLS Occupational Employment and Wage Statistics (OEWS) May 2023",
                  "license": "Public domain", "url": "https://www.bls.gov/oes/"},
             ],
         },

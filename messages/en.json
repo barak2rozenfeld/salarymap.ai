@@ -45,7 +45,7 @@
     "cost": "Cost of living",
     "quality": "Quality of life",
     "adjusted": "Real value*",
-    "note": "* Gross salary adjusted for local cost of living — higher means more real purchasing power. Indices are 0–100."
+    "note": "* Gross salary adjusted for local cost of living, so a higher value means more real purchasing power. Indices run from 0 to 100."
   },
   "categories": {
     "Technology": "Technology",
@@ -63,28 +63,28 @@
     "Public Service": "Public Service"
   },
   "insight": {
-    "topBottom": "A {occupation} earns the most in {topCountry} ({topSalary}) and the least in {bottomCountry} ({bottomSalary}) — a {spread}× gap across these {count} countries, with an average of {avg}.",
+    "topBottom": "A {occupation} earns the most in {topCountry} ({topSalary}) and the least in {bottomCountry} ({bottomSalary}), a {spread}x gap across these {count} countries. The average is {avg}.",
     "balance": "Balancing pay with {metric}, {bestCountry} stands out as a strong overall choice."
   },
   "sources": {
     "heading": "Sources & methodology",
-    "intro": "Every figure is built from public, commercially-licensed data. Salaries are gross annual USD; cost-of-living and quality-of-life are 0–100 indices.",
+    "intro": "Every figure is built from public, commercially licensed data. Salaries are gross annual USD, and cost of living and quality of life are shown as indices from 0 to 100.",
     "method": "Method: salary = US median wage for the role (BLS OEWS) scaled by each country's national income level (World Bank GNI per capita, PPP). Cost of living = World Bank relative price level; quality of life = UNDP HDI. Per-country-per-role figures are estimates, not individually measured.",
     "updated": "Data last built {date}",
     "items": {
-      "worldbank": { "name": "World Bank — World Development Indicators", "use": "National income, prices & PPP", "license": "CC BY 4.0" },
-      "undp": { "name": "UNDP — Human Development Report (HDI)", "use": "Quality of life (HDI)", "license": "CC BY 3.0 IGO" },
+      "worldbank": { "name": "World Bank (World Development Indicators)", "use": "National income, prices & PPP", "license": "CC BY 4.0" },
+      "undp": { "name": "UNDP Human Development Report (HDI)", "use": "Quality of life (HDI)", "license": "CC BY 3.0 IGO" },
       "bls": { "name": "U.S. Bureau of Labor Statistics (OEWS)", "use": "US occupational median wages", "license": "Public domain" }
     }
   },
   "footer": {
-    "note": "Estimated from public data — World Bank, UNDP (HDI) and US BLS (OEWS)",
+    "note": "Estimated from public data: World Bank, UNDP (HDI) and US BLS (OEWS)",
     "updated": "Updated {date}"
   },
   "seo": {
-    "homeTitle": "SalaryMap.ai — Visualizing the World's Salaries",
+    "homeTitle": "SalaryMap.ai: Visualizing the World's Salaries",
     "homeDescription": "Explore salaries by profession and country through interactive charts.",
     "salaryTitle": "{occupation} Salary Around the World",
-    "salaryDescription": "Where does a {occupation} earn the most — and where is it actually worth living?"
+    "salaryDescription": "Where does a {occupation} earn the most, and where is it actually worth living?"
   }
 }

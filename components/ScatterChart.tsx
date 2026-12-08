@@ -187,7 +187,7 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
           </text>
         ))}
 
-        {/* points — circular flag avatars */}
+        {/* points: circular flag avatars */}
         {placed.map((p, i) => {
           const cx = p.px;
           const cy = p.py;
