@@ -72,6 +72,30 @@ COUNTRIES = [
     ("TH", "THA", "Thailand"),
     ("VN", "VNM", "Vietnam"),
     ("PH", "PHL", "Philippines"),
+    ("IS", "ISL", "Iceland"),
+    ("EE", "EST", "Estonia"),
+    ("LT", "LTU", "Lithuania"),
+    ("LV", "LVA", "Latvia"),
+    ("SI", "SVN", "Slovenia"),
+    ("SK", "SVK", "Slovakia"),
+    ("HU", "HUN", "Hungary"),
+    ("RO", "ROU", "Romania"),
+    ("BG", "BGR", "Bulgaria"),
+    ("HR", "HRV", "Croatia"),
+    ("HK", "HKG", "Hong Kong SAR"),
+    ("QA", "QAT", "Qatar"),
+    ("KW", "KWT", "Kuwait"),
+    ("MY", "MYS", "Malaysia"),
+    ("CL", "CHL", "Chile"),
+    ("CO", "COL", "Colombia"),
+    ("PE", "PER", "Peru"),
+    ("EG", "EGY", "Egypt"),
+    ("MA", "MAR", "Morocco"),
+    ("KE", "KEN", "Kenya"),
+    ("NG", "NGA", "Nigeria"),
+    ("PK", "PAK", "Pakistan"),
+    ("BD", "BGD", "Bangladesh"),
+    ("UA", "UKR", "Ukraine"),
 ]
 
 # ── 50 occupations: id, label, category, US SOC detailed code (2018 SOC) ──────
@@ -166,6 +190,45 @@ OCCUPATIONS = [
     ("fitness-trainer", "Fitness Trainer", "Services", "39-9031"),
     ("hairdresser", "Hairdresser", "Services", "39-5012"),
     ("massage-therapist", "Massage Therapist", "Services", "31-9011"),
+    ("barber", "Barber", "Services", "39-5011"),
+    ("security-guard", "Security Guard", "Services", "33-9032"),
+    # ── Technology (batch 3) ──
+    ("it-support-specialist", "IT Support Specialist", "Technology", "15-1232"),
+    ("computer-programmer", "Computer Programmer", "Technology", "15-1251"),
+    # ── Healthcare (batch 3) ──
+    ("radiologic-technologist", "Radiologic Technologist", "Healthcare", "29-2034"),
+    ("respiratory-therapist", "Respiratory Therapist", "Healthcare", "29-1126"),
+    ("chiropractor", "Chiropractor", "Healthcare", "29-1011"),
+    ("podiatrist", "Podiatrist", "Healthcare", "29-1081"),
+    ("medical-assistant", "Medical Assistant", "Healthcare", "31-9092"),
+    # ── Engineering (batch 3) ──
+    ("chemical-engineer", "Chemical Engineer", "Engineering", "17-2041"),
+    ("biomedical-engineer", "Biomedical Engineer", "Engineering", "17-2031"),
+    ("industrial-engineer", "Industrial Engineer", "Engineering", "17-2112"),
+    ("petroleum-engineer", "Petroleum Engineer", "Engineering", "17-2171"),
+    # ── Science (batch 3) ──
+    ("microbiologist", "Microbiologist", "Science", "19-1022"),
+    ("economist", "Economist", "Science", "19-3011"),
+    ("astronomer", "Astronomer", "Science", "19-2011"),
+    # ── Legal (batch 3) ──
+    ("paralegal", "Paralegal", "Legal", "23-2011"),
+    ("judge", "Judge", "Legal", "23-1023"),
+    # ── Education (batch 3) ──
+    ("kindergarten-teacher", "Kindergarten Teacher", "Education", "25-2012"),
+    # ── Business (batch 3) ──
+    ("hr-specialist", "HR Specialist", "Business", "13-1071"),
+    ("market-research-analyst", "Market Research Analyst", "Business", "13-1161"),
+    ("management-consultant", "Management Consultant", "Business", "13-1111"),
+    # ── Creative (batch 3) ──
+    ("photographer", "Photographer", "Creative", "27-4021"),
+    ("journalist", "Journalist", "Creative", "27-3023"),
+    ("writer", "Writer & Author", "Creative", "27-3043"),
+    # ── Trades (batch 3) ──
+    ("welder", "Welder", "Trades", "51-4121"),
+    ("automotive-mechanic", "Automotive Mechanic", "Trades", "49-3023"),
+    ("hvac-technician", "HVAC Technician", "Trades", "49-9021"),
+    # ── Transport (batch 3) ──
+    ("truck-driver", "Truck Driver", "Transport", "53-3032"),
 ]
 
 
