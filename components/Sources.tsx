@@ -15,7 +15,7 @@ export default function Sources() {
   const { t, locale } = useI18n();
   const updated = new Date(DATASET_META.generatedAt).toLocaleDateString(
     locale === "he" ? "he-IL" : "en-US",
-    { year: "numeric", month: "long", day: "numeric" },
+    { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" },
   );
 
   return (

@@ -8,7 +8,7 @@ export default function SiteFooter() {
   // Real dataset build date (from scripts/build_data.py → dataset.json).
   const updated = new Date(DATASET_META.generatedAt).toLocaleDateString(
     locale === "he" ? "he-IL" : "en-US",
-    { year: "numeric", month: "long" },
+    { year: "numeric", month: "long", timeZone: "UTC" },
   );
   return (
     <footer className="mt-8 px-1 text-center text-xs text-text-muted">

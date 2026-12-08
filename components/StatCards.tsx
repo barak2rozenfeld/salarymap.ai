@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { flagUrl, formatUsd, type KeyStats } from "@/lib/data";
+import { flagUrl, type KeyStats } from "@/lib/data";
+import CountUp from "./CountUp";
 import { useI18n } from "./LocaleProvider";
 
 const ICONS: Record<string, React.ReactNode> = {
@@ -26,15 +27,15 @@ export default function StatCards({ stats }: { stats: KeyStats | null }) {
   type Card = {
     key: string;
     label: string;
-    value: string;
+    value: number;
     row?: { code: string; name: string };
     accent?: boolean;
   };
   const cards: Card[] = [
-    { key: "highest", label: t("stats.highest"), row: stats.highest, value: formatUsd(stats.highest.gross), accent: true },
-    { key: "bestValue", label: t("stats.bestValue"), row: stats.bestValue, value: formatUsd(stats.bestValue.adjusted) },
-    { key: "average", label: t("stats.average"), value: formatUsd(stats.average) },
-    { key: "lowest", label: t("stats.lowest"), row: stats.lowest, value: formatUsd(stats.lowest.gross) },
+    { key: "highest", label: t("stats.highest"), row: stats.highest, value: stats.highest.gross, accent: true },
+    { key: "bestValue", label: t("stats.bestValue"), row: stats.bestValue, value: stats.bestValue.adjusted },
+    { key: "average", label: t("stats.average"), value: stats.average },
+    { key: "lowest", label: t("stats.lowest"), row: stats.lowest, value: stats.lowest.gross },
   ];
 
   return (
@@ -47,7 +48,7 @@ export default function StatCards({ stats }: { stats: KeyStats | null }) {
           transition={{ duration: 0.35, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
           className={`lift group relative overflow-hidden rounded-2xl border p-3 sm:p-3.5 ${
             c.accent
-              ? "border-accent/50 bg-accent/10 shadow-[0_0_0_1px_rgba(52,227,176,0.25),0_8px_30px_-8px_rgba(52,227,176,0.45)]"
+              ? "glow-pulse border-accent/50 bg-accent/10"
               : "border-border bg-surface/70 hover:border-accent/35 hover:shadow-[0_10px_30px_-12px_rgba(0,0,0,0.8)]"
           }`}
         >
@@ -61,7 +62,7 @@ export default function StatCards({ stats }: { stats: KeyStats | null }) {
             </svg>
           </div>
           <div className={`relative mt-1 text-lg font-bold tabular sm:text-xl ${c.accent ? "text-accent" : "text-text"}`}>
-            {c.value}
+            <CountUp value={c.value} />
           </div>
           <div className="relative mt-1 flex items-center gap-1.5 text-xs text-text-muted">
             {c.row ? (

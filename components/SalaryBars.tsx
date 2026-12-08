@@ -3,6 +3,9 @@
 import { motion } from "framer-motion";
 import { flagUrl, formatUsd, type Point } from "@/lib/data";
 
+// Medal tints for the podium (1st, 2nd, 3rd).
+const MEDAL = ["#ffd45e", "#cfd8e3", "#e0a06a"];
+
 export default function SalaryBars({ points }: { points: Point[] }) {
   const max = Math.max(...points.map((p) => p.salary), 1);
 
@@ -11,11 +14,30 @@ export default function SalaryBars({ points }: { points: Point[] }) {
       {points.map((p, i) => {
         const pct = (p.salary / max) * 100;
         const top = i === 0;
+        const medal = i < 3 ? MEDAL[i] : null;
         return (
           <div key={p.code} className="group flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-white/5">
-            <span className="w-5 shrink-0 text-right text-xs font-semibold tabular text-text-muted">{i + 1}</span>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={flagUrl(p.code)} alt="" width={28} height={20} className="flag-chip h-5 w-7 shrink-0" />
+            <span
+              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold tabular"
+              style={
+                medal
+                  ? { background: medal, color: "#0b0e14" }
+                  : { color: "var(--text-muted)" }
+              }
+            >
+              {i + 1}
+            </span>
+            <div className="relative shrink-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={flagUrl(p.code)}
+                alt=""
+                width={28}
+                height={20}
+                className={`flag-chip h-5 w-7 ${top ? "glow-accent" : ""}`}
+              />
+              {top && <span className="pointer-events-none absolute -top-2.5 -right-1 text-[13px]">👑</span>}
+            </div>
             <div className="min-w-0 flex-1">
               <div className="mb-1 flex items-baseline justify-between gap-2">
                 <span className="truncate text-sm font-medium text-text">{p.name}</span>
