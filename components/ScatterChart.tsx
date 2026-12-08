@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { scaleLinear } from "d3-scale";
 import { AnimatePresence, motion } from "framer-motion";
-import { flagUrl, type Metric, type Point } from "@/lib/data";
+import { flagUrl, formatUsd, type Metric, type Point } from "@/lib/data";
 
 type Placed = Point & {
   px: number;
@@ -268,7 +268,7 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
             </div>
             <div className="mt-2 flex items-center justify-between text-sm">
               <span className="text-text-muted">Salary</span>
-              <span className="tabular font-bold text-accent">${hovered.salary.toLocaleString()}</span>
+              <span className="tabular font-bold text-accent">{formatUsd(hovered.salary)}</span>
             </div>
             <div className="mt-1 flex items-center justify-between text-xs">
               <span className="text-text-muted">{metric.label}</span>

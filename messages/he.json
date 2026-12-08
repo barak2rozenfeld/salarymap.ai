@@ -6,7 +6,13 @@
   "hero": {
     "titleBefore": "איפה כדאי ל",
     "titleAfter": " לחיות?",
-    "subtitle": "שכר מול {metric} · נתונים להמחשה"
+    "rankingAfter": " — שכר לפי מדינה",
+    "subtitle": "שכר מול {metric} · נתונים להמחשה",
+    "subtitleRanking": "שכר שנתי ברוטו, דולר · נתונים להמחשה"
+  },
+  "views": {
+    "map": "מפת שכר",
+    "ranking": "שכר בלבד"
   },
   "controls": {
     "compareBy": "השוואה לפי",

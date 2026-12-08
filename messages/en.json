@@ -6,7 +6,13 @@
   "hero": {
     "titleBefore": "Where should a ",
     "titleAfter": " live?",
-    "subtitle": "Salary vs. {metric} · Illustrative data"
+    "rankingAfter": " salary by country",
+    "subtitle": "Salary vs. {metric} · Illustrative data",
+    "subtitleRanking": "Gross annual salary, USD · Illustrative data"
+  },
+  "views": {
+    "map": "Salary map",
+    "ranking": "Salary only"
   },
   "controls": {
     "compareBy": "Compare by",

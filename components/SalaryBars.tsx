@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { flagUrl, type Point } from "@/lib/data";
+import { flagUrl, formatUsd, type Point } from "@/lib/data";
 
 export default function SalaryBars({ points }: { points: Point[] }) {
   const max = Math.max(...points.map((p) => p.salary), 1);
@@ -20,7 +20,7 @@ export default function SalaryBars({ points }: { points: Point[] }) {
               <div className="mb-1 flex items-baseline justify-between gap-2">
                 <span className="truncate text-sm font-medium text-text">{p.name}</span>
                 <span className={`tabular shrink-0 text-sm font-bold ${top ? "text-accent" : "text-text"}`}>
-                  ${p.salary.toLocaleString()}
+                  {formatUsd(p.salary)}
                 </span>
               </div>
               <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/5">

@@ -152,6 +152,12 @@ export function flagUrl(code: string, w = 80): string {
   return `https://flagcdn.com/w${w}/${code.toLowerCase()}.png`;
 }
 
+// Explicit locale → deterministic on server & client (avoids hydration drift).
+const usdFormatter = new Intl.NumberFormat("en-US");
+export function formatUsd(n: number): string {
+  return `$${usdFormatter.format(n)}`;
+}
+
 // ── X-axis metrics the user can "Compare by" ──────────────────
 export type MetricId = "quality-of-life" | "cost-of-living" | "take-home";
 

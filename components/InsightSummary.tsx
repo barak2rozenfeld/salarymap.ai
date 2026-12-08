@@ -1,20 +1,18 @@
 "use client";
 
-import type { Metric, Point } from "@/lib/data";
-
-function money(n: number) {
-  return `$${n.toLocaleString()}`;
-}
+import { formatUsd as money, type Point } from "@/lib/data";
+import { useI18n } from "./LocaleProvider";
 
 export default function InsightSummary({
   occupation,
   points,
-  metric,
+  metricLabel,
 }: {
   occupation: string;
   points: Point[];
-  metric: Metric;
+  metricLabel: string;
 }) {
+  const { t } = useI18n();
   if (!points.length) return null;
   const sorted = [...points].sort((a, b) => b.salary - a.salary);
   const top = sorted[0];
@@ -30,19 +28,19 @@ export default function InsightSummary({
   return (
     <div className="mt-6 rounded-2xl border border-border bg-surface/50 p-4 text-sm leading-relaxed text-text-muted sm:p-5">
       <p>
-        A <span className="font-semibold text-text">{occupation}</span> earns the most
-        in <span className="font-semibold text-text">{top.name}</span> (
-        <span className="tabular text-accent">{money(top.salary)}</span>) and the least in{" "}
-        <span className="font-semibold text-text">{bottom.name}</span> (
-        <span className="tabular">{money(bottom.salary)}</span>) — a{" "}
-        <span className="font-semibold text-text">{spread}×</span> gap across these{" "}
-        {points.length} countries, with an illustrative average of{" "}
-        <span className="tabular">{money(avg)}</span>.
+        {t("insight.topBottom", {
+          occupation,
+          topCountry: top.name,
+          topSalary: money(top.salary),
+          bottomCountry: bottom.name,
+          bottomSalary: money(bottom.salary),
+          spread,
+          count: points.length,
+          avg: money(avg),
+        })}
       </p>
       <p className="mt-2">
-        Balancing pay with <span className="lowercase">{metric.label}</span>,{" "}
-        <span className="font-semibold text-accent">{best.name}</span> stands out as a
-        strong overall choice.
+        {t("insight.balance", { metric: metricLabel.toLowerCase(), bestCountry: best.name })}
       </p>
     </div>
   );
