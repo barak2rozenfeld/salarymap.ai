@@ -1,0 +1,685 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-08T23:14:51Z",
+    "currency": "USD",
+    "measure": "gross annual; US medians (BLS) scaled by national income level",
+    "methodology": "salary(occupation, country) = US median annual wage (BLS OEWS 2023) × income_factor(country), where income_factor = GNI per capita PPP (World Bank) relative to the US. Cost of living = relative price level (World Bank PPP ÷ exchange rate, US baseline 60). Quality of life = UNDP HDI × 100. Per-country-per-occupation values are ESTIMATES, not directly measured.",
+    "sources": [
+      {
+        "id": "worldbank",
+        "name": "World Bank — World Development Indicators",
+        "indicators": [
+          "NY.GNP.PCAP.PP.CD",
+          "PA.NUS.PPP",
+          "PA.NUS.FCRF"
+        ],
+        "license": "CC BY 4.0",
+        "url": "https://data.worldbank.org/"
+      },
+      {
+        "id": "undp",
+        "name": "UNDP — Human Development Report (HDI)",
+        "license": "CC BY 3.0 IGO",
+        "url": "https://hdr.undp.org/"
+      },
+      {
+        "id": "bls",
+        "name": "US BLS — Occupational Employment and Wage Statistics (OEWS) May 2023",
+        "license": "Public domain",
+        "url": "https://www.bls.gov/oes/"
+      }
+    ]
+  },
+  "countries": [
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "incomeFactor": 1.1074,
+      "costOfLiving": 66,
+      "qualityOfLife": 97,
+      "gniPppUsd": 94430,
+      "hdi": 0.967,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "incomeFactor": 1.0,
+      "costOfLiving": 60,
+      "qualityOfLife": 93,
+      "gniPppUsd": 85270,
+      "hdi": 0.927,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "DK",
+      "name": "Denmark",
+      "incomeFactor": 0.9796,
+      "costOfLiving": 53,
+      "qualityOfLife": 95,
+      "gniPppUsd": 83530,
+      "hdi": 0.952,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "incomeFactor": 0.8162,
+      "costOfLiving": 54,
+      "qualityOfLife": 95,
+      "gniPppUsd": 69600,
+      "hdi": 0.946,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "incomeFactor": 0.8972,
+      "costOfLiving": 46,
+      "qualityOfLife": 95,
+      "gniPppUsd": 76500,
+      "hdi": 0.95,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "incomeFactor": 0.9905,
+      "costOfLiving": 48,
+      "qualityOfLife": 95,
+      "gniPppUsd": 84460,
+      "hdi": 0.946,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "incomeFactor": 0.756,
+      "costOfLiving": 50,
+      "qualityOfLife": 94,
+      "gniPppUsd": 64460,
+      "hdi": 0.935,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "incomeFactor": 0.7297,
+      "costOfLiving": 51,
+      "qualityOfLife": 94,
+      "gniPppUsd": 62220,
+      "hdi": 0.94,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "incomeFactor": 0.8756,
+      "costOfLiving": 48,
+      "qualityOfLife": 95,
+      "gniPppUsd": 74660,
+      "hdi": 0.952,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "FI",
+      "name": "Finland",
+      "incomeFactor": 0.7633,
+      "costOfLiving": 49,
+      "qualityOfLife": 94,
+      "gniPppUsd": 65090,
+      "hdi": 0.942,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "incomeFactor": 1.2404,
+      "costOfLiving": 48,
+      "qualityOfLife": 95,
+      "gniPppUsd": 105770,
+      "hdi": 0.95,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "incomeFactor": 1.485,
+      "costOfLiving": 37,
+      "qualityOfLife": 95,
+      "gniPppUsd": 126630,
+      "hdi": 0.949,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "IL",
+      "name": "Israel",
+      "incomeFactor": 0.668,
+      "costOfLiving": 57,
+      "qualityOfLife": 92,
+      "gniPppUsd": 56960,
+      "hdi": 0.915,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "incomeFactor": 0.6737,
+      "costOfLiving": 37,
+      "qualityOfLife": 92,
+      "gniPppUsd": 57450,
+      "hdi": 0.92,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "incomeFactor": 0.6793,
+      "costOfLiving": 37,
+      "qualityOfLife": 91,
+      "gniPppUsd": 57920,
+      "hdi": 0.911,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "PT",
+      "name": "Portugal",
+      "incomeFactor": 0.6044,
+      "costOfLiving": 34,
+      "qualityOfLife": 87,
+      "gniPppUsd": 51540,
+      "hdi": 0.874,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    }
+  ],
+  "occupations": [
+    {
+      "id": "software-engineer",
+      "label": "Software Engineer",
+      "category": "Technology",
+      "soc": "15-1252",
+      "socTitle": "Software Developers",
+      "usMedianUsd": 132270
+    },
+    {
+      "id": "data-scientist",
+      "label": "Data Scientist",
+      "category": "Technology",
+      "soc": "15-2051",
+      "socTitle": "Data Scientists",
+      "usMedianUsd": 108020
+    },
+    {
+      "id": "web-developer",
+      "label": "Web Developer",
+      "category": "Technology",
+      "soc": "15-1254",
+      "socTitle": "Web Developers",
+      "usMedianUsd": 84960
+    },
+    {
+      "id": "devops-engineer",
+      "label": "DevOps Engineer",
+      "category": "Technology",
+      "soc": "15-1244",
+      "socTitle": "Network and Computer Systems Administrators",
+      "usMedianUsd": 95360
+    },
+    {
+      "id": "cybersecurity-analyst",
+      "label": "Cybersecurity Analyst",
+      "category": "Technology",
+      "soc": "15-1212",
+      "socTitle": "Information Security Analysts",
+      "usMedianUsd": 120360
+    },
+    {
+      "id": "ux-designer",
+      "label": "UX Designer",
+      "category": "Technology",
+      "soc": "15-1255",
+      "socTitle": "Web and Digital Interface Designers",
+      "usMedianUsd": 98540
+    },
+    {
+      "id": "qa-engineer",
+      "label": "QA Engineer",
+      "category": "Technology",
+      "soc": "15-1253",
+      "socTitle": "Software Quality Assurance Analysts and Testers",
+      "usMedianUsd": 101800
+    },
+    {
+      "id": "it-support",
+      "label": "IT Support Specialist",
+      "category": "Technology",
+      "soc": "15-1232",
+      "socTitle": "Computer User Support Specialists",
+      "usMedianUsd": 59240
+    },
+    {
+      "id": "doctor",
+      "label": "Doctor",
+      "category": "Healthcare",
+      "soc": "29-1215",
+      "socTitle": "Family Medicine Physicians",
+      "usMedianUsd": 224640
+    },
+    {
+      "id": "surgeon",
+      "label": "Surgeon",
+      "category": "Healthcare",
+      "soc": "29-1248",
+      "socTitle": "Surgeons",
+      "usMedianUsd": 239200
+    },
+    {
+      "id": "nurse",
+      "label": "Nurse",
+      "category": "Healthcare",
+      "soc": "29-1141",
+      "socTitle": "Registered Nurses",
+      "usMedianUsd": 86070
+    },
+    {
+      "id": "dentist",
+      "label": "Dentist",
+      "category": "Healthcare",
+      "soc": "29-1021",
+      "socTitle": "Dentists, General",
+      "usMedianUsd": 166300
+    },
+    {
+      "id": "pharmacist",
+      "label": "Pharmacist",
+      "category": "Healthcare",
+      "soc": "29-1051",
+      "socTitle": "Pharmacists",
+      "usMedianUsd": 136030
+    },
+    {
+      "id": "veterinarian",
+      "label": "Veterinarian",
+      "category": "Healthcare",
+      "soc": "29-1131",
+      "socTitle": "Veterinarians",
+      "usMedianUsd": 119100
+    },
+    {
+      "id": "physiotherapist",
+      "label": "Physiotherapist",
+      "category": "Healthcare",
+      "soc": "29-1123",
+      "socTitle": "Physical Therapists",
+      "usMedianUsd": 99710
+    },
+    {
+      "id": "psychologist",
+      "label": "Psychologist",
+      "category": "Healthcare",
+      "soc": "19-3033",
+      "socTitle": "Clinical and Counseling Psychologists",
+      "usMedianUsd": 96100
+    },
+    {
+      "id": "mechanical-engineer",
+      "label": "Mechanical Engineer",
+      "category": "Engineering",
+      "soc": "17-2141",
+      "socTitle": "Mechanical Engineers",
+      "usMedianUsd": 99510
+    },
+    {
+      "id": "civil-engineer",
+      "label": "Civil Engineer",
+      "category": "Engineering",
+      "soc": "17-2051",
+      "socTitle": "Civil Engineers",
+      "usMedianUsd": 95890
+    },
+    {
+      "id": "electrical-engineer",
+      "label": "Electrical Engineer",
+      "category": "Engineering",
+      "soc": "17-2071",
+      "socTitle": "Electrical Engineers",
+      "usMedianUsd": 106950
+    },
+    {
+      "id": "architect",
+      "label": "Architect",
+      "category": "Engineering",
+      "soc": "17-1011",
+      "socTitle": "Architects, Except Landscape and Naval",
+      "usMedianUsd": 93310
+    },
+    {
+      "id": "aerospace-engineer",
+      "label": "Aerospace Engineer",
+      "category": "Engineering",
+      "soc": "17-2011",
+      "socTitle": "Aerospace Engineers",
+      "usMedianUsd": 130720
+    },
+    {
+      "id": "chemical-engineer",
+      "label": "Chemical Engineer",
+      "category": "Engineering",
+      "soc": "17-2041",
+      "socTitle": "Chemical Engineers",
+      "usMedianUsd": 112100
+    },
+    {
+      "id": "product-manager",
+      "label": "Product Manager",
+      "category": "Business",
+      "soc": "11-3021",
+      "socTitle": "Computer and Information Systems Managers",
+      "usMedianUsd": 169510
+    },
+    {
+      "id": "marketing-manager",
+      "label": "Marketing Manager",
+      "category": "Business",
+      "soc": "11-2021",
+      "socTitle": "Marketing Managers",
+      "usMedianUsd": 157620
+    },
+    {
+      "id": "sales-manager",
+      "label": "Sales Manager",
+      "category": "Business",
+      "soc": "11-2022",
+      "socTitle": "Sales Managers",
+      "usMedianUsd": 135160
+    },
+    {
+      "id": "hr-manager",
+      "label": "HR Manager",
+      "category": "Business",
+      "soc": "11-3121",
+      "socTitle": "Human Resources Managers",
+      "usMedianUsd": 136350
+    },
+    {
+      "id": "business-analyst",
+      "label": "Business Analyst",
+      "category": "Business",
+      "soc": "13-1111",
+      "socTitle": "Management Analysts",
+      "usMedianUsd": 99410
+    },
+    {
+      "id": "management-consultant",
+      "label": "Management Consultant",
+      "category": "Business",
+      "soc": "13-1111",
+      "socTitle": "Management Analysts",
+      "usMedianUsd": 99410
+    },
+    {
+      "id": "accountant",
+      "label": "Accountant",
+      "category": "Finance",
+      "soc": "13-2011",
+      "socTitle": "Accountants and Auditors",
+      "usMedianUsd": 79880
+    },
+    {
+      "id": "financial-analyst",
+      "label": "Financial Analyst",
+      "category": "Finance",
+      "soc": "13-2051",
+      "socTitle": "Financial and Investment Analysts",
+      "usMedianUsd": 99010
+    },
+    {
+      "id": "investment-banker",
+      "label": "Investment Banker",
+      "category": "Finance",
+      "soc": "13-2052",
+      "socTitle": "Personal Financial Advisors",
+      "usMedianUsd": 99580
+    },
+    {
+      "id": "actuary",
+      "label": "Actuary",
+      "category": "Finance",
+      "soc": "15-2011",
+      "socTitle": "Actuaries",
+      "usMedianUsd": 120000
+    },
+    {
+      "id": "economist",
+      "label": "Economist",
+      "category": "Finance",
+      "soc": "19-3011",
+      "socTitle": "Economists",
+      "usMedianUsd": 115730
+    },
+    {
+      "id": "research-scientist",
+      "label": "Research Scientist",
+      "category": "Science",
+      "soc": "19-1042",
+      "socTitle": "Medical Scientists, Except Epidemiologists",
+      "usMedianUsd": 100890
+    },
+    {
+      "id": "biologist",
+      "label": "Biologist",
+      "category": "Science",
+      "soc": "19-1029",
+      "socTitle": "Biological Scientists, All Other",
+      "usMedianUsd": 91100
+    },
+    {
+      "id": "chemist",
+      "label": "Chemist",
+      "category": "Science",
+      "soc": "19-2031",
+      "socTitle": "Chemists",
+      "usMedianUsd": 84680
+    },
+    {
+      "id": "lawyer",
+      "label": "Lawyer",
+      "category": "Legal",
+      "soc": "23-1011",
+      "socTitle": "Lawyers",
+      "usMedianUsd": 145760
+    },
+    {
+      "id": "paralegal",
+      "label": "Paralegal",
+      "category": "Legal",
+      "soc": "23-2011",
+      "socTitle": "Paralegals and Legal Assistants",
+      "usMedianUsd": 60970
+    },
+    {
+      "id": "teacher",
+      "label": "Teacher",
+      "category": "Education",
+      "soc": "25-2031",
+      "socTitle": "Secondary School Teachers, Except Special and Career/Technical Education",
+      "usMedianUsd": 65220
+    },
+    {
+      "id": "professor",
+      "label": "University Professor",
+      "category": "Education",
+      "soc": "25-1199",
+      "socTitle": "Postsecondary Teachers, All Other",
+      "usMedianUsd": 79870
+    },
+    {
+      "id": "graphic-designer",
+      "label": "Graphic Designer",
+      "category": "Creative",
+      "soc": "27-1024",
+      "socTitle": "Graphic Designers",
+      "usMedianUsd": 58910
+    },
+    {
+      "id": "photographer",
+      "label": "Photographer",
+      "category": "Creative",
+      "soc": "27-4021",
+      "socTitle": "Photographers",
+      "usMedianUsd": 40760
+    },
+    {
+      "id": "journalist",
+      "label": "Journalist",
+      "category": "Creative",
+      "soc": "27-3023",
+      "socTitle": "News Analysts, Reporters, and Journalists",
+      "usMedianUsd": 57500
+    },
+    {
+      "id": "electrician",
+      "label": "Electrician",
+      "category": "Trades",
+      "soc": "47-2111",
+      "socTitle": "Electricians",
+      "usMedianUsd": 61590
+    },
+    {
+      "id": "plumber",
+      "label": "Plumber",
+      "category": "Trades",
+      "soc": "47-2152",
+      "socTitle": "Plumbers, Pipefitters, and Steamfitters",
+      "usMedianUsd": 61550
+    },
+    {
+      "id": "carpenter",
+      "label": "Carpenter",
+      "category": "Trades",
+      "soc": "47-2031",
+      "socTitle": "Carpenters",
+      "usMedianUsd": 56350
+    },
+    {
+      "id": "welder",
+      "label": "Welder",
+      "category": "Trades",
+      "soc": "51-4121",
+      "socTitle": "Welders, Cutters, Solderers, and Brazers",
+      "usMedianUsd": 48940
+    },
+    {
+      "id": "pilot",
+      "label": "Airline Pilot",
+      "category": "Transport",
+      "soc": "53-2011",
+      "socTitle": "Airline Pilots, Copilots, and Flight Engineers",
+      "usMedianUsd": 219140
+    },
+    {
+      "id": "truck-driver",
+      "label": "Truck Driver",
+      "category": "Transport",
+      "soc": "53-3032",
+      "socTitle": "Heavy and Tractor-Trailer Truck Drivers",
+      "usMedianUsd": 54320
+    },
+    {
+      "id": "flight-attendant",
+      "label": "Flight Attendant",
+      "category": "Transport",
+      "soc": "53-2031",
+      "socTitle": "Flight Attendants",
+      "usMedianUsd": 68370
+    },
+    {
+      "id": "chef",
+      "label": "Chef",
+      "category": "Hospitality",
+      "soc": "35-1011",
+      "socTitle": "Chefs and Head Cooks",
+      "usMedianUsd": 58920
+    },
+    {
+      "id": "hotel-manager",
+      "label": "Hotel Manager",
+      "category": "Hospitality",
+      "soc": "11-9081",
+      "socTitle": "Lodging Managers",
+      "usMedianUsd": 65360
+    },
+    {
+      "id": "police-officer",
+      "label": "Police Officer",
+      "category": "Public Service",
+      "soc": "33-3051",
+      "socTitle": "Police and Sheriff's Patrol Officers",
+      "usMedianUsd": 72280
+    },
+    {
+      "id": "firefighter",
+      "label": "Firefighter",
+      "category": "Public Service",
+      "soc": "33-2011",
+      "socTitle": "Firefighters",
+      "usMedianUsd": 57120
+    },
+    {
+      "id": "social-worker",
+      "label": "Social Worker",
+      "category": "Public Service",
+      "soc": "21-1029",
+      "socTitle": "Social Workers, All Other",
+      "usMedianUsd": 63770
+    }
+  ]
+}

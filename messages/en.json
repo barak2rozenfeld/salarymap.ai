@@ -7,8 +7,8 @@
     "titleBefore": "Where should a ",
     "titleAfter": " live?",
     "rankingAfter": " salary by country",
-    "subtitle": "Salary vs. {metric} · Illustrative data",
-    "subtitleRanking": "Gross annual salary, USD · Illustrative data"
+    "subtitle": "Salary vs. {metric} · Estimated from public data",
+    "subtitleRanking": "Gross annual salary (USD) · Estimated from public data"
   },
   "views": {
     "map": "Salary map",
@@ -45,7 +45,7 @@
     "cost": "Cost of living",
     "quality": "Quality of life",
     "adjusted": "Real value*",
-    "note": "* Gross salary adjusted for local cost of living — higher means more real purchasing power. Indices are 0–100. Illustrative data."
+    "note": "* Gross salary adjusted for local cost of living — higher means more real purchasing power. Indices are 0–100."
   },
   "categories": {
     "Technology": "Technology",
@@ -63,24 +63,22 @@
     "Public Service": "Public Service"
   },
   "insight": {
-    "topBottom": "A {occupation} earns the most in {topCountry} ({topSalary}) and the least in {bottomCountry} ({bottomSalary}) — a {spread}× gap across these {count} countries, with an illustrative average of {avg}.",
+    "topBottom": "A {occupation} earns the most in {topCountry} ({topSalary}) and the least in {bottomCountry} ({bottomSalary}) — a {spread}× gap across these {count} countries, with an average of {avg}.",
     "balance": "Balancing pay with {metric}, {bestCountry} stands out as a strong overall choice."
   },
   "sources": {
     "heading": "Sources & methodology",
-    "intro": "The figures shown here are currently illustrative placeholders used to build the experience. The live site will draw on the public, commercially licensed datasets below. Salaries are normalized to gross annual USD; cost-of-living and quality-of-life are indices (0–100). Each published page will cite its exact source and the date it was last updated.",
+    "intro": "Every figure is built from public, commercially-licensed data. Salaries are gross annual USD; cost-of-living and quality-of-life are 0–100 indices.",
+    "method": "Method: salary = US median wage for the role (BLS OEWS) scaled by each country's national income level (World Bank GNI per capita, PPP). Cost of living = World Bank relative price level; quality of life = UNDP HDI. Per-country-per-role figures are estimates, not individually measured.",
+    "updated": "Data last built {date}",
     "items": {
-      "ilostat": { "name": "ILOSTAT — International Labour Organization", "use": "Salaries by occupation & country", "license": "CC BY 4.0" },
-      "bls": { "name": "U.S. Bureau of Labor Statistics (OEWS)", "use": "US salaries & percentiles", "license": "Public domain" },
-      "oecd": { "name": "OECD", "use": "Average wages, taxes, working hours", "license": "OECD Terms (commercial OK)" },
-      "eurostat": { "name": "Eurostat", "use": "EU earnings & price levels", "license": "CC BY 4.0 (EU data)" },
-      "worldbank": { "name": "World Bank — ICP / Price Level Index", "use": "Cost of living & PPP", "license": "CC BY 4.0" },
-      "undp": { "name": "UNDP — Human Development Reports", "use": "Quality of life (HDI)", "license": "CC BY 3.0 IGO" },
-      "frankfurter": { "name": "Frankfurter (European Central Bank)", "use": "Currency conversion", "license": "Free, commercial OK" }
+      "worldbank": { "name": "World Bank — World Development Indicators", "use": "National income, prices & PPP", "license": "CC BY 4.0" },
+      "undp": { "name": "UNDP — Human Development Report (HDI)", "use": "Quality of life (HDI)", "license": "CC BY 3.0 IGO" },
+      "bls": { "name": "U.S. Bureau of Labor Statistics (OEWS)", "use": "US occupational median wages", "license": "Public domain" }
     }
   },
   "footer": {
-    "note": "Illustrative data for demonstration · Real sources coming soon",
+    "note": "Estimated from public data — World Bank, UNDP (HDI) and US BLS (OEWS)",
     "updated": "Updated {date}"
   },
   "seo": {

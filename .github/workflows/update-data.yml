@@ -1,0 +1,43 @@
+name: Update salary dataset
+
+# Rebuilds data/dataset.json from the public sources (World Bank, UNDP, BLS).
+# Commits only when the data actually changed (no empty deploys).
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install openpyxl
+
+      - name: Build dataset
+        run: python scripts/build_data.py
+
+      - name: Commit if changed
+        run: |
+          if [[ -n "$(git status --porcelain data/dataset.json)" ]]; then
+            git config user.name "salarymap-bot"
+            git config user.email "bot@salarymap.ai"
+            git add data/dataset.json
+            git commit -m "chore(data): refresh dataset from public sources"
+            git push
+          else
+            echo "No data changes."
+          fi

@@ -1,19 +1,23 @@
 "use client";
 
+import { DATASET_META } from "@/lib/data";
 import { useI18n } from "./LocaleProvider";
 
-const SOURCES: { id: string; href: string }[] = [
-  { id: "ilostat", href: "https://ilostat.ilo.org/" },
-  { id: "bls", href: "https://www.bls.gov/oes/" },
-  { id: "oecd", href: "https://www.oecd.org/" },
-  { id: "eurostat", href: "https://ec.europa.eu/eurostat" },
-  { id: "worldbank", href: "https://data.worldbank.org/" },
-  { id: "undp", href: "https://hdr.undp.org/" },
-  { id: "frankfurter", href: "https://frankfurter.dev/" },
-];
+// Real sources actually used by the pipeline (data/dataset.json meta).
+const LINKS: Record<string, string> = {
+  worldbank: "https://data.worldbank.org/",
+  undp: "https://hdr.undp.org/",
+  bls: "https://www.bls.gov/oes/",
+};
+const ORDER = ["worldbank", "undp", "bls"];
 
 export default function Sources() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const updated = new Date(DATASET_META.generatedAt).toLocaleDateString(
+    locale === "he" ? "he-IL" : "en-US",
+    { year: "numeric", month: "long", day: "numeric" },
+  );
+
   return (
     <section className="mt-6 rounded-2xl border border-border bg-surface/40 p-5">
       <h2 className="text-sm font-semibold tracking-wide text-text">
@@ -23,19 +27,25 @@ export default function Sources() {
         {t("sources.intro")}
       </p>
       <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-        {SOURCES.map((s) => (
-          <li key={s.id} className="lift rounded-xl border border-border/70 bg-surface/50 px-3 py-2 hover:border-accent/35">
-            <a href={s.href} target="_blank" rel="noopener noreferrer"
+        {ORDER.map((id) => (
+          <li key={id} className="lift rounded-xl border border-border/70 bg-surface/50 px-3 py-2 hover:border-accent/35">
+            <a href={LINKS[id]} target="_blank" rel="noopener noreferrer"
               className="text-sm font-medium text-text transition-colors hover:text-accent">
-              {t(`sources.items.${s.id}.name`)}
+              {t(`sources.items.${id}.name`)}
             </a>
             <div className="mt-0.5 text-xs text-text-muted">
-              {t(`sources.items.${s.id}.use`)} ·{" "}
-              <span className="text-text-muted/80">{t(`sources.items.${s.id}.license`)}</span>
+              {t(`sources.items.${id}.use`)} ·{" "}
+              <span className="text-text-muted/80">{t(`sources.items.${id}.license`)}</span>
             </div>
           </li>
         ))}
       </ul>
+      <p className="mt-3 px-1 text-xs leading-relaxed text-text-muted/90">
+        {t("sources.method")}
+      </p>
+      <p className="mt-2 px-1 text-xs text-text-muted/70">
+        {t("sources.updated", { date: updated })}
+      </p>
     </section>
   );
 }

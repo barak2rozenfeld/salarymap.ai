@@ -1,19 +1,19 @@
 "use client";
 
+import { DATASET_META } from "@/lib/data";
 import { useI18n } from "./LocaleProvider";
 
-// Static content revision date (not runtime `now`, to avoid hydration drift and
-// to honestly reflect when the illustrative dataset was last touched).
-const LAST_UPDATED = "December 2026";
-
 export default function SiteFooter() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  // Real dataset build date (from scripts/build_data.py → dataset.json).
+  const updated = new Date(DATASET_META.generatedAt).toLocaleDateString(
+    locale === "he" ? "he-IL" : "en-US",
+    { year: "numeric", month: "long" },
+  );
   return (
     <footer className="mt-8 px-1 text-center text-xs text-text-muted">
       {t("footer.note")} ·{" "}
-      <span className="text-text-muted/70">
-        {t("footer.updated", { date: LAST_UPDATED })}
-      </span>
+      <span className="text-text-muted/70">{t("footer.updated", { date: updated })}</span>
     </footer>
   );
 }

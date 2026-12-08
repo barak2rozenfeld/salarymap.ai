@@ -117,9 +117,16 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
   const r = compact ? 11 : 13;
 
   const maxSalary = niceMax(Math.max(...points.map((p) => p.salary), 1));
-  const x = scaleLinear().domain([0, 100]).range([m.left, m.left + iw]);
+  // Fit the x-axis to the actual spread of the metric (real-world indices like
+  // HDI are tightly clustered), so countries spread across the full width.
+  const xsVals = points.length ? points.map((p) => p.x) : [0, 1];
+  const xMinData = Math.min(...xsVals);
+  const xMaxData = Math.max(...xsVals);
+  const xPad = Math.max((xMaxData - xMinData) * 0.14, 3);
+  const xDomain: [number, number] = [xMinData - xPad, xMaxData + xPad];
+  const x = scaleLinear().domain(xDomain).range([m.left, m.left + iw]);
   const y = scaleLinear().domain([0, maxSalary]).range([m.top + ih, m.top]);
-  const midX = x(50);
+  const midX = x((xDomain[0] + xDomain[1]) / 2);
   const midY = y(maxSalary / 2);
   const yTicks = [0, maxSalary / 2, maxSalary];
   const ease = "cubic-bezier(0.34, 1.4, 0.5, 1)";

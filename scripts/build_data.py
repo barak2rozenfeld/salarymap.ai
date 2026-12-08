@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""
+SalaryMap.ai — real data builder (deterministic, idempotent).
+
+Pulls ONLY real, commercially/AdSense-compatible public sources and writes
+data/dataset.json with full provenance meta. No fabricated numbers; where a
+source has no value the field is left null.
+
+Sources
+  - World Bank (CC BY 4.0): GNI per capita PPP, PPP factor, exchange rate.
+  - UNDP Human Development Report (CC BY 3.0 IGO): HDI → quality of life.
+  - US BLS OEWS (public domain): US median annual wage per occupation.
+
+Methodology (clearly an ESTIMATE, not a measured per-country-per-occupation wage):
+  salary(occupation, country) = US_median(occupation)  ×  income_factor(country)
+  income_factor(country)      = GNI_pc_PPP(country) / GNI_pc_PPP(US)
+  cost_of_living(country)     = relative price level (PPP ÷ exchange rate), US baseline = 60
+  quality_of_life(country)    = HDI × 100
+"""
+import io
+import json
+import os
+import ssl
+import urllib.request
+import zipfile
+from datetime import datetime, timezone
+
+UA = {"User-Agent": "Mozilla/5.0 SalaryMapBot (+https://salarymap.ai)"}
+CTX = ssl.create_default_context()
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "data", "dataset.json")
+
+# ── our 16 countries: iso2, iso3, display name ───────────────────────────────
+COUNTRIES = [
+    ("CH", "CHE", "Switzerland"),
+    ("US", "USA", "United States"),
+    ("DK", "DNK", "Denmark"),
+    ("AU", "AUS", "Australia"),
+    ("DE", "DEU", "Germany"),
+    ("NL", "NLD", "Netherlands"),
+    ("CA", "CAN", "Canada"),
+    ("GB", "GBR", "United Kingdom"),
+    ("SE", "SWE", "Sweden"),
+    ("FI", "FIN", "Finland"),
+    ("IE", "IRL", "Ireland"),
+    ("SG", "SGP", "Singapore"),
+    ("IL", "ISR", "Israel"),
+    ("JP", "JPN", "Japan"),
+    ("ES", "ESP", "Spain"),
+    ("PT", "PRT", "Portugal"),
+]
+
+# ── 50 occupations: id, label, category, US SOC detailed code (2018 SOC) ──────
+OCCUPATIONS = [
+    ("software-engineer", "Software Engineer", "Technology", "15-1252"),
+    ("data-scientist", "Data Scientist", "Technology", "15-2051"),
+    ("web-developer", "Web Developer", "Technology", "15-1254"),
+    ("devops-engineer", "DevOps Engineer", "Technology", "15-1244"),
+    ("cybersecurity-analyst", "Cybersecurity Analyst", "Technology", "15-1212"),
+    ("ux-designer", "UX Designer", "Technology", "15-1255"),
+    ("qa-engineer", "QA Engineer", "Technology", "15-1253"),
+    ("it-support", "IT Support Specialist", "Technology", "15-1232"),
+    ("doctor", "Doctor", "Healthcare", "29-1215"),
+    ("surgeon", "Surgeon", "Healthcare", "29-1248"),
+    ("nurse", "Nurse", "Healthcare", "29-1141"),
+    ("dentist", "Dentist", "Healthcare", "29-1021"),
+    ("pharmacist", "Pharmacist", "Healthcare", "29-1051"),
+    ("veterinarian", "Veterinarian", "Healthcare", "29-1131"),
+    ("physiotherapist", "Physiotherapist", "Healthcare", "29-1123"),
+    ("psychologist", "Psychologist", "Healthcare", "19-3033"),
+    ("mechanical-engineer", "Mechanical Engineer", "Engineering", "17-2141"),
+    ("civil-engineer", "Civil Engineer", "Engineering", "17-2051"),
+    ("electrical-engineer", "Electrical Engineer", "Engineering", "17-2071"),
+    ("architect", "Architect", "Engineering", "17-1011"),
+    ("aerospace-engineer", "Aerospace Engineer", "Engineering", "17-2011"),
+    ("chemical-engineer", "Chemical Engineer", "Engineering", "17-2041"),
+    ("product-manager", "Product Manager", "Business", "11-3021"),
+    ("marketing-manager", "Marketing Manager", "Business", "11-2021"),
+    ("sales-manager", "Sales Manager", "Business", "11-2022"),
+    ("hr-manager", "HR Manager", "Business", "11-3121"),
+    ("business-analyst", "Business Analyst", "Business", "13-1111"),
+    ("management-consultant", "Management Consultant", "Business", "13-1111"),
+    ("accountant", "Accountant", "Finance", "13-2011"),
+    ("financial-analyst", "Financial Analyst", "Finance", "13-2051"),
+    ("investment-banker", "Investment Banker", "Finance", "13-2052"),
+    ("actuary", "Actuary", "Finance", "15-2011"),
+    ("economist", "Economist", "Finance", "19-3011"),
+    ("research-scientist", "Research Scientist", "Science", "19-1042"),
+    ("biologist", "Biologist", "Science", "19-1029"),
+    ("chemist", "Chemist", "Science", "19-2031"),
+    ("lawyer", "Lawyer", "Legal", "23-1011"),
+    ("paralegal", "Paralegal", "Legal", "23-2011"),
+    ("teacher", "Teacher", "Education", "25-2031"),
+    ("professor", "University Professor", "Education", "25-1199"),
+    ("graphic-designer", "Graphic Designer", "Creative", "27-1024"),
+    ("photographer", "Photographer", "Creative", "27-4021"),
+    ("journalist", "Journalist", "Creative", "27-3023"),
+    ("electrician", "Electrician", "Trades", "47-2111"),
+    ("plumber", "Plumber", "Trades", "47-2152"),
+    ("carpenter", "Carpenter", "Trades", "47-2031"),
+    ("welder", "Welder", "Trades", "51-4121"),
+    ("pilot", "Airline Pilot", "Transport", "53-2011"),
+    ("truck-driver", "Truck Driver", "Transport", "53-3032"),
+    ("flight-attendant", "Flight Attendant", "Transport", "53-2031"),
+    ("chef", "Chef", "Hospitality", "35-1011"),
+    ("hotel-manager", "Hotel Manager", "Hospitality", "11-9081"),
+    ("police-officer", "Police Officer", "Public Service", "33-3051"),
+    ("firefighter", "Firefighter", "Public Service", "33-2011"),
+    ("social-worker", "Social Worker", "Public Service", "21-1029"),
+]
+
+
+def get_json(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=60, context=CTX) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def wb_latest(indicator):
+    """Return {iso3: (value, year)} picking the latest non-null (2015–2024)."""
+    iso3 = ";".join(c[1] for c in COUNTRIES)
+    url = (
+        f"https://api.worldbank.org/v2/country/{iso3}/indicator/{indicator}"
+        f"?format=json&per_page=4000&date=2015:2024"
+    )
+    data = get_json(url)
+    rows = data[1] if isinstance(data, list) and len(data) > 1 and data[1] else []
+    best = {}
+    for row in rows:
+        v = row.get("value")
+        if v is None:
+            continue
+        code = row["countryiso3code"]
+        year = int(row["date"])
+        if code not in best or year > best[code][1]:
+            best[code] = (float(v), year)
+    return best
+
+
+def fetch_hdi():
+    """UNDP HDI latest year per iso3 from the composite indices CSV."""
+    url = "https://hdr.undp.org/sites/default/files/2023-24_HDR/HDR23-24_Composite_indices_complete_time_series.csv"
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=90, context=CTX) as r:
+        data = r.read()
+    try:
+        raw = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raw = data.decode("cp1252", errors="replace")
+    import csv
+
+    reader = csv.DictReader(io.StringIO(raw))
+    hdi_cols = sorted(
+        [c for c in reader.fieldnames if c.startswith("hdi_") and c.split("_")[1].isdigit()],
+        key=lambda c: int(c.split("_")[1]),
+    )
+    out = {}
+    for row in reader:
+        iso3 = row.get("iso3", "").strip()
+        if not iso3:
+            continue
+        for col in reversed(hdi_cols):
+            val = row.get(col, "").strip()
+            if val not in ("", ".."):
+                out[iso3] = (float(val), int(col.split("_")[1]))
+                break
+    return out
+
+
+def fetch_bls_medians():
+    """US median annual wage per SOC code from BLS OEWS national xlsx."""
+    url = "https://www.bls.gov/oes/special-requests/oesm23nat.zip"
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=180, context=CTX) as r:
+        blob = r.read()
+    zf = zipfile.ZipFile(io.BytesIO(blob))
+    name = next(n for n in zf.namelist() if n.lower().endswith(".xlsx"))
+    import openpyxl
+
+    wb = openpyxl.load_workbook(io.BytesIO(zf.read(name)), read_only=True, data_only=True)
+    ws = wb.active
+    rows = ws.iter_rows(values_only=True)
+    header = [str(h).strip().upper() if h is not None else "" for h in next(rows)]
+    ci = {h: i for i, h in enumerate(header)}
+    code_i = ci.get("OCC_CODE")
+    title_i = ci.get("OCC_TITLE")
+    med_i = ci.get("A_MEDIAN")
+    out = {}
+    for row in rows:
+        if code_i is None or code_i >= len(row):
+            continue
+        code = row[code_i]
+        if not code:
+            continue
+        code = str(code).strip()
+        raw = row[med_i] if med_i is not None and med_i < len(row) else None
+        title = row[title_i] if title_i is not None and title_i < len(row) else ""
+        median = None
+        if isinstance(raw, (int, float)):
+            median = int(raw)
+        elif isinstance(raw, str):
+            s = raw.replace(",", "").strip()
+            if s == "#":  # BLS: wage >= $239,200/yr
+                median = 239200
+            elif s.isdigit():
+                median = int(s)
+        if median is not None:
+            out[code] = (median, str(title).strip())
+    return out
+
+
+def main():
+    print("Fetching World Bank GNI per capita (PPP)…")
+    gni = wb_latest("NY.GNP.PCAP.PP.CD")
+    print("Fetching World Bank PPP conversion factor…")
+    ppp = wb_latest("PA.NUS.PPP")
+    print("Fetching World Bank exchange rate…")
+    fx = wb_latest("PA.NUS.FCRF")
+    print("Fetching UNDP HDI…")
+    hdi = fetch_hdi()
+    print("Fetching BLS OEWS US medians…")
+    bls = fetch_bls_medians()
+
+    us_gni = gni["USA"][0]
+    us_ppp = ppp.get("USA", (1.0, 0))[0]
+    us_fx = fx.get("USA", (1.0, 0))[0]
+    us_price = (us_ppp / us_fx) if us_fx else 1.0
+
+    countries_out = []
+    for iso2, iso3, name in COUNTRIES:
+        g = gni.get(iso3)
+        income_factor = round(g[0] / us_gni, 4) if g else None
+        price = None
+        if ppp.get(iso3) and fx.get(iso3) and fx[iso3][0]:
+            price = (ppp[iso3][0] / fx[iso3][0]) / us_price
+        cost = round(max(5, min(100, price * 60))) if price else None
+        h = hdi.get(iso3)
+        qol = round(h[0] * 100) if h else None
+        countries_out.append({
+            "code": iso2,
+            "name": name,
+            "incomeFactor": income_factor,
+            "costOfLiving": cost,
+            "qualityOfLife": qol,
+            "gniPppUsd": round(g[0]) if g else None,
+            "hdi": round(h[0], 3) if h else None,
+            "years": {
+                "gni": g[1] if g else None,
+                "hdi": h[1] if h else None,
+            },
+        })
+
+    occupations_out = []
+    missing = []
+    for occ_id, label, category, soc in OCCUPATIONS:
+        rec = bls.get(soc)
+        if rec is None:  # fall back to the broad SOC group (…x0)
+            rec = bls.get(soc[:-1] + "0")
+        us_median = rec[0] if rec else None
+        if rec is None:
+            missing.append((occ_id, soc))
+        occupations_out.append({
+            "id": occ_id,
+            "label": label,
+            "category": category,
+            "soc": soc,
+            "socTitle": rec[1] if rec else None,
+            "usMedianUsd": us_median,
+        })
+
+    dataset = {
+        "meta": {
+            "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "currency": "USD",
+            "measure": "gross annual; US medians (BLS) scaled by national income level",
+            "methodology": (
+                "salary(occupation, country) = US median annual wage (BLS OEWS 2023) "
+                "× income_factor(country), where income_factor = GNI per capita PPP "
+                "(World Bank) relative to the US. Cost of living = relative price level "
+                "(World Bank PPP ÷ exchange rate, US baseline 60). Quality of life = "
+                "UNDP HDI × 100. Per-country-per-occupation values are ESTIMATES, not "
+                "directly measured."
+            ),
+            "sources": [
+                {"id": "worldbank", "name": "World Bank — World Development Indicators",
+                 "indicators": ["NY.GNP.PCAP.PP.CD", "PA.NUS.PPP", "PA.NUS.FCRF"],
+                 "license": "CC BY 4.0", "url": "https://data.worldbank.org/"},
+                {"id": "undp", "name": "UNDP — Human Development Report (HDI)",
+                 "license": "CC BY 3.0 IGO", "url": "https://hdr.undp.org/"},
+                {"id": "bls", "name": "US BLS — Occupational Employment and Wage Statistics (OEWS) May 2023",
+                 "license": "Public domain", "url": "https://www.bls.gov/oes/"},
+            ],
+        },
+        "countries": countries_out,
+        "occupations": occupations_out,
+    }
+
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(dataset, f, ensure_ascii=False, indent=2)
+
+    print(f"\nWrote {OUT}")
+    print(f"Countries: {len(countries_out)}  Occupations: {len(occupations_out)}")
+    if missing:
+        print("WARNING — no BLS median for:", missing)
+    # quick sanity print
+    for o in occupations_out[:12]:
+        print(f"  {o['id']:22} {o['soc']:8} {str(o['usMedianUsd']):>8}  {o['socTitle']}")
+
+
+if __name__ == "__main__":
+    main()
