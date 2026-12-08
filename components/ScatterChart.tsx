@@ -111,10 +111,15 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
 
   const { w, h } = size;
   const compact = w < 520;
-  const m = { top: 24, right: 22, bottom: 20, left: 50 };
+  const m = {
+    top: 24,
+    right: compact ? 14 : 22,
+    bottom: 20,
+    left: compact ? 40 : 50,
+  };
   const iw = Math.max(10, w - m.left - m.right);
   const ih = Math.max(10, h - m.top - m.bottom);
-  const r = compact ? 11 : 13;
+  const r = compact ? 9 : 13;
 
   const maxSalary = niceMax(Math.max(...points.map((p) => p.salary), 1));
   // Fit the x-axis to the actual spread of the metric (real-world indices like
@@ -145,7 +150,7 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
   const hovered = placed.find((p) => p.code === hover) ?? null;
 
   return (
-    <div ref={wrapRef} className="relative h-[500px] w-full select-none sm:h-[540px]">
+    <div ref={wrapRef} className="relative h-[580px] w-full select-none sm:h-[540px]">
       <svg width={w} height={h} className="overflow-visible">
         <defs>
           <linearGradient id="quadGood" x1="0" y1="1" x2="1" y2="0">
@@ -182,8 +187,16 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
 
         {/* y axis labels */}
         {yTicks.map((t) => (
-          <text key={t} x={m.left - 12} y={y(t) + 4} textAnchor="end" className="tabular" fill="var(--text-muted)" fontSize={12}>
-            {fmtMoney(t)}
+          <text
+            key={t}
+            x={m.left - (compact ? 6 : 12)}
+            y={y(t) + 4}
+            textAnchor="end"
+            className="tabular"
+            fill="var(--text-muted)"
+            fontSize={compact ? 10 : 12}
+          >
+            {compact ? fmtMoney(t).replace("$", "") : fmtMoney(t)}
           </text>
         ))}
 
