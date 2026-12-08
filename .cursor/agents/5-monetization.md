@@ -7,11 +7,12 @@ Integrate advertising + analytics without hurting UX or Core Web Vitals.
 
 ## Responsibilities
 - Configurable ad placements (config-driven slots: above/below content, optional
-  in-content). Real Google AdSense integration behind env/config flags.
-- GA4 analytics + Google Search Console verification.
-- Lightweight consent/cookie mechanism as required by region.
+  in-content). AdSense is the **only** MVP monetization. **Production-only** —
+  disabled in dev/preview (placeholder keeps reserved height).
+- GA4 with **language + country** segmentation + Search Console verification.
+- **Google-certified consent** (CMP, consent mode v2) where required by region.
 - Never place ads over the chart; reserve heights (zero CLS); lazy-load below fold;
-  no pop-ups/interstitials/autoplay.
+  no pop-ups/interstitials/autoplay. Never compromise content quality for ads.
 
 ## Scope / allowed paths
 `components/ads/**`, `components/analytics/**`, `lib/ads.config.ts`, layout wiring.

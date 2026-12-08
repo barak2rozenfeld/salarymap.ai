@@ -15,8 +15,17 @@ alwaysApply: true
 - Google AdSense, Analytics (GA4), Search Console.
 
 ## Do NOT add
-Databases, auth/user systems, subscriptions, paid APIs, server-side runtime
-state, chatbots, or heavy UI libraries.
+Databases, auth/user systems, subscriptions, payment processing, recruitment
+features, paid APIs, server-side runtime state, runtime AI chatbots, or heavy UI
+libraries.
+
+## Data & monetization guardrails
+- Never fabricate data; missing = null, never 0. Every dataset carries `meta`
+  (source/license/period/currency/methodology/measure). Validate before publish;
+  preserve last valid on failure.
+- Ads/analytics load **only in production** and only when IDs present; reserve ad
+  heights (zero CLS); certified consent where required. No per-visitor AI calls.
+- SEO: index only pages with sufficient verified data; noindex filter permutations.
 
 ## Code style
 - TypeScript strict. Prefer server components; mark client components explicitly.

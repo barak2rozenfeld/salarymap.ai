@@ -21,8 +21,11 @@ Owners: ARCH, RES(Research), DE(Data Eng), FE(Frontend), SEO, MON, DEVOPS, QA
 | FE-2 | `lib/data.ts` readers from `data/*.json` | FE | P-5 | `buildPoints` returns typed points | ⬜ |
 | FE-3 | Hero page `/salary/<occupation>` (SSG) | FE | FE-1,FE-2 | Page builds per occupation; selectors work | ⬜ |
 | FE-4 | Data table + summary under chart | FE | FE-3 | Accessible table matches chart | ⬜ |
-| DE-1 | Pipeline skeleton `scripts/` + validator | DE | P-5 | `validate.py` passes on sample; idempotent | ⬜ |
-| DE-2 | Generate illustrative JSON set (6×~10) | DE | DE-1 | Files conform to schema; sample updated | ⬜ |
+| DE-1 | Pipeline skeleton `scripts/` + validator (meta+measure+license checks) | DE | P-5 | `validate.py` passes on sample; idempotent; rejects bad meta | ⬜ |
+| DE-2 | Generate illustrative JSON set (6×~10) with `meta` blocks | DE | DE-1 | Files conform to schema; sample updated | ⬜ |
+| DE-4 | Atomic promote + preserve-last-valid on failure | DE | DE-1 | Failed validation keeps prior data; promote only on pass | ⬜ |
+| FE-5 | Config-driven viz engine (`lib/viz` ChartSpec→option) | FE | FE-1 | One engine renders scatter; user picks dimension/axes | ⬜ |
+| FE-6 | Shareable URL (spec in URL) + OG preview image | FE | FE-5,SEO-1 | Share link reproduces chart; OG image renders | ⬜ |
 | RES-1 | Source research → `docs/DATA_SOURCES.md` | RES | — | ≥1 licensed source per metric | ⬜ |
 | DE-3 | First real source adapter (post-RES-1) | DE | RES-1,DE-1 | Real data for 1 metric validated | 🔒 |
 
@@ -40,8 +43,10 @@ Owners: ARCH, RES(Research), DE(Data Eng), FE(Frontend), SEO, MON, DEVOPS, QA
 | SEO-1 | Locale-aware route scheme + dynamic pages | SEO | FE-3,I18N-2 | `/<locale>/salary|compare|cost` build | ⬜ |
 | SEO-2 | Localized metadata + JSON-LD + OG + hreflang/x-default/canonical | SEO | SEO-1 | Per-locale meta; hreflang cluster valid | ⬜ |
 | SEO-3 | Multilingual sitemap(s) + robots.txt | SEO | SEO-1 | Sitemap lists all locales w/ alternates | ⬜ |
-| MON-1 | Config-driven ad slots + AdSlot | MON | FE-3 | Slots render, fixed height, CLS~0 | ⬜ |
-| MON-2 | AdSense + GA4 + consent (config-gated) | MON | MON-1 | Load only w/ IDs; consent works | ⬜ |
+| SEO-4 | Indexing control (noindex filter combos; canonical→base; sitemap gating) | SEO | SEO-1,SEO-3 | Only verified-data pages indexable; permutations noindexed | ⬜ |
+| MON-1 | Config-driven ad slots + AdSlot (prod-only; placeholder elsewhere) | MON | FE-3 | Slots render, fixed height, CLS~0; off in dev/preview | ⬜ |
+| MON-2 | AdSense + GA4 (lang+country dims), prod-gated | MON | MON-1 | Load only w/ IDs in production | ⬜ |
+| MON-3 | Google-certified consent (CMP, consent mode v2) | MON | MON-2 | Consent gates ads/analytics by region | ⬜ |
 
 ## Milestone 4 — Release (QA → DEVOPS)
 | ID | Task | Owner | Deps | Acceptance | Status |
@@ -49,8 +54,11 @@ Owners: ARCH, RES(Research), DE(Data Eng), FE(Frontend), SEO, MON, DEVOPS, QA
 | QA-1 | Functional + data-quality tests | QA | M2,M3 | Targeted tests pass | ⬜ |
 | QA-2 | a11y + perf (CWV) + security pass | QA | QA-1 | Budgets met; AA; no secrets client | ⬜ |
 | OPS-1 | CI (typecheck/lint/test/build) | DEVOPS | M2 | CI green on PR | ⬜ |
-| OPS-2 | Cron data-update workflow | DEVOPS | DE-1 | Scheduled run commits JSON | ⬜ |
-| OPS-3 | Vercel deploy + env config | DEVOPS | QA-2 | Prod build live; envs set | ⬜ |
+| OPS-2 | Cron data-update workflow (validate→promote→commit) | DEVOPS | DE-1,DE-4 | Scheduled run publishes only valid data | ⬜ |
+| OPS-3 | Vercel deploy + prod/preview separation; ads off in preview | DEVOPS | QA-2 | Prod live; preview has no ads; secrets in store | ⬜ |
+| OPS-4 | No-deploy-on-unchanged-data guard | DEVOPS | OPS-2 | Identical data ⇒ no commit/deploy | ⬜ |
+| OPS-5 | Rollback + failure notifications | DEVOPS | OPS-2 | Failed run notifies; prior data/deploy restorable | ⬜ |
+| OPS-6 | Spending alerts + execution limits | DEVOPS | OPS-3 | Alerts configured; cron/exec bounded | ⬜ |
 
 ## Parallelizable (run at most 2 at once)
 - M2: **DE-1/DE-2 ∥ FE-1..FE-4**; RES-1 is an independent spike feeding DE-3.
@@ -68,3 +76,16 @@ Owners: ARCH, RES(Research), DE(Data Eng), FE(Frontend), SEO, MON, DEVOPS, QA
 - [ ] Ad slots present (config-gated) with zero CLS; GA4 wired (lang+country params).
 - [ ] Lighthouse Performance + SEO green; WCAG AA basics; no client secrets.
 - [ ] CI green; deployable to Vercel. Adding a language = config + file (verified).
+- [ ] Data files carry `meta` (source/license/period/currency/methodology/measure);
+      validator rejects bad data; failed updates preserve last valid; unchanged data ⇒ no deploy.
+- [ ] Ads disabled in dev/preview; certified consent gate; no secrets in client/repo.
+
+## Post-MVP backlog (build on the same engine; NOT in MVP)
+| ID | Task | Owner | Rationale (must serve data/traffic/revenue/ops) |
+|----|------|-------|--------------------------------------------------|
+| PM-1 | Downloadable branded charts (PNG) | FE | Organic growth (shares/backlinks) |
+| PM-2 | Embeddable charts with attribution | FE | Organic growth (backlinks) |
+| PM-3 | Additional chart kinds (map, box/range) | FE | Content depth for SEO |
+| PM-4 | Localized entity names (occupations/countries) | FE/SEO | Multilingual content quality |
+Everything else (auth, subscriptions, payments, recruitment, runtime chatbot) is
+**out of scope by product boundary** and will not be built.

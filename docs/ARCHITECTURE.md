@@ -59,7 +59,35 @@ no extra infra/DNS/deploys. Full spec in `docs/I18N.md`.
 ## Environments & config
 - Env (Vercel + `.env.example`): `NEXT_PUBLIC_ADSENSE_CLIENT`,
   `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_ADS_ENABLED`, optional free-tier FX key.
-- Ads/analytics load only when their IDs/flags are present.
+- Ads/analytics load only when their IDs/flags are present **and**
+  `VERCEL_ENV === "production"`. **Ads are disabled in development and preview.**
+- Separate **production** and **preview** environments (Vercel default: PRs →
+  preview, `main` → production). Secrets live only in Vercel/GitHub secret stores.
+
+## Reliability & automation
+- GitHub Actions: (1) **CI** on PRs (typecheck, lint, tests, build);
+  (2) **scheduled data update** (cron) → run pipeline → validate → promote only on
+  success → commit regenerated `data/` → deploy.
+- **No-op guard**: if the regenerated `data/` is byte-identical to committed data,
+  skip commit/deploy (avoid needless builds/costs).
+- **Preserve last valid** on validation failure (see DATA_SCHEMA) + **rollback**
+  (revert the data commit / redeploy previous) and **failure notification**
+  (GitHub Action status → email/Slack/issue).
+
+## Visualization engine
+- A single reusable, **config-driven** chart engine on ECharts: a chart spec
+  (dimensions, axes, series, metric) → ECharts option. UI lets users pick the
+  comparison dimension and axes. Same engine powers all page types.
+- Organic-growth features built on the engine: shareable URLs (chart state encoded
+  in query/path) + auto social preview (OG) images. *Downloadable branded charts*
+  and *embeddable charts with attribution* are planned on the same engine but are
+  **post-MVP** (kept out of MVP scope to stay simple).
+
+## Cost & security guardrails
+- Static generation + caching + preprocessed JSON; **no per-visitor AI calls**;
+  no DB/paid APIs. AI only in the offline pipeline (optional, internal).
+- Configure Vercel/GitHub **spending alerts and execution limits**; cron frequency
+  bounded. Never expose credentials (no secrets in client bundles or repo).
 
 ## Non-functional
 CWV budgets (LCP < 2.5s, CLS < 0.05, INP < 200ms), WCAG AA, no secrets client-side,

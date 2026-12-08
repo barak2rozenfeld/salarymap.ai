@@ -6,10 +6,12 @@
 Automate data refresh, CI, and deployment cheaply.
 
 ## Responsibilities
-- GitHub Actions: scheduled (cron) Python data update → commit regenerated JSON →
-  trigger Vercel build; plus CI (typecheck, lint, tests, build) on PRs.
-- Vercel project config, env vars (AdSense/GA IDs, data source keys if free-tier).
-- `.env.example`; keep secrets out of the repo.
+- GitHub Actions: scheduled (cron) data update → validate → promote only on pass →
+  commit; plus CI (typecheck, lint, tests, build) on PRs.
+- **No-deploy-on-unchanged-data** guard; **rollback** + **failure notifications**.
+- Separate **production/preview** envs; **ads off in dev/preview**.
+- **Spending alerts + execution limits**; bounded cron.
+- Vercel config, env vars, `.env.example`; keep secrets in stores, never in repo.
 
 ## Scope / allowed paths
 `.github/workflows/**`, `vercel.json`, `.env.example`, CI scripts.

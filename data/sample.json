@@ -10,16 +10,21 @@
     { "code": "PT", "name": "Portugal", "iso3": "PRT", "currency": "EUR", "region": "Europe" }
   ],
   "indices": {
-    "quality-of-life": { "metric": "quality-of-life", "source": "Illustrative", "updated": "2026-12", "values": { "CH": 84, "US": 46, "PT": 30 } },
-    "cost-of-living": { "metric": "cost-of-living", "source": "Illustrative", "updated": "2026-12", "values": { "CH": 95, "US": 76, "PT": 48 } }
+    "quality-of-life": { "metric": "quality-of-life", "meta": { "source": "Illustrative", "license": "N/A", "reportingPeriod": "2024", "currency": "N/A", "lastUpdated": "2026-12-08" }, "values": { "CH": 84, "US": 46, "PT": 30 } },
+    "cost-of-living": { "metric": "cost-of-living", "meta": { "source": "Illustrative", "license": "N/A", "reportingPeriod": "2024", "currency": "N/A", "lastUpdated": "2026-12-08" }, "values": { "CH": 95, "US": 76, "PT": 48 } }
   },
   "salaries": {
     "software-engineer": {
-      "occupationId": "software-engineer", "currency": "USD", "source": "Illustrative", "updated": "2026-12",
+      "occupationId": "software-engineer",
+      "meta": {
+        "source": "Illustrative", "license": "N/A", "reportingPeriod": "2024",
+        "currency": "USD", "lastUpdated": "2026-12-08",
+        "measure": { "basis": "gross", "statistic": "median", "scope": "base" }
+      },
       "byCountry": {
-        "CH": { "grossMedian": 142000, "min": 110000, "max": 185000, "byExperience": { "junior": 95000, "mid": 142000, "senior": 190000 } },
-        "US": { "grossMedian": 135000 },
-        "PT": { "grossMedian": 38000 }
+        "CH": { "value": 142000, "min": 110000, "max": 185000, "byExperience": { "junior": 95000, "mid": 142000, "senior": 190000 } },
+        "US": { "value": 135000 },
+        "PT": { "value": 38000 }
       }
     }
   }
