@@ -52,6 +52,7 @@
     "Healthcare": "Healthcare",
     "Engineering": "Engineering",
     "Business": "Business",
+    "Management": "Management",
     "Finance": "Finance",
     "Science": "Science",
     "Legal": "Legal",
@@ -60,6 +61,7 @@
     "Trades": "Trades",
     "Transport": "Transport",
     "Hospitality": "Hospitality",
+    "Services": "Services",
     "Public Service": "Public Service"
   },
   "insight": {

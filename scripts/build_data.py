@@ -48,6 +48,30 @@ COUNTRIES = [
     ("JP", "JPN", "Japan"),
     ("ES", "ESP", "Spain"),
     ("PT", "PRT", "Portugal"),
+    ("FR", "FRA", "France"),
+    ("IT", "ITA", "Italy"),
+    ("NO", "NOR", "Norway"),
+    ("AT", "AUT", "Austria"),
+    ("BE", "BEL", "Belgium"),
+    ("LU", "LUX", "Luxembourg"),
+    ("NZ", "NZL", "New Zealand"),
+    ("KR", "KOR", "South Korea"),
+    ("PL", "POL", "Poland"),
+    ("CZ", "CZE", "Czechia"),
+    ("GR", "GRC", "Greece"),
+    ("AE", "ARE", "United Arab Emirates"),
+    ("SA", "SAU", "Saudi Arabia"),
+    ("IN", "IND", "India"),
+    ("CN", "CHN", "China"),
+    ("BR", "BRA", "Brazil"),
+    ("MX", "MEX", "Mexico"),
+    ("ZA", "ZAF", "South Africa"),
+    ("TR", "TUR", "Türkiye"),
+    ("AR", "ARG", "Argentina"),
+    ("ID", "IDN", "Indonesia"),
+    ("TH", "THA", "Thailand"),
+    ("VN", "VNM", "Vietnam"),
+    ("PH", "PHL", "Philippines"),
 ]
 
 # ── 50 occupations: id, label, category, US SOC detailed code (2018 SOC) ──────
@@ -107,6 +131,41 @@ OCCUPATIONS = [
     ("police-officer", "Police Officer", "Public Service", "33-3051"),
     ("firefighter", "Firefighter", "Public Service", "33-2011"),
     ("social-worker", "Social Worker", "Public Service", "21-1029"),
+    # ── Technology (more) ──
+    ("database-administrator", "Database Administrator", "Technology", "15-1242"),
+    ("network-engineer", "Network Engineer", "Technology", "15-1241"),
+    ("systems-analyst", "Systems Analyst", "Technology", "15-1211"),
+    # ── Healthcare (more) ──
+    ("anesthesiologist", "Anesthesiologist", "Healthcare", "29-1211"),
+    ("psychiatrist", "Psychiatrist", "Healthcare", "29-1223"),
+    ("pediatrician", "Pediatrician", "Healthcare", "29-1221"),
+    ("nurse-practitioner", "Nurse Practitioner", "Healthcare", "29-1171"),
+    ("optometrist", "Optometrist", "Healthcare", "29-1041"),
+    ("dental-hygienist", "Dental Hygienist", "Healthcare", "29-1292"),
+    ("paramedic", "Paramedic", "Healthcare", "29-2043"),
+    ("occupational-therapist", "Occupational Therapist", "Healthcare", "29-1122"),
+    # ── Science (more) ──
+    ("physicist", "Physicist", "Science", "19-2012"),
+    ("statistician", "Statistician", "Science", "15-2041"),
+    ("environmental-scientist", "Environmental Scientist", "Science", "19-2041"),
+    # ── Management ──
+    ("ceo", "Chief Executive (CEO)", "Management", "11-1011"),
+    ("operations-manager", "Operations Manager", "Management", "11-1021"),
+    ("project-manager", "Project Manager", "Management", "13-1082"),
+    ("financial-manager", "Financial Manager", "Management", "11-3031"),
+    ("construction-manager", "Construction Manager", "Management", "11-9021"),
+    # ── Finance (more) ──
+    ("loan-officer", "Loan Officer", "Finance", "13-2072"),
+    # ── Creative (more) ──
+    ("interior-designer", "Interior Designer", "Creative", "27-1025"),
+    ("translator", "Translator & Interpreter", "Creative", "27-3091"),
+    # ── Education (more) ──
+    ("librarian", "Librarian", "Education", "25-4022"),
+    # ── Services ──
+    ("real-estate-agent", "Real Estate Agent", "Services", "41-9022"),
+    ("fitness-trainer", "Fitness Trainer", "Services", "39-9031"),
+    ("hairdresser", "Hairdresser", "Services", "39-5012"),
+    ("massage-therapist", "Massage Therapist", "Services", "31-9011"),
 ]
 
 

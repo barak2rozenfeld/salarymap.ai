@@ -52,14 +52,16 @@
     "Healthcare": "בריאות",
     "Engineering": "הנדסה",
     "Business": "עסקים",
+    "Management": "ניהול",
     "Finance": "פיננסים",
     "Science": "מדע",
     "Legal": "משפטים",
     "Education": "חינוך",
     "Creative": "יצירה ועיצוב",
-    "Trades": "מקצועות הדרכה",
+    "Trades": "עבודות מקצועיות",
     "Transport": "תחבורה",
     "Hospitality": "אירוח",
+    "Services": "שירותים",
     "Public Service": "שירות ציבורי"
   },
   "insight": {

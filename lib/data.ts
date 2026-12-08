@@ -80,6 +80,7 @@ export const CATEGORY_ORDER = [
   "Healthcare",
   "Engineering",
   "Business",
+  "Management",
   "Finance",
   "Science",
   "Legal",
@@ -88,6 +89,7 @@ export const CATEGORY_ORDER = [
   "Trades",
   "Transport",
   "Hospitality",
+  "Services",
   "Public Service",
 ] as const;
 
