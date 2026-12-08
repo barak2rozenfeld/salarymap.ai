@@ -1,0 +1,31 @@
+---
+description: SalaryMap.ai stack and code conventions
+alwaysApply: true
+---
+
+# Project Conventions
+
+## Stack (authoritative)
+- Next.js (App Router) + TypeScript — SSG/ISR, static-first.
+- Tailwind CSS v4 for styling.
+- Apache ECharts for all data visualizations (via a thin React wrapper).
+- Python (stdlib + pandas allowed) for data collection/validation/normalization.
+- JSON files under `data/` as the MVP data store (no database).
+- GitHub Actions for scheduled data updates; Vercel for hosting.
+- Google AdSense, Analytics (GA4), Search Console.
+
+## Do NOT add
+Databases, auth/user systems, subscriptions, paid APIs, server-side runtime
+state, chatbots, or heavy UI libraries.
+
+## Code style
+- TypeScript strict. Prefer server components; mark client components explicitly.
+- Keep components small and typed; shared types live in `lib/types.ts`.
+- Charts render from the shared data schema only (see `docs/DATA_SCHEMA.md`).
+- Every indexable page: unique title/meta, H1 question, text summary, data table,
+  internal links, JSON-LD. Reserve ad slot heights (zero CLS).
+- Python scripts are deterministic and idempotent; write to `data/`.
+
+## Source of truth
+`AGENTS.md`, `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SCHEMA.md`,
+`docs/INTERFACES.md`, and `TASKS.md`. Update `TASKS.md` as work progresses.

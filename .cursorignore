@@ -1,0 +1,27 @@
+﻿node_modules/
+.next/
+dist/
+build/
+coverage/
+.venv/
+__pycache__/
+
+# Large datasets — agents use the schema + data/sample.json instead
+data/raw/
+data/generated/
+*.csv
+*.parquet
+*.xlsx
+
+# Logs
+*.log
+logs/
+
+# Secrets
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Lockfiles
+package-lock.json

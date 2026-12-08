@@ -1,0 +1,43 @@
+---
+description: Token and cost optimization
+alwaysApply: true
+---
+
+# Token Efficiency Rules
+
+## Agent Management
+- Use a maximum of 2 concurrent subagents.
+- Delegate only when parallel execution adds value.
+- Do not recursively spawn subagents.
+- Prefer low-cost models for routine tasks.
+- Use expensive reasoning models only when necessary.
+
+## Context Management
+- Read only files relevant to the current task.
+- Never scan the entire repository unnecessarily.
+- Use targeted searches before reading files.
+- Do not load large datasets into the model context.
+- Read logs selectively and summarize long outputs.
+- Reuse existing documentation and decisions.
+
+## Execution
+- Implement the simplest working solution.
+- Avoid unnecessary refactoring.
+- Do not rewrite working code.
+- Do not repeat completed research.
+- Avoid duplicate implementations.
+- Stop after 2 failed fix attempts and report the blocker.
+- Run targeted tests before running the full test suite.
+- Stop when acceptance criteria are satisfied.
+
+## Communication
+- Keep responses concise.
+- Do not print complete files in chat.
+- Do not explain obvious implementation details.
+- Report only changes, test results, and blockers.
+
+## Budget
+- Do not enable paid APIs or external services.
+- Avoid expensive models without a clear reason.
+- Do not launch additional agents unnecessarily.
+- Request approval before expanding the task scope.

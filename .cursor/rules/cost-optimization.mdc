@@ -1,0 +1,39 @@
+---
+description: Cost optimization policy for this bootstrapped commercial project
+alwaysApply: true
+---
+
+# Cost Optimization Policy
+
+This is a bootstrapped commercial project. Minimize AI token consumption and
+operational costs while maintaining product quality.
+
+- Operate in cost-efficient mode by default.
+- Use no more than two concurrent subagents. Prefer sequential execution when
+  tasks are dependent.
+- Do not spawn additional agents, perform repeated research, scan the entire
+  repository, or use expensive reasoning models unless necessary.
+- Maintain a concise `TASKS.md` file containing completed tasks, current
+  progress, and remaining work.
+- Complete one milestone at a time. Stop at the end of each milestone and report
+  the results.
+- Do not expand the project scope without approval.
+- Prefer deterministic scripts, automated tests, and existing libraries over
+  AI-based processing.
+- Treat token efficiency as a project acceptance criterion.
+
+## Model routing (which model for which task)
+
+| Task type                 | Model tier  | Example slug (configurable)      |
+|---------------------------|-------------|----------------------------------|
+| Architecture planning     | Advanced    | claude-opus-4-8-thinking-high    |
+| Technology decisions      | Advanced    | claude-opus-4-8-thinking-high    |
+| Writing components        | Economical  | claude-sonnet-5-5-medium         |
+| Python development        | Economical  | claude-sonnet-5-5-medium         |
+| CSS fixes                 | Economical  | composer-2.5-fast                |
+| Documentation             | Economical  | composer-2.5-fast                |
+| SEO work                  | Economical  | claude-sonnet-5-5-medium         |
+| Complex bug solving       | Advanced    | claude-opus-4-8-thinking-high    |
+| Final code review         | Advanced    | claude-opus-4-8-thinking-high    |
+
+These are defaults; the orchestrator may override per task with justification.

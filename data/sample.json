@@ -1,0 +1,26 @@
+{
+  "_note": "Small illustrative sample matching docs/DATA_SCHEMA.md. Not real data.",
+  "occupations": [
+    { "id": "software-engineer", "label": "Software Engineer", "category": "Technology", "iscoCode": "2512" },
+    { "id": "doctor", "label": "Doctor", "category": "Healthcare", "iscoCode": "2211" }
+  ],
+  "countries": [
+    { "code": "CH", "name": "Switzerland", "iso3": "CHE", "currency": "CHF", "region": "Europe" },
+    { "code": "US", "name": "United States", "iso3": "USA", "currency": "USD", "region": "Americas" },
+    { "code": "PT", "name": "Portugal", "iso3": "PRT", "currency": "EUR", "region": "Europe" }
+  ],
+  "indices": {
+    "quality-of-life": { "metric": "quality-of-life", "source": "Illustrative", "updated": "2026-12", "values": { "CH": 84, "US": 46, "PT": 30 } },
+    "cost-of-living": { "metric": "cost-of-living", "source": "Illustrative", "updated": "2026-12", "values": { "CH": 95, "US": 76, "PT": 48 } }
+  },
+  "salaries": {
+    "software-engineer": {
+      "occupationId": "software-engineer", "currency": "USD", "source": "Illustrative", "updated": "2026-12",
+      "byCountry": {
+        "CH": { "grossMedian": 142000, "min": 110000, "max": 185000, "byExperience": { "junior": 95000, "mid": 142000, "senior": 190000 } },
+        "US": { "grossMedian": 135000 },
+        "PT": { "grossMedian": 38000 }
+      }
+    }
+  }
+}
