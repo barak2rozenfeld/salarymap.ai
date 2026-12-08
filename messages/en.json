@@ -28,6 +28,25 @@
     "salary": "Salary",
     "advertisement": "ADVERTISEMENT"
   },
+  "stats": {
+    "highest": "Highest salary",
+    "lowest": "Lowest salary",
+    "average": "Average salary",
+    "bestValue": "Best real value",
+    "perYear": "per year",
+    "adjustedHint": "cost-adjusted"
+  },
+  "table": {
+    "title": "Full breakdown by country",
+    "rank": "#",
+    "country": "Country",
+    "gross": "Gross / year",
+    "monthly": "Monthly",
+    "cost": "Cost of living",
+    "quality": "Quality of life",
+    "adjusted": "Real value*",
+    "note": "* Gross salary adjusted for local cost of living — higher means more real purchasing power. Indices are 0–100. Illustrative data."
+  },
   "categories": {
     "Technology": "Technology",
     "Healthcare": "Healthcare",

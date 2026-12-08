@@ -6,6 +6,8 @@ import Dropdown from "./Dropdown";
 import ScatterChart from "./ScatterChart";
 import SalaryBars from "./SalaryBars";
 import InsightSummary from "./InsightSummary";
+import StatCards from "./StatCards";
+import DataTable from "./DataTable";
 import AdSlot from "./AdSlot";
 import { useI18n } from "./LocaleProvider";
 import {
@@ -13,6 +15,8 @@ import {
   OCCUPATIONS,
   buildPoints,
   buildRanking,
+  buildTable,
+  keyStats,
   type MetricId,
 } from "@/lib/data";
 
@@ -29,6 +33,8 @@ export default function SalaryExplorer() {
   const metricLabel = t(`metrics.${metric.id}`);
   const points = useMemo(() => buildPoints(occId, metric), [occId, metric]);
   const ranking = useMemo(() => buildRanking(occId), [occId]);
+  const table = useMemo(() => buildTable(occId), [occId]);
+  const stats = useMemo(() => keyStats(table), [table]);
 
   const quickPicks = OCCUPATIONS.filter((o) => o.id !== occId).slice(0, 5);
 
@@ -92,6 +98,8 @@ export default function SalaryExplorer() {
 
       {view === "map" ? <ScatterChart points={points} metric={metric} /> : <SalaryBars points={ranking} />}
 
+      <StatCards stats={stats} />
+
       <InsightSummary occupation={occ.label} points={points} metricLabel={metricLabel} />
 
       {/* controls */}
@@ -116,6 +124,8 @@ export default function SalaryExplorer() {
           searchable
         />
       </div>
+
+      <DataTable rows={table} />
 
       <AdSlot className="mt-6" />
 

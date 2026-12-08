@@ -215,3 +215,48 @@ export function buildRanking(occupationId: string): Point[] {
     x: 0,
   })).sort((a, b) => b.salary - a.salary);
 }
+
+// ── Full per-country breakdown (data table + key stats) ───────
+export type TableRow = {
+  code: string;
+  name: string;
+  gross: number; // gross annual USD
+  monthly: number; // gross monthly USD
+  costOfLiving: number; // 0–100 index
+  qualityOfLife: number; // 0–100 index
+  adjusted: number; // cost-of-living-adjusted annual USD (purchasing power)
+};
+
+/** Cost-of-living-adjusted salary; reference index 60 is neutral. */
+function adjustFor(gross: number, costOfLiving: number): number {
+  return Math.round((gross * (60 / costOfLiving)) / 1000) * 1000;
+}
+
+export function buildTable(occupationId: string): TableRow[] {
+  return COUNTRIES.map((c) => {
+    const gross = salaryFor(occupationId, c);
+    return {
+      code: c.code,
+      name: c.name,
+      gross,
+      monthly: Math.round(gross / 12 / 100) * 100,
+      costOfLiving: c.costOfLiving,
+      qualityOfLife: c.qualityOfLife,
+      adjusted: adjustFor(gross, c.costOfLiving),
+    };
+  }).sort((a, b) => b.gross - a.gross);
+}
+
+export type KeyStats = {
+  highest: TableRow;
+  lowest: TableRow;
+  bestValue: TableRow; // highest cost-of-living-adjusted salary
+  average: number;
+};
+
+export function keyStats(rows: TableRow[]): KeyStats | null {
+  if (!rows.length) return null;
+  const average = Math.round(rows.reduce((s, r) => s + r.gross, 0) / rows.length);
+  const bestValue = [...rows].sort((a, b) => b.adjusted - a.adjusted)[0];
+  return { highest: rows[0], lowest: rows[rows.length - 1], bestValue, average };
+}
