@@ -1,0 +1,130 @@
+{
+  "nav": {
+    "brand": "SalaryMap",
+    "menu": "Menu"
+  },
+  "hero": {
+    "titleBefore": "Waar kun je het best wonen als ",
+    "titleAfter": "?",
+    "rankingAfter": " · salaris per land",
+    "subtitle": "Salaris vs. {metric} · Geschat op basis van openbare data",
+    "subtitleRanking": "Bruto jaarsalaris (USD) · Geschat op basis van openbare data"
+  },
+  "views": {
+    "map": "Salariskaart",
+    "ranking": "Alleen salaris"
+  },
+  "you": {
+    "label": "Jouw land",
+    "focus": "Toon jouw regio op de kaart",
+    "choose": "Kies jouw land",
+    "addRegion": "Mijn regio toevoegen"
+  },
+  "regions": {
+    "all": "Alle regio's",
+    "europe": "Europa",
+    "americas": "Amerika's",
+    "asia": "Azië",
+    "middle-east": "Midden-Oosten",
+    "africa": "Afrika",
+    "oceania": "Oceanië"
+  },
+  "controls": {
+    "compareBy": "Vergelijk op",
+    "occupation": "Beroep",
+    "explore": "Ontdek andere beroepen",
+    "search": "Zoeken…"
+  },
+  "picker": {
+    "open": "Landen aanpassen",
+    "title": "Kies landen",
+    "search": "Landen zoeken…",
+    "selectAll": "Alles selecteren",
+    "clear": "Wissen",
+    "all": "Alle",
+    "none": "Geen",
+    "done": "Klaar",
+    "selectedOf": "{n} van {total} geselecteerd",
+    "empty": "Geen landen geselecteerd. Voeg er minstens één toe om de grafiek te zien."
+  },
+  "axis": {
+    "quality-of-life": "LEVENSKWALITEIT →",
+    "cost-of-living": "← BETAALBAAR        KOSTEN VAN LEVENSONDERHOUD →",
+    "take-home": "REËLE KOOPKRACHT →"
+  },
+  "quadrant": {
+    "quality-of-life": "HOOG LOON · GEWELDIG LEVEN",
+    "cost-of-living": "HOOG LOON · BETAALBAAR",
+    "take-home": "HOOG LOON · STERKE WAARDE"
+  },
+  "metrics": {
+    "quality-of-life": "Levenskwaliteit",
+    "cost-of-living": "Kosten van levensonderhoud",
+    "take-home": "Reële koopkracht"
+  },
+  "chart": {
+    "salary": "Salaris",
+    "advertisement": "ADVERTENTIE"
+  },
+  "stats": {
+    "highest": "Hoogste salaris",
+    "lowest": "Laagste salaris",
+    "average": "Gemiddeld salaris",
+    "bestValue": "Beste reële waarde",
+    "perYear": "per jaar",
+    "adjustedHint": "gecorrigeerd voor kosten"
+  },
+  "table": {
+    "title": "Volledig overzicht per land",
+    "rank": "#",
+    "country": "Land",
+    "gross": "Bruto / jaar",
+    "monthly": "Maandelijks",
+    "cost": "Kosten van levensonderhoud",
+    "quality": "Levenskwaliteit",
+    "adjusted": "Reële waarde*",
+    "note": "* Brutosalaris gecorrigeerd voor de lokale kosten van levensonderhoud, dus een hogere waarde betekent meer reële koopkracht. Indexen lopen van 0 tot 100."
+  },
+  "categories": {
+    "Technology": "Technologie",
+    "Healthcare": "Gezondheidszorg",
+    "Engineering": "Techniek",
+    "Business": "Business",
+    "Management": "Management",
+    "Finance": "Financiën",
+    "Science": "Wetenschap",
+    "Legal": "Juridisch",
+    "Education": "Onderwijs",
+    "Creative": "Creatief",
+    "Trades": "Ambachten",
+    "Transport": "Transport",
+    "Hospitality": "Horeca",
+    "Services": "Diensten",
+    "Public Service": "Openbare dienst"
+  },
+  "insight": {
+    "topBottom": "{article} {occupation} verdient het meest in {topCountry} ({topSalary}) en het minst in {bottomCountry} ({bottomSalary}), een verschil van {spread}x over deze {count} landen. Het gemiddelde is {avg}.",
+    "balance": "Als je salaris afweegt tegen {metric}, springt {bestCountry} eruit als een sterke algemene keuze."
+  },
+  "sources": {
+    "heading": "Bronnen en methodologie",
+    "intro": "Elk cijfer is gebaseerd op openbare, commercieel gelicentieerde data. Salarissen zijn bruto jaarbedragen in USD; kosten van levensonderhoud en levenskwaliteit worden getoond als indexen van 0 tot 100.",
+    "method": "Methode: salaris = Amerikaans mediaanloon voor het beroep (BLS OEWS) geschaald naar het nationale inkomensniveau van elk land (BNI per hoofd, KKP, Wereldbank). Kosten van levensonderhoud = relatief prijsniveau (Wereldbank); levenskwaliteit = HDI van UNDP. Cijfers per land en beroep zijn schattingen, geen individuele metingen.",
+    "updated": "Data laatst opgebouwd op {date}",
+    "items": {
+      "worldbank": { "name": "Wereldbank (World Development Indicators)", "use": "Nationaal inkomen, prijzen en KKP", "license": "CC BY 4.0" },
+      "undp": { "name": "UNDP Human Development Report (HDI)", "use": "Levenskwaliteit (HDI)", "license": "CC BY 3.0 IGO" },
+      "bls": { "name": "U.S. Bureau of Labor Statistics (OEWS)", "use": "Amerikaanse mediaanlonen per beroep", "license": "Publiek domein" }
+    }
+  },
+  "footer": {
+    "note": "Geschat op basis van openbare data: Wereldbank, UNDP (HDI) en US BLS (OEWS)",
+    "updated": "Bijgewerkt op {date}"
+  },
+  "seo": {
+    "homeTitle": "SalaryMap.ai: de salarissen van de wereld in beeld",
+    "homeDescription": "Ontdek salarissen per beroep en land met interactieve grafieken.",
+    "salaryTitle": "Salaris van {occupation} wereldwijd",
+    "salaryDescription": "Waar verdient een {occupation} het meest, en waar is het echt de moeite waard om te wonen?"
+  }
+}

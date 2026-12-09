@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-09T07:38:57Z",
+    "generatedAt": "2026-12-09T07:52:56Z",
     "currency": "USD",
     "measure": "gross annual; US medians (BLS) scaled by national income level",
     "methodology": "salary(occupation, country) = US median annual wage (BLS OEWS 2023) × income_factor(country), where income_factor = GNI per capita PPP (World Bank) relative to the US. Cost of living = relative price level (World Bank PPP ÷ exchange rate, US baseline 60). Quality of life = UNDP HDI × 100. Per-country-per-occupation values are ESTIMATES, not directly measured.",
@@ -2887,6 +2887,206 @@
       "soc": "25-2021",
       "socTitle": "Elementary School Teachers, Except Special Education",
       "usMedianUsd": 63680
+    },
+    {
+      "id": "dance-instructor",
+      "label": "Dance Instructor",
+      "category": "Creative",
+      "soc": "25-3021",
+      "socTitle": "Self-Enrichment Teachers",
+      "usMedianUsd": 45330
+    },
+    {
+      "id": "choreographer",
+      "label": "Choreographer",
+      "category": "Creative",
+      "soc": "27-2032",
+      "socTitle": "Choreographers",
+      "usMedianUsd": 52000
+    },
+    {
+      "id": "systems-engineer",
+      "label": "Systems Engineer",
+      "category": "Engineering",
+      "soc": "17-2199",
+      "socTitle": "Engineers, All Other",
+      "usMedianUsd": 111970
+    },
+    {
+      "id": "actor",
+      "label": "Actor",
+      "category": "Creative",
+      "soc": "27-2011",
+      "socTitle": "Actors, Producers, and Directors",
+      "usMedianUsd": 76000
+    },
+    {
+      "id": "dancer",
+      "label": "Dancer",
+      "category": "Creative",
+      "soc": "27-2031",
+      "socTitle": "Dancers and Choreographers",
+      "usMedianUsd": 51900
+    },
+    {
+      "id": "music-director",
+      "label": "Music Director & Composer",
+      "category": "Creative",
+      "soc": "27-2041",
+      "socTitle": "Music Directors and Composers",
+      "usMedianUsd": 62590
+    },
+    {
+      "id": "tour-guide",
+      "label": "Tour Guide",
+      "category": "Hospitality",
+      "soc": "39-7011",
+      "socTitle": "Tour and Travel Guides",
+      "usMedianUsd": 36060
+    },
+    {
+      "id": "air-traffic-controller",
+      "label": "Air Traffic Controller",
+      "category": "Transport",
+      "soc": "53-2021",
+      "socTitle": "Air Traffic Controllers",
+      "usMedianUsd": 137380
+    },
+    {
+      "id": "ship-captain",
+      "label": "Ship Captain",
+      "category": "Transport",
+      "soc": "53-5021",
+      "socTitle": "Captains, Mates, and Pilots of Water Vessels",
+      "usMedianUsd": 88730
+    },
+    {
+      "id": "farmer",
+      "label": "Farmer & Ranch Manager",
+      "category": "Management",
+      "soc": "11-9013",
+      "socTitle": "Farmers, Ranchers, and Other Agricultural Managers",
+      "usMedianUsd": 83770
+    },
+    {
+      "id": "forester",
+      "label": "Forester",
+      "category": "Science",
+      "soc": "19-1032",
+      "socTitle": "Foresters",
+      "usMedianUsd": 67330
+    },
+    {
+      "id": "geoscientist",
+      "label": "Geoscientist",
+      "category": "Science",
+      "soc": "19-2042",
+      "socTitle": "Geoscientists, Except Hydrologists and Geographers",
+      "usMedianUsd": 92580
+    },
+    {
+      "id": "surveyor",
+      "label": "Surveyor",
+      "category": "Engineering",
+      "soc": "17-1022",
+      "socTitle": "Surveyors",
+      "usMedianUsd": 68540
+    },
+    {
+      "id": "nuclear-engineer",
+      "label": "Nuclear Engineer",
+      "category": "Engineering",
+      "soc": "17-2161",
+      "socTitle": "Nuclear Engineers",
+      "usMedianUsd": 125460
+    },
+    {
+      "id": "materials-engineer",
+      "label": "Materials Engineer",
+      "category": "Engineering",
+      "soc": "17-2131",
+      "socTitle": "Materials Engineers",
+      "usMedianUsd": 104100
+    },
+    {
+      "id": "epidemiologist",
+      "label": "Epidemiologist",
+      "category": "Healthcare",
+      "soc": "19-1041",
+      "socTitle": "Epidemiologists",
+      "usMedianUsd": 81390
+    },
+    {
+      "id": "athletic-trainer",
+      "label": "Athletic Trainer",
+      "category": "Healthcare",
+      "soc": "29-9091",
+      "socTitle": "Athletic Trainers",
+      "usMedianUsd": 57930
+    },
+    {
+      "id": "funeral-director",
+      "label": "Funeral Director",
+      "category": "Services",
+      "soc": "11-9171",
+      "socTitle": "Funeral Home Managers",
+      "usMedianUsd": 75660
+    },
+    {
+      "id": "baker",
+      "label": "Baker",
+      "category": "Trades",
+      "soc": "51-3011",
+      "socTitle": "Bakers",
+      "usMedianUsd": 34950
+    },
+    {
+      "id": "jeweler",
+      "label": "Jeweler",
+      "category": "Creative",
+      "soc": "51-9071",
+      "socTitle": "Jewelers and Precious Stone and Metal Workers",
+      "usMedianUsd": 47450
+    },
+    {
+      "id": "tailor",
+      "label": "Tailor & Dressmaker",
+      "category": "Creative",
+      "soc": "51-6052",
+      "socTitle": "Tailors, Dressmakers, and Custom Sewers",
+      "usMedianUsd": 36650
+    },
+    {
+      "id": "florist",
+      "label": "Florist",
+      "category": "Creative",
+      "soc": "27-1023",
+      "socTitle": "Floral Designers",
+      "usMedianUsd": 34690
+    },
+    {
+      "id": "makeup-artist",
+      "label": "Makeup Artist",
+      "category": "Creative",
+      "soc": "39-5091",
+      "socTitle": "Makeup Artists, Theatrical and Performance",
+      "usMedianUsd": 47390
+    },
+    {
+      "id": "curator",
+      "label": "Museum Curator",
+      "category": "Education",
+      "soc": "25-4012",
+      "socTitle": "Curators",
+      "usMedianUsd": 61750
+    },
+    {
+      "id": "zoologist",
+      "label": "Zoologist & Wildlife Biologist",
+      "category": "Science",
+      "soc": "19-1023",
+      "socTitle": "Zoologists and Wildlife Biologists",
+      "usMedianUsd": 70600
     }
   ]
 }

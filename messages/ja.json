@@ -1,0 +1,130 @@
+{
+  "nav": {
+    "brand": "SalaryMap",
+    "menu": "メニュー"
+  },
+  "hero": {
+    "titleBefore": "",
+    "titleAfter": "はどの国に住むのがよい？",
+    "rankingAfter": " · 国別の給与",
+    "subtitle": "給与と{metric} · 公開データに基づく推計",
+    "subtitleRanking": "年間総給与（USD）· 公開データに基づく推計"
+  },
+  "views": {
+    "map": "給与マップ",
+    "ranking": "給与のみ"
+  },
+  "you": {
+    "label": "あなたの国",
+    "focus": "地図であなたの地域を表示",
+    "choose": "あなたの国を選択",
+    "addRegion": "自分の地域を追加"
+  },
+  "regions": {
+    "all": "すべての地域",
+    "europe": "ヨーロッパ",
+    "americas": "南北アメリカ",
+    "asia": "アジア",
+    "middle-east": "中東",
+    "africa": "アフリカ",
+    "oceania": "オセアニア"
+  },
+  "controls": {
+    "compareBy": "比較の基準",
+    "occupation": "職業",
+    "explore": "他の職業を見る",
+    "search": "検索…"
+  },
+  "picker": {
+    "open": "国をカスタマイズ",
+    "title": "国を選択",
+    "search": "国を検索…",
+    "selectAll": "すべて選択",
+    "clear": "クリア",
+    "all": "すべて",
+    "none": "なし",
+    "done": "完了",
+    "selectedOf": "{total} 件中 {n} 件選択",
+    "empty": "国が選択されていません。グラフを表示するには少なくとも1つ追加してください。"
+  },
+  "axis": {
+    "quality-of-life": "生活の質 →",
+    "cost-of-living": "← 手頃        生活コスト →",
+    "take-home": "実質的な購買力 →"
+  },
+  "quadrant": {
+    "quality-of-life": "高給 · 高い生活の質",
+    "cost-of-living": "高給 · 手頃",
+    "take-home": "高給 · 高い価値"
+  },
+  "metrics": {
+    "quality-of-life": "生活の質",
+    "cost-of-living": "生活コスト",
+    "take-home": "実質的な購買力"
+  },
+  "chart": {
+    "salary": "給与",
+    "advertisement": "広告"
+  },
+  "stats": {
+    "highest": "最高給与",
+    "lowest": "最低給与",
+    "average": "平均給与",
+    "bestValue": "最も価値が高い",
+    "perYear": "年あたり",
+    "adjustedHint": "コスト調整済み"
+  },
+  "table": {
+    "title": "国別の詳細",
+    "rank": "#",
+    "country": "国",
+    "gross": "総額 / 年",
+    "monthly": "月額",
+    "cost": "生活コスト",
+    "quality": "生活の質",
+    "adjusted": "実質価値*",
+    "note": "* 現地の生活コストに合わせて調整した総給与で、値が高いほど実質的な購買力が高いことを示します。指数は0〜100です。"
+  },
+  "categories": {
+    "Technology": "テクノロジー",
+    "Healthcare": "医療",
+    "Engineering": "エンジニアリング",
+    "Business": "ビジネス",
+    "Management": "マネジメント",
+    "Finance": "金融",
+    "Science": "科学",
+    "Legal": "法律",
+    "Education": "教育",
+    "Creative": "クリエイティブ",
+    "Trades": "技能職",
+    "Transport": "運輸",
+    "Hospitality": "ホスピタリティ",
+    "Services": "サービス",
+    "Public Service": "公共サービス"
+  },
+  "insight": {
+    "topBottom": "{article}{occupation}の給与が最も高いのは{topCountry}（{topSalary}）、最も低いのは{bottomCountry}（{bottomSalary}）で、これら{count}か国の間で{spread}倍の差があります。平均は{avg}です。",
+    "balance": "給与と{metric}のバランスを考えると、{bestCountry}は総合的に優れた選択肢として際立ちます。"
+  },
+  "sources": {
+    "heading": "出典と方法論",
+    "intro": "すべての数値は、商用利用が許可された公開データに基づいています。給与は年間総額（USD）、生活コストと生活の質は0〜100の指数で示しています。",
+    "method": "方法：給与 = その職業の米国給与中央値（BLS OEWS）を、各国の国民所得水準（世界銀行の1人あたりGNI、購買力平価）で調整。生活コスト = 世界銀行の相対価格水準、生活の質 = UNDPのHDI。国別・職業別の数値は推計であり、個別に測定したものではありません。",
+    "updated": "データ最終生成日 {date}",
+    "items": {
+      "worldbank": { "name": "世界銀行（世界開発指標）", "use": "国民所得、物価、購買力平価", "license": "CC BY 4.0" },
+      "undp": { "name": "UNDP 人間開発報告書（HDI）", "use": "生活の質（HDI）", "license": "CC BY 3.0 IGO" },
+      "bls": { "name": "米国労働統計局（OEWS）", "use": "米国の職業別給与中央値", "license": "パブリックドメイン" }
+    }
+  },
+  "footer": {
+    "note": "公開データに基づく推計：世界銀行、UNDP（HDI）、米国BLS（OEWS）",
+    "updated": "更新日 {date}"
+  },
+  "seo": {
+    "homeTitle": "SalaryMap.ai：世界の給与を可視化",
+    "homeDescription": "インタラクティブなグラフで、職業別・国別の給与を探索しましょう。",
+    "salaryTitle": "{occupation}の世界の給与",
+    "salaryDescription": "{occupation}はどこで最も稼げ、どこが本当に住む価値があるのか？"
+  }
+}
