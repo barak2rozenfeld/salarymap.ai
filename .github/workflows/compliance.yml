@@ -1,0 +1,35 @@
+name: compliance
+
+# Automated legal/compliance gates. Deterministic, no network, no secrets.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Static compliance gate (brand / legal pages / trackers / secrets)
+        run: python scripts/compliance_check.py
+
+      - name: Data-source approval gate
+        run: python scripts/validate_sources.py
+
+      - name: Regenerate SBOM and fail if stale
+        run: |
+          node scripts/gen_sbom.mjs
+          git diff --exit-code -- data/sbom.json \
+            || (echo "::error::data/sbom.json is out of date; run 'node scripts/gen_sbom.mjs' and commit." && exit 1)

@@ -18,7 +18,20 @@ export default function ConsentBanner() {
 
   useEffect(() => {
     const stored = localStorage.getItem(KEY);
-    setChoice(stored);
+    if (stored === "granted" || stored === "denied") {
+      setChoice(stored);
+      setReady(true);
+      return;
+    }
+    // Respect the Global Privacy Control opt-out signal: if the browser sends
+    // GPC we treat it as a decline automatically (the user can still change it).
+    const gpc = (navigator as unknown as { globalPrivacyControl?: boolean }).globalPrivacyControl;
+    if (gpc === true) {
+      localStorage.setItem(KEY, "denied");
+      setChoice("denied");
+    } else {
+      setChoice(null);
+    }
     setReady(true);
   }, []);
 
