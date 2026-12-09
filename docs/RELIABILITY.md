@@ -1,6 +1,6 @@
 # Salary Reliability Improvement — Progress
 
-Branch: `feat/salary-reliability` (do **not** merge to `main` without approval).
+Status: Phases 0–2 merged into `main` (owner-approved for production, 2026-12-09).
 Concise, phase-by-phase log. See the audit in chat for the full problem analysis.
 
 ## Phase 0 — Baseline & Safety ✅ (in progress → complete)
@@ -69,6 +69,37 @@ Metrics: MAE, MdAPE, bias (mean signed %), Spearman of per-group country orderin
 Build clean (2,342 pages, ~2.4 min). Live spot-check: software engineer in Germany now
 **$91,000 nominal** (was $119,000 PPP). Identical-ranking still `1` — structural (P2/P3), by design untouched here.
 
-## Phase 2 — Official occupational data integration (next)
-Verified reachable sources (certifi): Eurostat SES, ILOSTAT SDMX, UK ONS/Nomis, StatCan WDS,
-data.gov.sg (Singapore MOM), BLS, World Bank. Add Tier-1 observed cells + ISCO↔SOC crosswalk + provenance.
+## Phase 2 — Official occupational data integration ✅ (license-clean scope)
+
+**Scope decision (important).** The parallel compliance audit (`docs/DATA_LICENSES.md`,
+`data/source_registry.json`) established that only **World Bank (CC BY 4.0)**, **US
+BLS OEWS (US public domain)** and **Eurostat SES (free reuse w/ attribution)** have
+licenses verified for commercial reuse. The other candidate occupational sources
+(OECD, ILOSTAT, UK ONS/Nomis, StatCan, Singapore MOM, Israel CBS) are **license-
+UNVERIFIED** and are therefore **not** integrated into production — doing so would
+violate the project rule against accepting ambiguous licensing terms. They remain
+registered as `unverified` and gated on owner/legal license confirmation.
+
+**Completed (verified sources only):**
+- **Occupational provenance** — production `data/dataset.json.meta` documents the
+  occupational basis (BLS OEWS SOC-coded US medians) and the income/price inputs
+  (World Bank). Every occupation carries its `soc` code.
+- **Crosswalk** — `data/crosswalk_soc_isco.json` maps SOC major groups → ISCO-08
+  (OC1–OC9), enabling cross-walking BLS occupations to the Eurostat ISCO benchmark.
+- **Official occupational benchmark integrated** — Eurostat SES (`data/benchmark.json`,
+  301 cells / 34 countries / 9 ISCO groups) is used as an independent, license-clean
+  calibration/validation source (not published as salary figures).
+- **Governance wired into the ETL** — `.github/workflows/update-data.yml` now runs
+  `validate_dataset.py` (integrity) + `validate_sources.py` (license/approval gate)
+  **before** publishing; a failure preserves the last valid dataset (nothing is
+  committed/pushed).
+
+**Gated on owner action (not blocking production):** confirm UNDP HDI and flagcdn
+terms; obtain license confirmation for any additional national occupational source
+before it can move from `unverified` → `approved` in the registry and be integrated.
+
+## Phase 3+ — remaining (tracked, not in this release)
+Country×occupation interaction model (removes the structural identical-ranking P1),
+per-record confidence/provenance schema + UI transparency badges, and the final
+benchmark report. These are the next milestone and do not block the current
+production release, which ships the corrected Phase 1 engine + verified data.

@@ -30,6 +30,15 @@ jobs:
       - name: Build dataset
         run: python scripts/build_data.py
 
+      # Validate-before-publish: if either gate fails the job stops here and the
+      # freshly built dataset is never committed/pushed, preserving the last
+      # valid published data.
+      - name: Validate dataset integrity
+        run: python scripts/validate_dataset.py
+
+      - name: Validate data-source licenses/approval
+        run: python scripts/validate_sources.py
+
       - name: Commit if changed
         run: |
           if [[ -n "$(git status --porcelain data/dataset.json)" ]]; then

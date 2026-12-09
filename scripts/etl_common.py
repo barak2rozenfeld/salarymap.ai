@@ -20,7 +20,7 @@ except Exception:  # pragma: no cover - certifi should be present
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE_DIR = os.path.join(ROOT, "data", ".cache")
-UA = {"User-Agent": "Mozilla/5.0 SalaryMapBot (+https://salarymap.ai)"}
+UA = {"User-Agent": "Mozilla/5.0 SalaryCompareBot (+https://salarycompare.ai)"}
 
 
 def _cache_path(url: str) -> str:
