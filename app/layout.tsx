@@ -62,6 +62,8 @@ export const metadata: Metadata = {
   },
   icons: { icon: "/favicon.svg", apple: "/favicon.svg" },
   category: "finance",
+  // Google Search Console site-ownership verification (public token, not a secret).
+  verification: { google: "nXlEg4dWHeBubxBk3Vpc3jBZINiGaC9hROY4B6-Vaec" },
 };
 
 export const viewport: Viewport = {
