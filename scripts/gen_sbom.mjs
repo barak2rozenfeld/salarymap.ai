@@ -40,7 +40,8 @@ const sbom = {
   bomFormat: "CycloneDX",
   specVersion: "1.5",
   metadata: {
-    timestamp: new Date().toISOString(),
+    // Deterministic: no wall-clock timestamp so regeneration is byte-identical
+    // and the CI freshness check (git diff) is reproducible across machines.
     component: { type: "application", name: lock.name || "salarycompare", version: lock.version || "0.0.0" },
     tools: [{ name: "gen_sbom.mjs", vendor: "SalaryCompare internal" }],
   },

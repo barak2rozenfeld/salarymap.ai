@@ -1,0 +1,3 @@
+# Keep the SBOM byte-identical across OSes so the CI freshness check is reliable.
+data/sbom.json text eol=lf
+scripts/gen_sbom.mjs text eol=lf
