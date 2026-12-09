@@ -11,17 +11,22 @@ export default function Dropdown({
   options,
   onChange,
   searchable = false,
+  placeholder,
+  searchPlaceholder = "Search…",
 }: {
   caption: string;
   value: string;
   options: Option[];
   onChange: (id: string) => void;
   searchable?: boolean;
+  /** Shown when `value` matches no option (e.g. nothing chosen yet). */
+  placeholder?: string;
+  searchPlaceholder?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const ref = useRef<HTMLDivElement>(null);
-  const selected = options.find((o) => o.id === value) ?? options[0];
+  const selected = options.find((o) => o.id === value) ?? (placeholder ? null : options[0]);
   const filtered = query
     ? options.filter((o) => o.label.toLowerCase().includes(query.toLowerCase()))
     : options;
@@ -64,8 +69,8 @@ export default function Dropdown({
           <span className="text-[11px] uppercase tracking-[0.18em] text-text-muted">
             {caption}
           </span>
-          <span className="mt-0.5 text-base font-semibold text-text">
-            {selected.label}
+          <span className={`mt-0.5 text-base font-semibold ${selected ? "text-text" : "text-text-muted"}`}>
+            {selected ? selected.label : placeholder}
           </span>
         </span>
         <motion.span
@@ -100,7 +105,7 @@ export default function Dropdown({
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search…"
+                placeholder={searchPlaceholder}
                 className="mb-1.5 w-full rounded-xl border border-border bg-bg/60 px-3 py-2 text-sm text-text outline-none placeholder:text-text-muted focus:border-accent/50"
               />
             )}

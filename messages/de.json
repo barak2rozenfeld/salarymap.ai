@@ -16,7 +16,9 @@
   },
   "you": {
     "label": "Dein Land",
-    "focus": "Deine Region auf der Karte zeigen"
+    "focus": "Deine Region auf der Karte zeigen",
+    "choose": "Wähle dein Land",
+    "addRegion": "Meine Region hinzufügen"
   },
   "regions": {
     "all": "Alle Regionen",
@@ -30,7 +32,8 @@
   "controls": {
     "compareBy": "Vergleichen nach",
     "occupation": "Beruf",
-    "explore": "Weitere Berufe entdecken"
+    "explore": "Weitere Berufe entdecken",
+    "search": "Suchen…"
   },
   "picker": {
     "open": "Länder anpassen",

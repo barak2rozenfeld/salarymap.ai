@@ -42,6 +42,7 @@ const REGION_CODES: Record<Region, string[]> = REGIONS.reduce(
   {} as Record<Region, string[]>,
 );
 const STORAGE_KEY = "salarymap.countries";
+const YOU_KEY = "salarymap.you";
 
 export default function SalaryExplorer() {
   const { t, locale, country, occupation } = useI18n();
@@ -54,10 +55,28 @@ export default function SalaryExplorer() {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [youCode, setYouCode] = useState<string | null>(null);
 
-  // Guess the visitor's country (client-only; timezone then locale).
+  // Resolve the visitor's country (client-only): saved choice first, else guess.
   useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(YOU_KEY);
+      if (saved && ALL_CODES.includes(saved)) {
+        setYouCode(saved);
+        return;
+      }
+    } catch {
+      /* ignore */
+    }
     setYouCode(guessCountryCode());
   }, []);
+
+  const setYou = (code: string) => {
+    setYouCode(code);
+    try {
+      window.localStorage.setItem(YOU_KEY, code);
+    } catch {
+      /* ignore */
+    }
+  };
 
   // Restore saved country selection (client-only; avoids hydration mismatch).
   useEffect(() => {
@@ -130,6 +149,25 @@ export default function SalaryExplorer() {
 
   const youCountry = youCode ? COUNTRIES.find((c) => c.code === youCode) : undefined;
   const youSalary = youCountry ? salaryFor(occId, youCountry) : null;
+  // Rank of the home country by salary across ALL countries (not just selected).
+  const fullRanking = useMemo(() => buildRanking(occId), [occId]);
+  const youRank = youCountry
+    ? fullRanking.findIndex((r) => r.code === youCountry.code) + 1
+    : 0;
+  const youTotal = fullRanking.length;
+
+  // All countries as a searchable, region-grouped list for the "your country" picker.
+  const countryOptions = useMemo(() => {
+    const ri = (r?: Region) => (r ? REGIONS.indexOf(r) : REGIONS.length);
+    return COUNTRIES.map((c) => ({
+      id: c.code,
+      label: country(c.code, c.name),
+      group: c.region ? t(`regions.${c.region}`) : "",
+      _r: c.region,
+    }))
+      .sort((a, b) => ri(a._r) - ri(b._r) || a.label.localeCompare(b.label))
+      .map(({ id, label, group }) => ({ id, label, group }));
+  }, [country, t]);
 
   return (
     <section className="ring-glow rounded-3xl border border-border bg-surface/50 p-4 shadow-2xl shadow-black/50 backdrop-blur-md sm:p-7">
@@ -192,6 +230,30 @@ export default function SalaryExplorer() {
         </div>
       </header>
 
+      {/* primary controls — occupation (+ compare-by) at the top for quick access */}
+      <div className={`mb-5 grid grid-cols-1 gap-3 ${view === "map" ? "sm:grid-cols-2" : ""}`}>
+        <Dropdown
+          caption={t("controls.occupation")}
+          value={occId}
+          options={OCCUPATIONS.map((o) => ({
+            id: o.id,
+            label: occupation(o.id, o.label),
+            group: t(`categories.${o.category}`),
+          }))}
+          onChange={setOccId}
+          searchable
+          searchPlaceholder={t("controls.search")}
+        />
+        {view === "map" && (
+          <Dropdown
+            caption={t("controls.compareBy")}
+            value={metricId}
+            options={METRICS.map((m) => ({ id: m.id, label: t(`metrics.${m.id}`) }))}
+            onChange={(id) => setMetricId(id as MetricId)}
+          />
+        )}
+      </div>
+
       {/* country filter: toggle whole regions, then fine-tune individual countries */}
       <div className="mb-4 -mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <button
@@ -232,31 +294,48 @@ export default function SalaryExplorer() {
         </button>
       </div>
 
-      {/* guessed home country — one tap adds your region to the selection */}
-      {youCountry && (
-        <button
-          type="button"
-          onClick={() => {
-            const r = regionOf(youCountry.code);
-            const next = new Set(selected);
-            if (r) REGION_CODES[r].forEach((c) => next.add(c));
-            else next.add(youCountry.code);
-            updateSelected(next);
-          }}
-          title={t("you.focus")}
-          className="mb-4 flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-sm text-text transition-colors hover:border-accent"
-        >
-          <span aria-hidden>📍</span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={flagUrl(youCountry.code)} alt="" width={20} height={14} className="flag-chip h-3.5 w-5" />
-          <span className="font-medium">
-            {t("you.label")}: {country(youCountry.code, youCountry.name)}
-          </span>
-          {youSalary != null && (
-            <span className="text-text-muted">· {formatUsd(youSalary)}</span>
-          )}
-        </button>
-      )}
+      {/* your country — pick any country; shows its salary & global rank */}
+      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center">
+        <div className="w-full sm:max-w-xs">
+          <Dropdown
+            caption={t("you.label")}
+            value={youCode ?? ""}
+            placeholder={t("you.choose")}
+            options={countryOptions}
+            onChange={setYou}
+            searchable
+            searchPlaceholder={t("controls.search")}
+          />
+        </div>
+        {youCountry && (
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-accent/40 bg-accent/10 px-3 py-2 text-sm text-text">
+            <span aria-hidden>📍</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={flagUrl(youCountry.code)} alt="" width={20} height={14} className="flag-chip h-3.5 w-5" />
+            <span className="font-medium">{country(youCountry.code, youCountry.name)}</span>
+            {youRank > 0 && (
+              <span className="rounded-full bg-accent/20 px-2 py-0.5 text-xs font-semibold text-accent">
+                #{youRank} / {youTotal}
+              </span>
+            )}
+            {youSalary != null && <span className="text-text-muted">{formatUsd(youSalary)}</span>}
+            <button
+              type="button"
+              onClick={() => {
+                const r = regionOf(youCountry.code);
+                const next = new Set(selected);
+                if (r) REGION_CODES[r].forEach((c) => next.add(c));
+                else next.add(youCountry.code);
+                updateSelected(next);
+              }}
+              title={t("you.focus")}
+              className="ms-1 rounded-full border border-accent/50 px-2.5 py-0.5 text-xs font-semibold text-accent transition-colors hover:bg-accent/20"
+            >
+              {t("you.addRegion")}
+            </button>
+          </div>
+        )}
+      </div>
 
       {countries.length === 0 ? (
         <div className="flex h-[300px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border text-center">
@@ -278,29 +357,6 @@ export default function SalaryExplorer() {
       {countries.length > 0 && <StatCards stats={stats} />}
 
       <InsightSummary occupation={occLabel} points={points} metricLabel={metricLabel} higherIsBetter={metric.higherIsBetter} article={article ? article[0].toUpperCase() + article.slice(1) : ""} />
-
-      {/* controls */}
-      <div className={`mt-7 grid grid-cols-1 gap-3 ${view === "map" ? "sm:grid-cols-2" : ""}`}>
-        {view === "map" && (
-          <Dropdown
-            caption={t("controls.compareBy")}
-            value={metricId}
-            options={METRICS.map((m) => ({ id: m.id, label: t(`metrics.${m.id}`) }))}
-            onChange={(id) => setMetricId(id as MetricId)}
-          />
-        )}
-        <Dropdown
-          caption={t("controls.occupation")}
-          value={occId}
-          options={OCCUPATIONS.map((o) => ({
-            id: o.id,
-            label: occupation(o.id, o.label),
-            group: t(`categories.${o.category}`),
-          }))}
-          onChange={setOccId}
-          searchable
-        />
-      </div>
 
       <DataTable rows={table} />
 
