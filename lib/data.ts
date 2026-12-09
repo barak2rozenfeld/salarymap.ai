@@ -168,10 +168,42 @@ export function occupationsByCategory(): { category: string; items: Occupation[]
   })).filter((g) => g.items.length > 0);
 }
 
+const OCC_BY_ID: Map<string, Occupation> = new Map(OCCUPATIONS.map((o) => [o.id, o]));
+
+/**
+ * CANONICAL SALARY ENGINE — single source of truth. Full precision internally;
+ * round only for display.
+ *
+ *   incomeFactor = GNI per-capita PPP ratio to the US  → a REAL (purchasing-power) ratio
+ *   priceRatio   = costOfLiving / 60   (US price base = 60)
+ *   identity:      nominalUSD = pppUSD × priceRatio
+ *
+ * PPP already embeds the cost-of-living adjustment, so purchasing power = pppUSD,
+ * computed ONCE (no second cost-of-living division — this removes the previous
+ * double-counting). GNI-derived figures remain a low-confidence fallback (Tier 4).
+ */
+export function pppSalaryRaw(occ: Occupation, c: Country): number {
+  return occ.usMedianUsd * c.incomeFactor; // international $, US price base (purchasing power)
+}
+export function nominalSalaryRaw(occ: Occupation, c: Country): number {
+  return pppSalaryRaw(occ, c) * (c.costOfLiving / 60); // market USD at the local price level
+}
+/** Round for presentation only (nearest $100 — reduces spurious ties from $1,000 rounding). */
+export function roundSalary(n: number): number {
+  return Math.round(n / 100) * 100;
+}
+
+/** Headline salary = NOMINAL gross annual USD (what the role nominally pays, FX-converted). */
 export function salaryFor(occupationId: string, country: Country): number {
-  const occ = OCCUPATIONS.find((o) => o.id === occupationId);
+  const occ = OCC_BY_ID.get(occupationId);
   if (!occ) return 0;
-  return Math.round((occ.usMedianUsd * country.incomeFactor) / 1000) * 1000;
+  return roundSalary(nominalSalaryRaw(occ, country));
+}
+/** Real purchasing-power salary (PPP international $, US price base) — computed once. */
+export function realSalaryFor(occupationId: string, country: Country): number {
+  const occ = OCC_BY_ID.get(occupationId);
+  if (!occ) return 0;
+  return roundSalary(pppSalaryRaw(occ, country));
 }
 
 export function flagUrl(code: string, w = 80): string {
@@ -250,13 +282,12 @@ export const METRICS: Metric[] = [
   {
     id: "take-home",
     label: "Real spending power",
-    axisLabel: "REAL SPENDING POWER →",
+    axisLabel: "REAL SPENDING POWER (US = 100) →",
     higherIsBetter: true,
     goodQuadrant: "HIGH PAY · STRONG VALUE",
-    value: (c, salary) => {
-      const adjusted = salary / (0.4 + (c.costOfLiving / 100) * 1.2);
-      return Math.max(4, Math.min(100, adjusted / 2600));
-    },
+    // Purchasing power relative to the US = incomeFactor (pppSalary ratio to the US,
+    // occupation-independent). Principled 0–100 index — no magic constants.
+    value: (c) => Math.max(2, Math.min(100, Math.round(c.incomeFactor * 100))),
   },
 ];
 
@@ -304,27 +335,27 @@ export type TableRow = {
   adjusted: number; // cost-of-living-adjusted annual USD (purchasing power)
 };
 
-/** Cost-of-living-adjusted salary; reference index 60 is neutral. */
-function adjustFor(gross: number, costOfLiving: number): number {
-  return Math.round((gross * (60 / costOfLiving)) / 1000) * 1000;
-}
-
 export function buildTable(
   occupationId: string,
   countries: Country[] = COUNTRIES,
 ): TableRow[] {
-  return countries.map((c) => {
-    const gross = salaryFor(occupationId, c);
-    return {
-      code: c.code,
-      name: c.name,
-      gross,
-      monthly: Math.round(gross / 12 / 100) * 100,
-      costOfLiving: c.costOfLiving,
-      qualityOfLife: c.qualityOfLife,
-      adjusted: adjustFor(gross, c.costOfLiving),
-    };
-  }).sort((a, b) => b.gross - a.gross);
+  const occ = OCC_BY_ID.get(occupationId);
+  if (!occ) return [];
+  return countries
+    .map((c) => {
+      const grossRaw = nominalSalaryRaw(occ, c); // nominal (headline)
+      const pppRaw = pppSalaryRaw(occ, c); // purchasing power (computed once)
+      return {
+        code: c.code,
+        name: c.name,
+        gross: roundSalary(grossRaw),
+        monthly: Math.round(grossRaw / 12 / 10) * 10,
+        costOfLiving: c.costOfLiving,
+        qualityOfLife: c.qualityOfLife,
+        adjusted: roundSalary(pppRaw), // cost-of-living-adjusted = PPP purchasing power
+      };
+    })
+    .sort((a, b) => b.gross - a.gross);
 }
 
 export type KeyStats = {

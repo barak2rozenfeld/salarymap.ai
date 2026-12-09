@@ -50,49 +50,46 @@ def spearman(a, b):
     return num / (da * db) if da and db else None
 
 
-# ── current engine (mirrors lib/data.ts salaryFor) ──────────────────────────
-def current_model():
+# ── models (mirror lib/data.ts) ─────────────────────────────────────────────
+# current:   pppUSD      = usMedian × incomeFactor          (mislabelled as nominal)
+# improved:  nominalUSD  = usMedian × incomeFactor × cost/60 (Phase 1 canonical headline)
+def predictors():
     ds = load("data/dataset.json")
     inc = {c["code"]: c["incomeFactor"] for c in ds["countries"] if c.get("incomeFactor") is not None}
+    cost = {c["code"]: c["costOfLiving"] for c in ds["countries"] if c.get("costOfLiving") is not None}
     occs = [o for o in ds["occupations"] if o.get("usMedianUsd") is not None]
 
-    def predict(occ, code):
-        return round(occ["usMedianUsd"] * inc[code] / 1000) * 1000
+    def current(occ, code):
+        return occ["usMedianUsd"] * inc[code]
 
-    return inc, occs, predict
+    def improved(occ, code):
+        return occ["usMedianUsd"] * inc[code] * (cost[code] / 60.0)
+
+    return inc, cost, occs, current, improved
 
 
-def main():
-    xwalk = load("data/crosswalk_soc_isco.json")["soc_major_to_isco"]
-    bench = {(c["country"], c["iscoMajor"]): c for c in load("data/benchmark.json")["cells"]}
-    inc, occs, predict = current_model()
-
-    # occupations grouped by ISCO major (via SOC major)
+def score(predict, inc, occs, xwalk, bench):
     by_group = {}
     for o in occs:
-        soc_major = o["soc"].split("-")[0]
-        isco = xwalk.get(soc_major)
+        isco = xwalk.get(o["soc"].split("-")[0])
         if isco:
             by_group.setdefault(isco, []).append(o)
 
-    rows = []  # (country, group, pred, actual)
+    rows = []
     for (country, isco), cell in bench.items():
         if country not in inc or isco not in by_group:
             continue
-        preds = [predict(o, country) for o in by_group[isco]]
-        pred = statistics.median(preds)  # representative group salary
+        pred = statistics.median([predict(o, country) for o in by_group[isco]])
         actual = cell["medianUsd"]
         if actual and actual > 0:
             rows.append((country, isco, pred, actual))
 
-    abs_err = [abs(p - a) for _, _, p, a in rows]
     ape = [abs(p - a) / a for _, _, p, a in rows]
     signed = [(p - a) / a for _, _, p, a in rows]
-    mae = round(statistics.mean(abs_err))
+    mae = round(statistics.mean(abs(p - a) for _, _, p, a in rows))
     mdape = round(statistics.median(ape) * 100, 1)
     bias = round(statistics.mean(signed) * 100, 1)
 
-    # Spearman of country ranking per group
     per_group = {}
     for country, isco, p, a in rows:
         per_group.setdefault(isco, {"c": [], "p": [], "a": []})
@@ -100,45 +97,49 @@ def main():
         per_group[isco]["p"].append(p)
         per_group[isco]["a"].append(a)
     group_stats = {}
-    rhos = []
     for isco, g in sorted(per_group.items()):
         rho = spearman(g["p"], g["a"])
         gape = [abs(g["p"][i] - g["a"][i]) / g["a"][i] for i in range(len(g["a"]))]
         group_stats[isco] = {"n": len(g["a"]), "mdape": round(statistics.median(gape) * 100, 1),
                              "spearman": round(rho, 3) if rho is not None else None}
-        if rho is not None:
-            rhos.append(rho)
 
-    # identical-ranking diagnostic: are model country orderings identical across groups?
-    # Rank on the UNROUNDED representative value (displayed values are rounded to $1000,
-    # which adds cosmetic reshuffles); this reflects the true model mechanism.
-    raw_group = {}
-    for o in occs:
-        soc_major = o["soc"].split("-")[0]
-        isco = xwalk.get(soc_major)
-        if isco:
-            raw_group.setdefault(isco, []).append(o["usMedianUsd"])
+    # identical-ranking diagnostic on the unrounded representative value
     orderings = {}
     for isco, g in per_group.items():
-        base = statistics.median(raw_group[isco])
-        raw = [(base * inc[c], c) for c in g["c"]]
-        orderings[isco] = tuple(c for _, c in sorted(raw, reverse=True))
+        order = sorted(zip([predict_rep(by_group[isco], c, predict) for c in g["c"]], g["c"]),
+                       reverse=True)
+        orderings[isco] = tuple(c for _, c in order)
     uniq = len(set(orderings.values()))
+    return {"n_cells": len(rows), "overall": {"MAE_usd": mae, "MdAPE_pct": mdape, "bias_pct": bias},
+            "by_group": group_stats,
+            "distinct_country_orderings_across_groups": uniq}
+
+
+def predict_rep(group_occs, code, predict):
+    return statistics.median([predict(o, code) for o in group_occs])
+
+
+def main():
+    xwalk = load("data/crosswalk_soc_isco.json")["soc_major_to_isco"]
+    bench = {(c["country"], c["iscoMajor"]): c for c in load("data/benchmark.json")["cells"]}
+    inc, cost, occs, current, improved = predictors()
+
+    cur = score(current, inc, occs, xwalk, bench)
+    imp = score(improved, inc, occs, xwalk, bench)
 
     result = {
-        "model": "current (US median x GNI-PPP income factor)",
         "benchmark": "Eurostat earn_ses_annual 2018, median gross annual (nominal USD)",
-        "n_cells": len(rows),
-        "overall": {"MAE_usd": mae, "MdAPE_pct": mdape, "bias_pct": bias},
-        "by_group": group_stats,
+        "models": {
+            "current_ppp": {"formula": "usMedian x incomeFactor (PPP, mislabelled nominal)", **cur},
+            "improved_nominal": {"formula": "usMedian x incomeFactor x costOfLiving/60 (Phase 1 nominal)", **imp},
+        },
         "identical_ranking_diagnostic": {
-            "distinct_country_orderings_across_9_groups": uniq,
-            "note": "1 = every occupational group yields the SAME country ranking (structural flaw P1).",
+            "distinct_country_orderings_across_9_groups": cur["distinct_country_orderings_across_groups"],
+            "note": "1 = every occupational group yields the SAME country ranking (structural flaw P1; Phase 3).",
         },
     }
     with open(os.path.join(ROOT, "data", "benchmark_results.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
-
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

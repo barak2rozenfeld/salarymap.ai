@@ -45,6 +45,30 @@ Metrics: MAE, MdAPE, bias (mean signed %), Spearman of per-group country orderin
 **Verdict:** safety net in place; the audit's two headline defects are now **measured**
 (bias +109%, identical ranking = 1 ordering) and will be tracked against these numbers.
 
-## Phase 1 — Correct the calculation engine (next)
-Fix PPP/cost double-count; separate nominal / PPP / purchasing-power; one canonical engine;
-remove magic constants; full internal precision; GNI stays Tier-4 low-confidence fallback only.
+## Phase 1 — Correct the calculation engine ✅
+
+**Canonical engine** in `lib/data.ts` (single source of truth, full precision, round only for display):
+- `pppSalaryRaw = usMedian × incomeFactor` → real purchasing power (international $, US base).
+- `nominalSalaryRaw = pppSalaryRaw × (costOfLiving/60)` → market USD headline salary.
+- Identity `nominalUSD = pppUSD × priceRatio`; purchasing power computed **once** (double-count removed).
+- `salaryFor` now returns **nominal** (headline); `realSalaryFor` returns PPP; `buildTable.adjusted` = PPP.
+- Removed magic constants (`0.4`, `1.2`, `/2600`); the "real spending power" axis is now the
+  principled purchasing-power index `incomeFactor×100` (US = 100).
+- Display rounding tightened $1,000 → $100 (fewer spurious ties). All tables/charts/country &
+  profession/combo pages use the same engine (unchanged call sites — semantics corrected centrally).
+
+**Measured improvement** (current vs improved, same 204 cells, `py scripts/score_model.py`):
+
+| Metric | Current (PPP mislabeled) | Improved (nominal) |
+|---|---|---|
+| MdAPE | 73.0% | **20.7%** |
+| MAE | $19,871 | **$7,419** |
+| Systematic bias | +108.7% | **+16.0%** |
+| Spearman (avg) | ~0.92 | **~0.96** |
+
+Build clean (2,342 pages, ~2.4 min). Live spot-check: software engineer in Germany now
+**$91,000 nominal** (was $119,000 PPP). Identical-ranking still `1` — structural (P2/P3), by design untouched here.
+
+## Phase 2 — Official occupational data integration (next)
+Verified reachable sources (certifi): Eurostat SES, ILOSTAT SDMX, UK ONS/Nomis, StatCan WDS,
+data.gov.sg (Singapore MOM), BLS, World Bank. Add Tier-1 observed cells + ISCO↔SOC crosswalk + provenance.

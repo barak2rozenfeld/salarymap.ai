@@ -83,10 +83,12 @@ def main():
         if uniq == 1:
             warns.append("MODEL FLAG: identical country ranking across ALL occupational "
                          "groups (structural P1 — scheduled for Phase 3)")
-        bias = res.get("overall", {}).get("bias_pct")
+        imp = (res.get("models", {}).get("improved_nominal", {}).get("overall", {})
+               or res.get("overall", {}))
+        bias = imp.get("bias_pct")
         if bias is not None and abs(bias) > 25:
             warns.append(f"MODEL FLAG: systematic bias vs official benchmark = {bias}% "
-                         "(PPP/nominal issue — scheduled for Phase 1)")
+                         "(nominal/structure — see Phase 3)")
 
     # regression vs baseline
     base = load("data/baseline/dataset.baseline.json")
