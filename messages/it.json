@@ -35,7 +35,8 @@
     "occupation": "Professione",
     "explore": "Esplora altre professioni",
     "search": "Cerca…",
-    "currency": "Valuta"
+    "currency": "Valuta",
+    "allFields": "Tutti i settori"
   },
   "picker": {
     "open": "Personalizza paesi",
@@ -156,5 +157,13 @@
   },
   "money": {
     "fxNote": "Le stime sono modellate in US$ e convertite ai tassi di cambio ufficiali medi della Banca Mondiale ({years}); i tassi di mercato possono differire. I valori corretti per il potere d'acquisto restano in US$."
+  },
+  "byCountry": {
+    "title": "Professioni più pagate in {country}",
+    "subtitle": "Scegli un paese per vedere quali professioni pagano di più. Stipendio lordo stimato.",
+    "pick": "Paese",
+    "showAll": "Mostra tutte le {count}",
+    "showLess": "Mostra meno",
+    "more": "Dettaglio completo degli stipendi per {country} →"
   }
 }

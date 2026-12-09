@@ -35,7 +35,8 @@
     "occupation": "职业",
     "explore": "探索其他职业",
     "search": "搜索…",
-    "currency": "货币"
+    "currency": "货币",
+    "allFields": "所有领域"
   },
   "picker": {
     "open": "自定义国家",
@@ -156,5 +157,13 @@
   },
   "money": {
     "fxNote": "估算以美元建模，并按世界银行官方平均汇率（{years}）换算；市场汇率可能不同。按购买力调整的数值仍以美元显示。"
+  },
+  "byCountry": {
+    "title": "{country}薪资最高的职业",
+    "subtitle": "选择一个国家，查看该国哪些职业薪资最高。税前薪资估算。",
+    "pick": "国家",
+    "showAll": "显示全部 {count} 个",
+    "showLess": "收起",
+    "more": "{country}完整薪资明细 →"
   }
 }

@@ -35,7 +35,8 @@
     "occupation": "職業",
     "explore": "他の職業を見る",
     "search": "検索…",
-    "currency": "通貨"
+    "currency": "通貨",
+    "allFields": "すべての分野"
   },
   "picker": {
     "open": "国をカスタマイズ",
@@ -156,5 +157,13 @@
   },
   "money": {
     "fxNote": "推計は米ドルでモデル化され、世界銀行の公式平均為替レート（{years}）で換算しています。市場レートとは異なる場合があります。購買力調整後の値は米ドルのままです。"
+  },
+  "byCountry": {
+    "title": "{country}で給与が高い職業",
+    "subtitle": "国を選ぶと、その国で給与が高い職業が分かります。推計の総支給額です。",
+    "pick": "国",
+    "showAll": "すべて表示（{count}）",
+    "showLess": "表示を減らす",
+    "more": "{country}の給与の詳細 →"
   }
 }

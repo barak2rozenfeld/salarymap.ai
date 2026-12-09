@@ -35,7 +35,8 @@
     "occupation": "Beroep",
     "explore": "Ontdek andere beroepen",
     "search": "Zoeken…",
-    "currency": "Valuta"
+    "currency": "Valuta",
+    "allFields": "Alle vakgebieden"
   },
   "picker": {
     "open": "Landen aanpassen",
@@ -156,5 +157,13 @@
   },
   "money": {
     "fxNote": "Schattingen worden in US$ gemodelleerd en omgerekend tegen de officiële gemiddelde wisselkoersen van de Wereldbank ({years}); marktkoersen kunnen afwijken. Koopkrachtgecorrigeerde waarden blijven in US$."
+  },
+  "byCountry": {
+    "title": "Best betaalde beroepen in {country}",
+    "subtitle": "Kies een land om te zien welke beroepen daar het best betalen. Geschat brutosalaris.",
+    "pick": "Land",
+    "showAll": "Alle {count} tonen",
+    "showLess": "Minder tonen",
+    "more": "Volledig salarisoverzicht voor {country} →"
   }
 }

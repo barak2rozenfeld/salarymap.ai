@@ -35,7 +35,8 @@
     "occupation": "Occupation",
     "explore": "Explore other professions",
     "search": "Search…",
-    "currency": "Currency"
+    "currency": "Currency",
+    "allFields": "All fields"
   },
   "period": {
     "year": "Year",
@@ -156,5 +157,13 @@
   },
   "money": {
     "fxNote": "Estimates are modelled in US$ and converted at World Bank official average exchange rates ({years}); market rates may differ. Purchasing-power-adjusted values stay in US$."
+  },
+  "byCountry": {
+    "title": "Best-paid professions in {country}",
+    "subtitle": "Pick a country to see which professions pay the most there. Estimated gross pay.",
+    "pick": "Country",
+    "showAll": "Show all {count}",
+    "showLess": "Show less",
+    "more": "Full salary breakdown for {country} →"
   }
 }

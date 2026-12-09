@@ -35,7 +35,8 @@
     "occupation": "Profesión",
     "explore": "Explorar otras profesiones",
     "search": "Buscar…",
-    "currency": "Moneda"
+    "currency": "Moneda",
+    "allFields": "Todos los campos"
   },
   "picker": {
     "open": "Personalizar países",
@@ -156,5 +157,13 @@
   },
   "money": {
     "fxNote": "Las estimaciones se modelan en US$ y se convierten con los tipos de cambio oficiales promedio del Banco Mundial ({years}); los tipos de mercado pueden diferir. Los valores ajustados por poder adquisitivo se mantienen en US$."
+  },
+  "byCountry": {
+    "title": "Profesiones mejor pagadas en {country}",
+    "subtitle": "Elige un país para ver qué profesiones pagan más allí. Salario bruto estimado.",
+    "pick": "País",
+    "showAll": "Mostrar las {count}",
+    "showLess": "Mostrar menos",
+    "more": "Desglose salarial completo de {country} →"
   }
 }

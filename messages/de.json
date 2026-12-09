@@ -35,7 +35,8 @@
     "occupation": "Beruf",
     "explore": "Weitere Berufe entdecken",
     "search": "Suchen…",
-    "currency": "Währung"
+    "currency": "Währung",
+    "allFields": "Alle Bereiche"
   },
   "picker": {
     "open": "Länder anpassen",
@@ -156,5 +157,13 @@
   },
   "money": {
     "fxNote": "Schätzungen werden in US$ modelliert und zu offiziellen durchschnittlichen Wechselkursen der Weltbank ({years}) umgerechnet; Marktkurse können abweichen. Kaufkraftbereinigte Werte bleiben in US$."
+  },
+  "byCountry": {
+    "title": "Bestbezahlte Berufe in {country}",
+    "subtitle": "Wähle ein Land und sieh, welche Berufe dort am besten bezahlt werden. Geschätztes Bruttogehalt.",
+    "pick": "Land",
+    "showAll": "Alle {count} anzeigen",
+    "showLess": "Weniger anzeigen",
+    "more": "Vollständige Gehaltsübersicht für {country} →"
   }
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SalaryExplorer from "@/components/SalaryExplorer";
+import CountryProfessions from "@/components/CountryProfessions";
 import Sources from "@/components/Sources";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import CurrencySwitcher from "@/components/CurrencySwitcher";
@@ -33,6 +34,8 @@ export default function Home() {
       </div>
 
       <SalaryExplorer />
+
+      <CountryProfessions />
 
       {/* Internal links — crawlable entry points to every page */}
       <nav aria-label="Browse" className="mt-8">

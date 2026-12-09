@@ -318,7 +318,7 @@ export default function SalaryExplorer({
               : "border-border text-text-muted hover:border-accent/50 hover:text-text"
           }`}
         >
-          {t("regions.all")}
+          {t("controls.allFields")}
         </button>
         {FIELDS.map((cat) => (
           <button

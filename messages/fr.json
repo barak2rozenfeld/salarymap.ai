@@ -35,7 +35,8 @@
     "occupation": "Profession",
     "explore": "Explorer d'autres professions",
     "search": "Rechercher…",
-    "currency": "Devise"
+    "currency": "Devise",
+    "allFields": "Tous les domaines"
   },
   "picker": {
     "open": "Personnaliser les pays",
@@ -156,5 +157,13 @@
   },
   "money": {
     "fxNote": "Les estimations sont modélisées en US$ et converties aux taux de change officiels moyens de la Banque mondiale ({years}) ; les taux du marché peuvent différer. Les valeurs ajustées au pouvoir d'achat restent en US$."
+  },
+  "byCountry": {
+    "title": "Métiers les mieux payés en {country}",
+    "subtitle": "Choisissez un pays pour voir quels métiers y paient le mieux. Salaire brut estimé.",
+    "pick": "Pays",
+    "showAll": "Afficher les {count}",
+    "showLess": "Afficher moins",
+    "more": "Détail complet des salaires pour {country} →"
   }
 }
