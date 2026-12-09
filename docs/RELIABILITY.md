@@ -71,7 +71,7 @@ Build clean (2,342 pages, ~2.4 min). Live spot-check: software engineer in Germa
 
 ## Phase 2 — Official occupational data integration ✅ (license-clean scope)
 
-**Scope decision (important).** The parallel compliance audit (`docs/DATA_LICENSES.md`,
+**Scope decision (important).** The parallel compliance audit (`docs/compliance/DATA_LICENSES.md`,
 `data/source_registry.json`) established that only **World Bank (CC BY 4.0)**, **US
 BLS OEWS (US public domain)** and **Eurostat SES (free reuse w/ attribution)** have
 licenses verified for commercial reuse. The other candidate occupational sources

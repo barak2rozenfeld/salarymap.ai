@@ -9,8 +9,8 @@ Date: 2026-12-09 · Not legal advice.
   Permits commercial use, embedding, and web use. Keep the OFL notice available.
 
 ## Flag images
-- Source: **flagcdn.com** (runtime `<img>`), see `docs/DATA_LICENSES.md` and
-  `PRIVACY_DATA_INVENTORY.md`. Flags are public-domain/uncopyrightable in most
+- Source: **flagcdn.com** (runtime `<img>`), see `docs/compliance/DATA_LICENSES.md` and
+  `PRIVACY_INVENTORY.md`. Flags are public-domain/uncopyrightable in most
   jurisdictions. **Privacy caveat (R7):** third-party request leaks visitor IP/UA.
   Recommended: self-host flag assets to remove the third party.
 - `<img>` elements use empty/`aria-hidden` alt because the country name is adjacent

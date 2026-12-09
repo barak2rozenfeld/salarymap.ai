@@ -47,7 +47,7 @@ application's source.
   contributors, CC BY 4.0.
 
 ## Fonts & assets
-See `docs/ASSET_LICENSES.md`.
+See `docs/compliance/ASSET_LICENSES.md`.
 
 ## Maintenance
 `scripts/gen_sbom.mjs` regenerates `data/sbom.json`; CI (`compliance.yml`) fails if

@@ -45,4 +45,4 @@ banner (the current placeholder) is **not** acceptable for ads.
 ## Gate
 Do not perform steps 2–7 until the owner approves enabling monetization and the
 launch-checklist blockers (disclaimer, legal review, license confirmations, token
-rotation) are cleared. See `docs/COMMERCIAL_LAUNCH_CHECKLIST.md`.
+rotation) are cleared. See `docs/compliance/COMMERCIAL_LAUNCH_CHECKLIST.md`.

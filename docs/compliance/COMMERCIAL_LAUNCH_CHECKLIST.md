@@ -28,6 +28,8 @@ Legend: ✅ done · 🟡 in progress / reversible fix on branch · ⬜ todo · �
 - 🟡 Accuracy improvements ongoing (`feat/salary-reliability`, benchmarked).
 
 ## D. Privacy (GDPR/CCPA)
+- 🔴 ⬜ **Working contact channel** — `hello@salarycompare.ai` has **no MX record** and cannot receive mail; the GDPR/CCPA rights channel in the Privacy Policy is non-functional until MX/forwarding is provisioned (R19).
+- 🟡 ⬜ Disclose flagcdn.com as a third-party recipient (IP+UA) or self-host flags (R7/R20).
 - ✅ App collects no personal data; no forms; no DB; no accounts.
 - 🟡 GPC signal respected by consent banner.
 - 🔴 ⬜ Finalized, lawyer-reviewed Privacy Policy with real controller identity + processors (Vercel, future Google).

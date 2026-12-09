@@ -1,0 +1,35 @@
+---
+description: When to invoke the legal-compliance subagent and how to gate production releases on its findings
+alwaysApply: true
+---
+
+# Legal & Compliance Review Orchestration
+
+Use the project subagent **`legal-compliance`** (`.cursor/agents/legal-compliance.md`,
+read-only reviewer) as the independent compliance gate. Do not self-certify compliance.
+
+## Invoke `legal-compliance` BEFORE committing/releasing when a change involves:
+- A new or changed **data source**, external API, or third-party service.
+- Dependencies added/upgraded with **changed licensing** obligations.
+- New **assets** (images, fonts, maps, flags, icons, geographic data).
+- Changes to **salary methodology** or any public accuracy/claims copy.
+- **Privacy** functionality, analytics, cookies, tracking, or consent.
+- **Ads**, affiliate links, or monetization.
+- **Branding** changes or edits to legal pages (Privacy, Terms, Cookies, About).
+- **User accounts, payments, or personal-data** collection.
+- Any **production release**.
+
+Skip it for minor UI/styling changes unrelated to compliance.
+
+## Workflow the main agent must follow
+1. Invoke `legal-compliance` with a tight scope (prefer the git diff, not a full scan).
+2. **Wait for its findings** before approving a production release.
+3. Implement the required corrections (the subagent is read-only; it does not edit).
+4. Request **targeted re-verification** of only the changed items.
+5. Update the compliance docs under `docs/compliance/` (risk register, licenses,
+   privacy inventory, launch checklist, `RELEASE_COMPLIANCE_REPORT.md`).
+6. **Escalate unresolved material legal/licensing risks to the project owner.**
+7. **Never bypass a CRITICAL finding.** A critical unresolved issue = release FAIL;
+   an unverified material legal/licensing issue must not be treated as PASS.
+
+Do not modify CI/CD or deployment permissions without owner approval.

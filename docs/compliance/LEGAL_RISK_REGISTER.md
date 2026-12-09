@@ -8,7 +8,7 @@ Blocking items (must resolve before monetization/launch) are marked **BLOCKER**.
 
 | ID | Area | Risk | Sev | Like. | Status | Mitigation / owner action |
 |----|------|------|-----|-------|--------|---------------------------|
-| R1 | Security | **BLOCKER** GitHub PAT present in local `origin` URL + exposed in chat → credential compromise. | Critical | High | owner-action | Revoke/rotate token now; switch remote to SSH or credential manager. Not in tracked tree (no history rewrite needed). |
+| R1 | Security | **BLOCKER** GitHub PAT present in local `origin` URL (confirmed `.git/config:12`) + exposed in chat → credential compromise. | Critical | High | owner-action | Revoke/rotate token now; switch remote to SSH or credential manager. Not in tracked tree (no history rewrite needed). |
 | R2 | Ads/Consent | **BLOCKER** Personalized ads in EEA/UK/**Switzerland** need a Google-certified (IAB TCF) CMP + Consent Mode v2 denied-by-default; the self-built banner is a placeholder and is **not acceptable** for ads. | High | High (if ads on) | open | Use a Google-certified CMP — **Google's own CMP within AdSense (Privacy & messaging / Funding Choices)** is recommended — before enabling ads. |
 | R3 | Accuracy/Liability | **BLOCKER** Salary figures are estimates; reliance by users/employers → misrepresentation/consumer-protection exposure. | High | Medium | open | Prominent "estimate/informational/no-reliance/as-is" disclaimer on every salary page + Terms; surface methodology, sources, last-updated. |
 | R4 | Data license | **BLOCKER** UNDP HDI reuse terms **UNVERIFIED**; flagcdn ToS **UNVERIFIED**. | High | Medium | open | Confirm commercial-reuse terms; else replace/remove. Registry marks `licenseVerifiedByAgent:false`. |
@@ -26,6 +26,8 @@ Blocking items (must resolve before monetization/launch) are marked **BLOCKER**.
 | R16 | Ads policy | `ads.txt` missing (required for AdSense). | Low | — | open | Add `ads.txt` with real publisher ID when AdSense approved (not before). |
 | R17 | Copyright | No site copyright notice / content-license decision. | Low | Medium | open | Owner chooses content license; add copyright notice. |
 | R18 | Data accuracy | UNDP license string in `dataset.json` meta ("CC BY 3.0 IGO") asserted but unverified. | Low | Medium | open | Confirm and correct meta string if needed (tie to R4). |
+| R19 | Privacy/Ops | **BLOCKER** No MX record for `salarycompare.ai` (only SOA, Vercel DNS) → the sole published contact `hello@salarycompare.ai` cannot receive mail, breaking the GDPR/CCPA rights channel promised in the Privacy Policy. | High | High | owner-action | Provision MX / email forwarding (or a working form). Verify with `nslookup -type=mx` + a test email. (legal-compliance review 2026-12-09) |
+| R20 | Privacy | flagcdn.com not disclosed as a third-party recipient in the Privacy Policy (which lists only Vercel), while it receives visitor IP+UA. | Medium | High | open | Self-host flags, or disclose flagcdn as a recipient. (tie to R7) |
 
 ## Summary
 
