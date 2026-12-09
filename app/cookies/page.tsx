@@ -20,14 +20,14 @@ const ROWS = [
     who: "SalaryCompare.ai (local storage)",
   },
   {
-    type: "Analytics",
-    purpose: "Measure aggregate, anonymised usage so we can improve content and performance.",
-    who: "Google Analytics",
+    type: "Analytics (planned — not active)",
+    purpose: "Would measure aggregate, anonymised usage to improve content. Not currently used; if enabled, loads only after you accept.",
+    who: "Not currently set",
   },
   {
-    type: "Advertising",
-    purpose: "Show and measure ads that keep the Site free, and limit repetition.",
-    who: "Google AdSense & partners",
+    type: "Advertising (planned — not active)",
+    purpose: "Would show and measure ads that keep the Site free. Not currently used; if enabled, loads only after you accept.",
+    who: "Not currently set",
   },
 ];
 
@@ -52,9 +52,10 @@ export default function CookiePage() {
       <div className="mt-5 space-y-4 text-sm leading-relaxed text-text-muted">
         <p>
           Cookies are small files (and similar technologies such as local storage)
-          stored on your device. We use them to run the Site, understand usage and
-          display advertising. This policy explains what we use and how to control
-          it.
+          stored on your device. Today we use only essential local storage to run the
+          Site; we do <strong className="text-text">not</strong> currently use analytics
+          or advertising cookies. This policy explains what we use and how to control
+          it if that changes.
         </p>
 
         <h2 className="pt-2 text-lg font-bold text-text">Cookies we use</h2>
@@ -81,10 +82,12 @@ export default function CookiePage() {
 
         <h2 className="pt-2 text-lg font-bold text-text">Managing your consent</h2>
         <p>
-          When required (e.g. in the EEA and UK), analytics and advertising cookies
-          load <strong className="text-text">only after you accept</strong> them via
-          our consent banner. You can change your mind at any time by clearing this
-          site&apos;s data in your browser, which will make the banner reappear.
+          When required (e.g. in the EEA, UK and Switzerland), any analytics and
+          advertising cookies would load{" "}
+          <strong className="text-text">only after you accept</strong> them via our
+          consent banner. You can change or withdraw your choice at any time using the{" "}
+          <strong className="text-text">Cookie settings</strong> link in the footer —
+          no need to clear your browser data.
         </p>
         <p>
           You can also control cookies in your browser settings and opt out of

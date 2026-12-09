@@ -75,8 +75,9 @@ export default function TermsPage() {
 
         <h2 className="pt-2 text-lg font-bold text-text">Third-party links &amp; ads</h2>
         <p>
-          The Site contains advertising and links to third-party websites. We are not
-          responsible for the content, policies or practices of third parties.
+          The Site may contain advertising (not currently active) and links to
+          third-party websites. We are not responsible for the content, policies or
+          practices of third parties.
         </p>
 
         <h2 className="pt-2 text-lg font-bold text-text">Changes</h2>

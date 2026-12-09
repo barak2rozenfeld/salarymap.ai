@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import CookieSettingsButton from "./CookieSettingsButton";
 
 export type Crumb = { href: string; label: string };
 
@@ -87,11 +88,13 @@ export default function ContentShell({
           <Link href="/terms" className="transition-colors hover:text-text">
             Terms
           </Link>
+          <CookieSettingsButton />
         </nav>
         <p className="mt-4 leading-relaxed text-text-muted/70">
           Salary figures are modelled estimates built from public World Bank, UNDP and
           US BLS data — not individual offers. See each page for methodology.
         </p>
+        <p className="mt-2 text-text-muted/60">© {new Date().getFullYear()} SalaryCompare.ai</p>
       </footer>
     </main>
   );

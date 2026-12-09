@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { DATASET_META } from "@/lib/data";
 import { useI18n } from "./LocaleProvider";
+import CookieSettingsButton from "./CookieSettingsButton";
 
 const LINKS = [
   { href: "/about", label: "About" },
@@ -27,9 +28,11 @@ export default function SiteFooter() {
             {l.label}
           </Link>
         ))}
+        <CookieSettingsButton />
       </nav>
       {t("footer.note")} ·{" "}
       <span className="text-text-muted/70">{t("footer.updated", { date: updated })}</span>
+      <p className="mt-2 text-text-muted/60">© {new Date().getFullYear()} SalaryCompare.ai</p>
     </footer>
   );
 }

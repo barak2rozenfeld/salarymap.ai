@@ -367,7 +367,9 @@ export type KeyStats = {
 
 export function keyStats(rows: TableRow[]): KeyStats | null {
   if (!rows.length) return null;
-  const average = Math.round(rows.reduce((s, r) => s + r.gross, 0) / rows.length);
+  // Unweighted mean across the rows in view (each country counts equally);
+  // rounded to the nearest $100 to avoid implying false precision.
+  const average = roundSalary(rows.reduce((s, r) => s + r.gross, 0) / rows.length);
   const bestValue = [...rows].sort((a, b) => b.adjusted - a.adjusted)[0];
   return { highest: rows[0], lowest: rows[rows.length - 1], bestValue, average };
 }

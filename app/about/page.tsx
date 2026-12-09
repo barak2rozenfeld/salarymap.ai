@@ -74,10 +74,20 @@ export default function AboutPage() {
           experience, employer, city and negotiation. We never fabricate data —
           where a reliable figure is missing, the country is simply left out.
         </p>
+        <p>
+          Any summary &quot;average&quot; shown is an{" "}
+          <strong className="text-text">unweighted mean</strong> across the countries
+          currently in view — each country counts equally, regardless of population —
+          and is rounded, so treat it as indicative rather than exact. Because the
+          model scales a single US wage by each country&apos;s economics, the country
+          ranking is similar across professions; profession-specific local pay
+          structures are not yet modelled.
+        </p>
 
         <h2 className="pt-2 text-lg font-bold text-text">How we stay free</h2>
         <p>
-          SalaryCompare.ai is supported by advertising. We don&apos;t sell your data,
+          SalaryCompare.ai is free to use and is intended to be supported by advertising
+          in future (not currently active). We don&apos;t sell your data,
           require an account, or hide data behind a paywall. See our{" "}
           <Link href="/privacy" className="text-accent hover:underline">
             Privacy Policy

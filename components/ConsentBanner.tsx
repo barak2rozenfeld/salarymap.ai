@@ -35,6 +35,17 @@ export default function ConsentBanner() {
     setReady(true);
   }, []);
 
+  // Let the permanent "Cookie settings" footer control re-open the banner so a
+  // visitor can change or withdraw consent at any time (no need to clear data).
+  useEffect(() => {
+    const reopen = () => {
+      setChoice(null);
+      setReady(true);
+    };
+    window.addEventListener("cookie:open", reopen);
+    return () => window.removeEventListener("cookie:open", reopen);
+  }, []);
+
   function decide(value: "granted" | "denied") {
     localStorage.setItem(KEY, value);
     setChoice(value);
@@ -60,8 +71,9 @@ export default function ConsentBanner() {
     >
       <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs leading-relaxed text-text-muted">
-          We use cookies for analytics and advertising to keep SalaryCompare.ai free.
-          See our{" "}
+          SalaryCompare.ai only uses essential local storage to run. We don&apos;t
+          currently use analytics or advertising cookies; if that changes, non-essential
+          cookies will load only after you accept here. See our{" "}
           <Link href="/cookies" className="text-accent hover:underline">
             Cookie Policy
           </Link>{" "}

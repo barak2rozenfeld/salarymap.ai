@@ -48,34 +48,37 @@ export default function PrivacyPage() {
         </p>
         <ul className="list-disc space-y-1 ps-5">
           <li>
-            <strong className="text-text">Usage &amp; device data</strong> — pages
-            viewed, approximate location (country/region), browser and device type,
-            and referring links, via analytics.
-          </li>
-          <li>
-            <strong className="text-text">Advertising data</strong> — identifiers
-            and interaction data used by our advertising partner to show and measure
-            ads.
-          </li>
-          <li>
             <strong className="text-text">Local preferences</strong> — settings such
             as language and your consent choice, stored in your browser&apos;s local
-            storage on your device.
+            storage on your device and not transmitted to us.
+          </li>
+          <li>
+            <strong className="text-text">Server logs</strong> — our hosting provider
+            (Vercel) automatically processes standard request logs, including IP
+            address and user-agent, to deliver and secure the Site.
           </li>
         </ul>
+        <p>
+          We do <strong className="text-text">not</strong> currently use analytics or
+          advertising cookies, and we do not serve ads on the Site at this time. The
+          sections below describe what would apply <em>if</em> we enable these in
+          future — in which case non-essential cookies would load only after you
+          consent.
+        </p>
 
         <h2 className="pt-2 text-lg font-bold text-text">How we use information</h2>
         <ul className="list-disc space-y-1 ps-5">
           <li>To operate, maintain and improve the Site;</li>
-          <li>To understand aggregate usage and content performance;</li>
-          <li>To display advertising that keeps the Site free;</li>
-          <li>To remember your preferences and consent choices.</li>
+          <li>To remember your preferences and consent choices;</li>
+          <li>If enabled in future (with your consent): to understand aggregate usage, and to display advertising that keeps the Site free.</li>
         </ul>
 
         <h2 className="pt-2 text-lg font-bold text-text">Advertising &amp; Google AdSense</h2>
         <p>
-          We use third-party advertising, including{" "}
-          <strong className="text-text">Google AdSense</strong>. Google and its
+          <strong className="text-text">We do not currently serve ads.</strong> If we
+          introduce advertising in future, we plan to use{" "}
+          <strong className="text-text">Google AdSense</strong>, and this section will
+          apply. Google and its
           partners may use cookies and device identifiers to serve ads based on your
           visits to this and other sites. Google&apos;s use of advertising cookies
           enables it and its partners to serve ads to you. You can learn more and opt
@@ -111,14 +114,16 @@ export default function PrivacyPage() {
 
         <h2 className="pt-2 text-lg font-bold text-text">Analytics</h2>
         <p>
-          We use Google Analytics to understand aggregate, anonymised usage. This
-          helps us improve content and performance. Analytics only runs when you
-          have accepted analytics cookies.
+          <strong className="text-text">We do not currently run analytics.</strong> If
+          we enable analytics in future to understand aggregate, anonymised usage, it
+          would load only after you have accepted analytics cookies.
         </p>
 
         <h2 className="pt-2 text-lg font-bold text-text">Cookies &amp; your choices</h2>
         <p>
-          You control cookies via our consent banner and your browser settings. In
+          You control cookies via our consent banner — reopen it any time using the{" "}
+          <strong className="text-text">Cookie settings</strong> link in the footer to
+          change or withdraw consent — and via your browser settings. In
           the EEA, UK and other regions where required, non-essential cookies
           (analytics and advertising) load only after you consent. For details see
           our{" "}

@@ -3,7 +3,7 @@
     "generatedAt": "2026-12-09T07:52:56Z",
     "currency": "USD",
     "measure": "gross annual; US medians (BLS) scaled by national income level",
-    "methodology": "salary(occupation, country) = US median annual wage (BLS OEWS 2023) × income_factor(country), where income_factor = GNI per capita PPP (World Bank) relative to the US. Cost of living = relative price level (World Bank PPP ÷ exchange rate, US baseline 60). Quality of life = UNDP HDI × 100. Per-country-per-occupation values are ESTIMATES, not directly measured.",
+    "methodology": "Headline salary(occupation, country) = US median annual wage (BLS OEWS 2023) × income_factor × local_price_level — estimated market pay in USD at the country's price level. income_factor = GNI per capita PPP (World Bank) relative to the US; local_price_level = World Bank relative price level (US = 1.0), also shown as the cost-of-living index (US = 60). The 'real value' (purchasing-power) figure removes the price level: US median × income_factor. Quality of life = UNDP HDI × 100. All per-country, per-occupation values are ESTIMATES, not directly measured; because one US wage is scaled by national economics, the country ranking is similar across professions.",
     "sources": [
       {
         "id": "worldbank",
