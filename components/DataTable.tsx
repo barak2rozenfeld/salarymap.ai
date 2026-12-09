@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { flagUrl, formatUsd, type TableRow } from "@/lib/data";
 import { useI18n } from "./LocaleProvider";
 
@@ -17,12 +19,46 @@ function Bar({ value, tone }: { value: number; tone: "cost" | "quality" }) {
 
 export default function DataTable({ rows }: { rows: TableRow[] }) {
   const { t } = useI18n();
+  const [open, setOpen] = useState(false);
   if (!rows.length) return null;
 
   return (
     <section className="mt-6">
-      <h2 className="mb-3 text-sm font-semibold tracking-wide text-text">{t("table.title")}</h2>
-      <div className="overflow-x-auto rounded-2xl border border-border">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls="full-breakdown"
+        className="flex w-full items-center justify-between gap-3 rounded-2xl border border-border bg-surface/50 px-4 py-3 text-start transition-colors hover:border-accent/50"
+      >
+        <span className="flex items-center gap-2.5">
+          <span className="text-sm font-semibold tracking-wide text-text">{t("table.title")}</span>
+          <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">{rows.length}</span>
+        </span>
+        <motion.span
+          animate={{ rotate: open ? 180 : 0 }}
+          transition={{ duration: 0.2 }}
+          className="text-text-muted"
+          aria-hidden
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </motion.span>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            id="full-breakdown"
+            key="breakdown"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="mt-3 overflow-x-auto rounded-2xl border border-border">
         <table className="w-full min-w-[640px] border-collapse text-sm">
           <thead>
             <tr className="bg-surface-2 text-start text-[11px] uppercase tracking-[0.1em] text-text-muted">
@@ -62,8 +98,11 @@ export default function DataTable({ rows }: { rows: TableRow[] }) {
             ))}
           </tbody>
         </table>
-      </div>
-      <p className="mt-2 px-1 text-xs leading-relaxed text-text-muted">{t("table.note")}</p>
+            </div>
+            <p className="mt-2 px-1 text-xs leading-relaxed text-text-muted">{t("table.note")}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
