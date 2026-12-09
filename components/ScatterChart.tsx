@@ -171,6 +171,28 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
   );
   const hovered = placed.find((p) => p.code === hover) ?? null;
 
+  // Least-squares trend line (salary vs metric) — tells the overall story.
+  const trend = useMemo(() => {
+    if (points.length < 4) return null;
+    const n = points.length;
+    let sx = 0, sy = 0, sxx = 0, sxy = 0;
+    for (const p of points) {
+      sx += p.x; sy += p.salary; sxx += p.x * p.x; sxy += p.x * p.salary;
+    }
+    const denom = n * sxx - sx * sx;
+    if (Math.abs(denom) < 1e-6) return null;
+    const slope = (n * sxy - sx * sy) / denom;
+    const intercept = (sy - slope * sx) / n;
+    return {
+      x1: x(xDomain[0]),
+      y1: y(intercept + slope * xDomain[0]),
+      x2: x(xDomain[1]),
+      y2: y(intercept + slope * xDomain[1]),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [points, w, h, maxSalary]);
+  const trendKey = `${metric.id}:${points.length}:${Math.round(points.reduce((s, p) => s + p.salary, 0))}`;
+
   return (
     <div ref={wrapRef} className="relative h-[580px] w-full select-none sm:h-[540px]">
       <svg width={w} height={h} className="overflow-visible">
@@ -190,6 +212,14 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
+          <linearGradient id="trendGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#34e3b0" stopOpacity="0" />
+            <stop offset="35%" stopColor="#34e3b0" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="#7cf3d2" stopOpacity="0.9" />
+          </linearGradient>
+          <clipPath id="plotClip">
+            <rect x={m.left} y={m.top} width={iw} height={ih} />
+          </clipPath>
         </defs>
 
         {/* quadrant tints */}
@@ -206,6 +236,24 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
         {/* dashed cross lines */}
         <line x1={m.left} x2={m.left + iw} y1={midY} y2={midY} stroke="var(--border)" strokeDasharray="3 6" />
         <line x1={midX} x2={midX} y1={m.top} y2={m.top + ih} stroke="var(--border)" strokeDasharray="3 6" />
+
+        {/* animated trend line (salary vs metric), clipped to the plot area */}
+        {trend && (
+          <g clipPath="url(#plotClip)">
+            <line
+              key={trendKey}
+              className="trend-draw"
+              x1={trend.x1}
+              y1={trend.y1}
+              x2={trend.x2}
+              y2={trend.y2}
+              pathLength={1}
+              stroke="url(#trendGrad)"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+            />
+          </g>
+        )}
 
         {/* y axis labels */}
         {yTicks.map((t) => (
