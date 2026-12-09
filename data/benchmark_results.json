@@ -41,7 +41,8 @@
           "spearman": 0.924
         }
       },
-      "distinct_country_orderings_across_groups": 1
+      "distinct_country_orderings_across_groups": 1,
+      "benchmark_distinct_country_orderings": 6
     },
     "improved_nominal": {
       "formula": "usMedian x incomeFactor x costOfLiving/60 (Phase 1 nominal)",
@@ -83,11 +84,56 @@
           "spearman": 0.958
         }
       },
-      "distinct_country_orderings_across_groups": 1
+      "distinct_country_orderings_across_groups": 1,
+      "benchmark_distinct_country_orderings": 6
+    },
+    "phase3_occupation_aware": {
+      "formula": "usMedian x incomeFactor^(1+dI) x (cost/60)^(1+dC) x hdiFactor^dQ, per-field (data/occupation_model.json)",
+      "n_cells": 204,
+      "overall": {
+        "MAE_usd": 7353,
+        "MdAPE_pct": 19.8,
+        "bias_pct": 13.1
+      },
+      "by_group": {
+        "OC1": {
+          "n": 34,
+          "mdape": 30.5,
+          "spearman": 0.914
+        },
+        "OC2": {
+          "n": 34,
+          "mdape": 19.2,
+          "spearman": 0.96
+        },
+        "OC4": {
+          "n": 34,
+          "mdape": 17.8,
+          "spearman": 0.966
+        },
+        "OC5": {
+          "n": 34,
+          "mdape": 20.1,
+          "spearman": 0.965
+        },
+        "OC7": {
+          "n": 34,
+          "mdape": 20.1,
+          "spearman": 0.958
+        },
+        "OC8": {
+          "n": 34,
+          "mdape": 18.0,
+          "spearman": 0.962
+        }
+      },
+      "distinct_country_orderings_across_groups": 4,
+      "benchmark_distinct_country_orderings": 6
     }
   },
   "identical_ranking_diagnostic": {
-    "distinct_country_orderings_across_9_groups": 1,
-    "note": "1 = every occupational group yields the SAME country ranking (structural flaw P1; Phase 3)."
+    "phase1_distinct_country_orderings": 1,
+    "phase3_distinct_country_orderings": 4,
+    "note": "1 = every occupational group yields the SAME country ranking (structural flaw P1). Phase 3 aims to raise this toward the benchmark's own per-group orderings."
   }
 }

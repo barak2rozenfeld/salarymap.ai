@@ -98,8 +98,48 @@ registered as `unverified` and gated on owner/legal license confirmation.
 terms; obtain license confirmation for any additional national occupational source
 before it can move from `unverified` → `approved` in the registry and be integrated.
 
-## Phase 3+ — remaining (tracked, not in this release)
-Country×occupation interaction model (removes the structural identical-ranking P1),
-per-record confidence/provenance schema + UI transparency badges, and the final
-benchmark report. These are the next milestone and do not block the current
-production release, which ships the corrected Phase 1 engine + verified data.
+## Phase 3 — Occupation-aware model ⏳ (branch `feat/phase3-occupation-model`, NOT deployed)
+
+**Goal:** remove the structural "single country ordering for every profession" defect
+(P1 / audit item 1) using only licence-verified inputs (no occupation-by-country wage
+source is licence-verified, so none is used).
+
+**Model** (`data/occupation_model.json`, documented assumption):
+```
+salary(occ, country) = US_median(occ)
+                       × incomeFactor^(1+dIncome)
+                       × (costOfLiving/60)^(1+dCost)
+                       × (qualityOfLife / qualityOfLife_US)^dQol
+```
+All three country indicators are US-normalised (US = 1), so the US salary stays
+anchored to the BLS median and `dIncome=dCost=dQol=0` reproduces the Phase 1 engine.
+Per-**field** tilts encode labour-economics structure: high-skill tradable fields
+(tech/finance/management/engineering/science/legal) are more income-elastic and less
+tied to local prices; local/non-traded fields (trades/transport/hospitality/services)
+track the local price level more; public/HDI-linked fields (education/healthcare/public
+service) co-move with institutional quality. Because income, price level and HDI are
+imperfectly correlated across countries, **different fields produce different country
+orderings** — a transparent modelling assumption, every figure still a labelled estimate.
+
+**Measured (same 204 Eurostat SES cells, `py scripts/score_model.py`):**
+
+| Metric | Phase 1 (live) | **Phase 3** | Benchmark truth |
+|---|---|---|---|
+| Distinct country orderings across groups | 1 | **4** | 6 |
+| MdAPE | 20.7% | **19.8%** | — |
+| MAE | $7,419 | **$7,353** | — |
+| Systematic bias | +16.0% | **+13.1%** | — |
+
+Item 1 is fixed (1 → 4 orderings, toward the real 6) with a small improvement on every
+level metric — no accuracy regression. Tilts are principled, deliberately **not**
+overfit to the group-level, EU-only 2018 benchmark.
+
+**Status / gate:** developed and benchmarked on the branch only. Per
+`.cursor/rules/compliance-review.mdc` (methodology change), this needs a
+**legal-compliance review** and **owner approval** before it is wired into the runtime
+engine (`lib/data.ts` + `build_data.py` per-field params + methodology copy) and the
+Phase 4/5 confidence badges. The live site is unchanged.
+
+## Phase 4/5+ — remaining (tracked)
+Per-record confidence/provenance schema + UI transparency badges (12 locales), then the
+final benchmark report. Gated on Phase 3 approval.

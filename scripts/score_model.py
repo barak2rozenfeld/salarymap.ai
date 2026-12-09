@@ -57,6 +57,7 @@ def predictors():
     ds = load("data/dataset.json")
     inc = {c["code"]: c["incomeFactor"] for c in ds["countries"] if c.get("incomeFactor") is not None}
     cost = {c["code"]: c["costOfLiving"] for c in ds["countries"] if c.get("costOfLiving") is not None}
+    qol = {c["code"]: c["qualityOfLife"] for c in ds["countries"] if c.get("qualityOfLife") is not None}
     occs = [o for o in ds["occupations"] if o.get("usMedianUsd") is not None]
 
     def current(occ, code):
@@ -65,7 +66,22 @@ def predictors():
     def improved(occ, code):
         return occ["usMedianUsd"] * inc[code] * (cost[code] / 60.0)
 
-    return inc, cost, occs, current, improved
+    # Phase 3: occupation-aware. US-normalised indicators (US = 1) tilted per field.
+    model = load("data/occupation_model.json")
+    qol_us = qol["US"]
+
+    def phase3(occ, code):
+        p = model["byCategory"].get(occ.get("category"), model["default"])
+        inc_f = inc[code]
+        col_f = cost[code] / 60.0
+        qol_f = (qol[code] / qol_us) if code in qol else 1.0
+        return occ["usMedianUsd"] * (
+            inc_f ** (1.0 + p["dIncome"])
+            * col_f ** (1.0 + p["dCost"])
+            * qol_f ** p["dQol"]
+        )
+
+    return inc, cost, occs, current, improved, phase3
 
 
 def score(predict, inc, occs, xwalk, bench):
@@ -110,9 +126,16 @@ def score(predict, inc, occs, xwalk, bench):
                        reverse=True)
         orderings[isco] = tuple(c for _, c in order)
     uniq = len(set(orderings.values()))
+    # the benchmark's OWN per-group orderings (the realistic target)
+    actual_orderings = {}
+    for isco, g in per_group.items():
+        order = sorted(zip(g["a"], g["c"]), reverse=True)
+        actual_orderings[isco] = tuple(c for _, c in order)
+    uniq_actual = len(set(actual_orderings.values()))
     return {"n_cells": len(rows), "overall": {"MAE_usd": mae, "MdAPE_pct": mdape, "bias_pct": bias},
             "by_group": group_stats,
-            "distinct_country_orderings_across_groups": uniq}
+            "distinct_country_orderings_across_groups": uniq,
+            "benchmark_distinct_country_orderings": uniq_actual}
 
 
 def predict_rep(group_occs, code, predict):
@@ -122,20 +145,23 @@ def predict_rep(group_occs, code, predict):
 def main():
     xwalk = load("data/crosswalk_soc_isco.json")["soc_major_to_isco"]
     bench = {(c["country"], c["iscoMajor"]): c for c in load("data/benchmark.json")["cells"]}
-    inc, cost, occs, current, improved = predictors()
+    inc, cost, occs, current, improved, phase3 = predictors()
 
     cur = score(current, inc, occs, xwalk, bench)
     imp = score(improved, inc, occs, xwalk, bench)
+    p3 = score(phase3, inc, occs, xwalk, bench)
 
     result = {
         "benchmark": "Eurostat earn_ses_annual 2018, median gross annual (nominal USD)",
         "models": {
             "current_ppp": {"formula": "usMedian x incomeFactor (PPP, mislabelled nominal)", **cur},
             "improved_nominal": {"formula": "usMedian x incomeFactor x costOfLiving/60 (Phase 1 nominal)", **imp},
+            "phase3_occupation_aware": {"formula": "usMedian x incomeFactor^(1+dI) x (cost/60)^(1+dC) x hdiFactor^dQ, per-field (data/occupation_model.json)", **p3},
         },
         "identical_ranking_diagnostic": {
-            "distinct_country_orderings_across_9_groups": cur["distinct_country_orderings_across_groups"],
-            "note": "1 = every occupational group yields the SAME country ranking (structural flaw P1; Phase 3).",
+            "phase1_distinct_country_orderings": imp["distinct_country_orderings_across_groups"],
+            "phase3_distinct_country_orderings": p3["distinct_country_orderings_across_groups"],
+            "note": "1 = every occupational group yields the SAME country ranking (structural flaw P1). Phase 3 aims to raise this toward the benchmark's own per-group orderings.",
         },
     }
     with open(os.path.join(ROOT, "data", "benchmark_results.json"), "w", encoding="utf-8") as f:

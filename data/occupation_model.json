@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "purpose": "Phase 3 occupation-aware salary model. Makes the per-country salary factor depend on the occupation's field, so the country ranking is NO LONGER identical across professions (fixes the P1 'single ordering' defect).",
+    "method": "salary(occ, country) = US_median(occ) x incomeFactor^(1+dIncome) x priceLevel^(1+dCost) x hdiFactor^(dQol), where priceLevel = costOfLiving/60 and hdiFactor = qualityOfLife / qualityOfLife(US). All three country indicators are US-normalised (US = 1), so the US salary stays anchored to the BLS median and the baseline (Phase 1) corresponds to dIncome=dCost=dQol=0.",
+    "assumption": "The per-field exponent tilts are a TRANSPARENT MODELLING ASSUMPTION, not measured occupation-by-country wages. They encode well-documented labour-economics structure: (a) high-skill globally-traded fields (tech, finance, management, engineering, science, legal) are more income-elastic and less tied to local consumer prices; (b) local/non-traded fields (trades, transport, hospitality, services) track the local price level more and national income less; (c) public/human-development-linked fields (education, healthcare, public service) co-move with institutional quality (HDI) beyond income. Because incomeFactor, costOfLiving and HDI are imperfectly correlated across countries, different fields yield different country orderings.",
+    "inputs": "Only licence-verified indicators: World Bank (income, price level), UNDP HDI (quality of life), BLS OEWS (US median). No occupation-by-country wage source is used (none is licence-verified).",
+    "status": "Developed on branch feat/phase3-occupation-model; benchmarked against Eurostat SES; NOT deployed. Pending legal-compliance review + owner approval.",
+    "disclosure": "Every figure remains a clearly-labelled modelled estimate."
+  },
+  "default": { "dIncome": 0.0, "dCost": 0.0, "dQol": 0.0 },
+  "byCategory": {
+    "Technology":      { "dIncome": 0.30, "dCost": -0.25, "dQol": 0.05 },
+    "Finance":         { "dIncome": 0.30, "dCost": -0.20, "dQol": 0.00 },
+    "Management":      { "dIncome": 0.30, "dCost": -0.20, "dQol": 0.00 },
+    "Business":        { "dIncome": 0.20, "dCost": -0.15, "dQol": 0.00 },
+    "Legal":           { "dIncome": 0.20, "dCost": -0.10, "dQol": 0.05 },
+    "Engineering":     { "dIncome": 0.20, "dCost": -0.15, "dQol": 0.05 },
+    "Science":         { "dIncome": 0.15, "dCost": -0.15, "dQol": 0.10 },
+    "Healthcare":      { "dIncome": 0.05, "dCost": -0.05, "dQol": 0.20 },
+    "Creative":        { "dIncome": -0.05, "dCost": 0.10, "dQol": 0.05 },
+    "Education":       { "dIncome": -0.10, "dCost": 0.10, "dQol": 0.25 },
+    "Public Service":  { "dIncome": -0.15, "dCost": 0.15, "dQol": 0.20 },
+    "Transport":       { "dIncome": -0.20, "dCost": 0.25, "dQol": 0.00 },
+    "Trades":          { "dIncome": -0.25, "dCost": 0.30, "dQol": 0.00 },
+    "Services":        { "dIncome": -0.30, "dCost": 0.30, "dQol": 0.05 },
+    "Hospitality":     { "dIncome": -0.30, "dCost": 0.30, "dQol": 0.00 }
+  }
+}
