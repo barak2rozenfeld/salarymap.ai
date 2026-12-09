@@ -1,7 +1,8 @@
 "use client";
 
-import { formatUsd as money, type Point } from "@/lib/data";
+import type { Point } from "@/lib/data";
 import { useI18n } from "./LocaleProvider";
+import { useCurrency } from "./CurrencyProvider";
 
 export default function InsightSummary({
   occupation,
@@ -17,6 +18,7 @@ export default function InsightSummary({
   article?: string;
 }) {
   const { t } = useI18n();
+  const { fmt: money } = useCurrency();
   if (!points.length) return null;
   const sorted = [...points].sort((a, b) => b.salary - a.salary);
   const top = sorted[0];

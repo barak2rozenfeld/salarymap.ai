@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Money from "@/components/Money";
 import ContentShell from "@/components/ContentShell";
 import {
   COUNTRIES,
@@ -8,7 +9,7 @@ import {
   salaryFor,
   lowerLabel,
 } from "@/lib/data";
-import { abs, breadcrumbLd, usd } from "@/lib/seo";
+import { abs, breadcrumbLd } from "@/lib/seo";
 
 const US = COUNTRIES.find((c) => c.code === "US")!;
 
@@ -70,7 +71,7 @@ export default function ProfessionsIndex() {
                   >
                     <span className="text-sm font-medium text-text">{o.label}</span>
                     <span className="text-xs tabular text-text-muted">
-                      {usd(salaryFor(o.id, US))}
+                      <Money usd={salaryFor(o.id, US)} period="year" />
                     </span>
                   </Link>
                 </li>

@@ -18,7 +18,7 @@ export function Flag({ code, size = 24 }: { code: string; size?: number }) {
   );
 }
 
-export type Stat = { label: string; value: string; sub?: string; highlight?: boolean };
+export type Stat = { label: string; value: React.ReactNode; sub?: string; highlight?: boolean };
 
 /** Responsive grid of key-stat cards used on profession & country pages. */
 export function StatCards({ stats }: { stats: Stat[] }) {

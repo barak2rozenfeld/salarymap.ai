@@ -21,7 +21,6 @@ import {
   buildRanking,
   buildTable,
   flagUrl,
-  formatUsd,
   indefiniteArticle,
   keyStats,
   lowerLabel,
@@ -31,6 +30,8 @@ import {
   type Region,
 } from "@/lib/data";
 import { guessCountryCode } from "@/lib/geo";
+import { useCurrency } from "./CurrencyProvider";
+import FxNote from "./FxNote";
 
 type View = "map" | "ranking" | "value";
 
@@ -71,6 +72,7 @@ export default function SalaryExplorer({
   embedded?: boolean;
 } = {}) {
   const { t, locale, country, occupation } = useI18n();
+  const { fmt } = useCurrency();
   const seedOcc =
     initialOccId && OCCUPATIONS.some((o) => o.id === initialOccId)
       ? initialOccId
@@ -391,7 +393,7 @@ export default function SalaryExplorer({
                 #{youRank} / {youTotal}
               </span>
             )}
-            {youSalary != null && <span className="text-text-muted">{formatUsd(youSalary)}</span>}
+            {youSalary != null && <span className="text-text-muted">{fmt(youSalary)}</span>}
             <button
               type="button"
               onClick={() => {
@@ -434,6 +436,8 @@ export default function SalaryExplorer({
       <InsightSummary occupation={occLabel} points={points} metricLabel={metricLabel} higherIsBetter={metric.higherIsBetter} article={article ? article[0].toUpperCase() + article.slice(1) : ""} />
 
       <DataTable rows={table} />
+
+      <FxNote className="mt-2" />
 
       {!embedded && <AdSlot className="mt-6" />}
 

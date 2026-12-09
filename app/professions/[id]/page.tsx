@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ContentShell from "@/components/ContentShell";
 import SalaryExplorer from "@/components/SalaryExplorer";
 import { Flag, StatCards } from "@/components/ContentPieces";
+import Money from "@/components/Money";
 import {
   OCCUPATIONS,
   COUNTRIES,
@@ -123,10 +124,10 @@ export default async function ProfessionPage({
       <div className="mt-6">
         <StatCards
           stats={[
-            { label: "Highest pay", value: usd(stats.highest.gross), sub: stats.highest.name, highlight: true },
-            { label: "Global average", value: usd(stats.average), sub: `${rows.length} countries` },
+            { label: "Highest pay", value: <Money usd={stats.highest.gross} period="year" />, sub: stats.highest.name, highlight: true },
+            { label: "Global average", value: <Money usd={stats.average} period="year" />, sub: `${rows.length} countries` },
             { label: "Best value", value: usd(stats.bestValue.adjusted), sub: stats.bestValue.name },
-            { label: "Lowest pay", value: usd(stats.lowest.gross), sub: stats.lowest.name },
+            { label: "Lowest pay", value: <Money usd={stats.lowest.gross} period="year" />, sub: stats.lowest.name },
           ]}
         />
       </div>
@@ -165,8 +166,8 @@ export default async function ProfessionPage({
                     {r.name}
                   </Link>
                 </td>
-                <td className="px-3 py-2 text-end tabular font-semibold text-text">{usd(r.gross)}</td>
-                <td className="px-3 py-2 text-end tabular text-text-muted">{usd(r.monthly)}</td>
+                <td className="px-3 py-2 text-end tabular font-semibold text-text"><Money usd={r.gross} period="year" /></td>
+                <td className="px-3 py-2 text-end tabular text-text-muted"><Money usd={r.gross} period="month" /></td>
                 <td className="px-3 py-2 text-end tabular text-text-muted">{usd(r.adjusted)}</td>
               </tr>
             ))}

@@ -8,7 +8,7 @@
     "titleAfter": " ?",
     "rankingAfter": " · salaire par pays",
     "subtitle": "Salaire vs. {metric} · Estimé à partir de données publiques",
-    "subtitleRanking": "Salaire annuel brut (USD) · Estimé à partir de données publiques"
+    "subtitleRanking": "Salaire brut · Estimé à partir de données publiques"
   },
   "views": {
     "map": "Carte des salaires",
@@ -34,7 +34,8 @@
     "compareBy": "Comparer par",
     "occupation": "Profession",
     "explore": "Explorer d'autres professions",
-    "search": "Rechercher…"
+    "search": "Rechercher…",
+    "currency": "Devise"
   },
   "picker": {
     "open": "Personnaliser les pays",
@@ -73,7 +74,9 @@
     "average": "Salaire moyen",
     "bestValue": "Meilleure valeur réelle",
     "perYear": "par an",
-    "adjustedHint": "ajusté au coût"
+    "adjustedHint": "ajusté au coût",
+    "perMonth": "par mois",
+    "perWeek": "par semaine"
   },
   "table": {
     "title": "Détail complet par pays",
@@ -84,7 +87,9 @@
     "cost": "Coût de la vie",
     "quality": "Qualité de vie",
     "adjusted": "Valeur réelle*",
-    "note": "* Salaire brut ajusté au coût de la vie local : une valeur plus élevée signifie un pouvoir d'achat réel plus fort. Les indices vont de 0 à 100."
+    "note": "* Salaire brut ajusté au coût de la vie local : une valeur plus élevée signifie un pouvoir d'achat réel plus fort. Les indices vont de 0 à 100.",
+    "grossMonth": "Brut / mois",
+    "grossWeek": "Brut / semaine"
   },
   "categories": {
     "Technology": "Technologie",
@@ -109,7 +114,7 @@
   },
   "sources": {
     "heading": "Sources et méthodologie",
-    "intro": "Chaque chiffre repose sur des données publiques sous licence commerciale. Les salaires sont des montants annuels bruts en USD ; le coût de la vie et la qualité de vie sont présentés sous forme d'indices de 0 à 100.",
+    "intro": "Chaque chiffre repose sur des données publiques sous licence commerciale. Les salaires sont modélisés en brut annuel en US$ et peuvent être affichés dans d'autres devises ou par mois/semaine, convertis aux taux de change officiels moyens de la Banque mondiale. Le coût de la vie et la qualité de vie sont présentés sous forme d'indices de 0 à 100.",
     "method": "Méthode : salaire = salaire médian américain pour le poste (BLS OEWS) ajusté au niveau de revenu national (Banque mondiale, RNB par habitant, PPA). Coût de la vie = niveau de prix relatif de la Banque mondiale ; qualité de vie = IDH du PNUD. Les chiffres par pays et par métier sont des estimations, non mesurées individuellement.",
     "updated": "Données générées le {date}",
     "items": {
@@ -143,5 +148,13 @@
   "value": {
     "gross": "Salaire brut",
     "real": "Valeur réelle"
+  },
+  "period": {
+    "year": "Année",
+    "month": "Mois",
+    "week": "Semaine"
+  },
+  "money": {
+    "fxNote": "Les estimations sont modélisées en US$ et converties aux taux de change officiels moyens de la Banque mondiale ({years}) ; les taux du marché peuvent différer. Les valeurs ajustées au pouvoir d'achat restent en US$."
   }
 }

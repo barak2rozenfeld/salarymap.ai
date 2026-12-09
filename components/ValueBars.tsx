@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { flagUrl, formatUsd, type TableRow } from "@/lib/data";
+import { flagUrl, type TableRow } from "@/lib/data";
 import { useI18n } from "./LocaleProvider";
+import { useCurrency } from "./CurrencyProvider";
 
 /**
  * Selectable "Pay vs. cost" view: for each country, compares GROSS salary with
@@ -12,6 +13,7 @@ import { useI18n } from "./LocaleProvider";
  */
 export default function ValueBars({ rows }: { rows: TableRow[] }) {
   const { t } = useI18n();
+  const { fmtReal } = useCurrency();
   const sorted = [...rows].sort((a, b) => b.adjusted - a.adjusted);
   const max = Math.max(...sorted.flatMap((r) => [r.gross, r.adjusted]), 1);
 
@@ -72,7 +74,7 @@ export default function ValueBars({ rows }: { rows: TableRow[] }) {
                       {Math.abs(diffPct)}%
                     </span>
                     <span className={`tabular text-sm font-bold ${top ? "text-accent" : "text-text"}`}>
-                      {formatUsd(r.adjusted)}
+                      {fmtReal(r.adjusted)}
                     </span>
                   </span>
                 </div>

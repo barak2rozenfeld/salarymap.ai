@@ -8,7 +8,7 @@
     "titleAfter": "?",
     "rankingAfter": " · stipendio per paese",
     "subtitle": "Stipendio vs. {metric} · Stimato da dati pubblici",
-    "subtitleRanking": "Stipendio lordo annuo (USD) · Stimato da dati pubblici"
+    "subtitleRanking": "Stipendio lordo · Stimato da dati pubblici"
   },
   "views": {
     "map": "Mappa salariale",
@@ -34,7 +34,8 @@
     "compareBy": "Confronta per",
     "occupation": "Professione",
     "explore": "Esplora altre professioni",
-    "search": "Cerca…"
+    "search": "Cerca…",
+    "currency": "Valuta"
   },
   "picker": {
     "open": "Personalizza paesi",
@@ -73,7 +74,9 @@
     "average": "Stipendio medio",
     "bestValue": "Miglior valore reale",
     "perYear": "all'anno",
-    "adjustedHint": "corretto per il costo"
+    "adjustedHint": "corretto per il costo",
+    "perMonth": "al mese",
+    "perWeek": "a settimana"
   },
   "table": {
     "title": "Dettaglio completo per paese",
@@ -84,7 +87,9 @@
     "cost": "Costo della vita",
     "quality": "Qualità della vita",
     "adjusted": "Valore reale*",
-    "note": "* Stipendio lordo corretto per il costo della vita locale: un valore più alto indica un maggiore potere d'acquisto reale. Gli indici vanno da 0 a 100."
+    "note": "* Stipendio lordo corretto per il costo della vita locale: un valore più alto indica un maggiore potere d'acquisto reale. Gli indici vanno da 0 a 100.",
+    "grossMonth": "Lordo / mese",
+    "grossWeek": "Lordo / settimana"
   },
   "categories": {
     "Technology": "Tecnologia",
@@ -109,7 +114,7 @@
   },
   "sources": {
     "heading": "Fonti e metodologia",
-    "intro": "Ogni cifra è costruita a partire da dati pubblici con licenza commerciale. Gli stipendi sono lordi annui in USD; costo della vita e qualità della vita sono indici da 0 a 100.",
+    "intro": "Ogni dato si basa su dati pubblici con licenza commerciale. Gli stipendi sono modellati come lordo annuo in US$ e possono essere mostrati in altre valute o al mese/settimana, convertiti ai tassi di cambio ufficiali medi della Banca Mondiale. Costo della vita e qualità della vita sono indici da 0 a 100.",
     "method": "Metodo: stipendio = salario mediano USA per la professione (BLS OEWS) scalato in base al livello di reddito nazionale di ciascun paese (RNL pro capite, PPA, Banca Mondiale). Costo della vita = livello dei prezzi relativo (Banca Mondiale); qualità della vita = ISU dell'UNDP. Le cifre per paese e professione sono stime, non misurazioni individuali.",
     "updated": "Dati aggiornati al {date}",
     "items": {
@@ -143,5 +148,13 @@
   "value": {
     "gross": "Stipendio lordo",
     "real": "Valore reale"
+  },
+  "period": {
+    "year": "Anno",
+    "month": "Mese",
+    "week": "Settimana"
+  },
+  "money": {
+    "fxNote": "Le stime sono modellate in US$ e convertite ai tassi di cambio ufficiali medi della Banca Mondiale ({years}); i tassi di mercato possono differire. I valori corretti per il potere d'acquisto restano in US$."
   }
 }

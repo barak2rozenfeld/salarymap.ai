@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ContentShell from "@/components/ContentShell";
 import SalaryExplorer from "@/components/SalaryExplorer";
 import { Flag, StatCards } from "@/components/ContentPieces";
+import Money from "@/components/Money";
 import { COUNTRIES, OCCUPATIONS, salaryFor, type Country } from "@/lib/data";
 import { abs, breadcrumbLd, usd } from "@/lib/seo";
 
@@ -67,7 +68,6 @@ export default async function CountryPage({
   const top = list[0];
   const bottom = list[list.length - 1];
   const slug = c.code.toLowerCase();
-  const monthly = (s: number) => Math.round(s / 12 / 100) * 100;
   const popular = POPULAR_IDS.map((pid) => list.find((r) => r.id === pid)).filter(
     (r): r is NonNullable<typeof r> => Boolean(r),
   );
@@ -110,8 +110,8 @@ export default async function CountryPage({
       <div className="mt-6">
         <StatCards
           stats={[
-            { label: "Avg. salary", value: usd(avg), sub: `${list.length} roles`, highlight: true },
-            { label: "Top role", value: usd(top.salary), sub: top.label },
+            { label: "Avg. salary", value: <Money usd={avg} period="year" />, sub: `${list.length} roles`, highlight: true },
+            { label: "Top role", value: <Money usd={top.salary} period="year" />, sub: top.label },
             { label: "Cost of living", value: `${Math.round(c.costOfLiving)}`, sub: "index (US = 60)" },
             { label: "Quality of life", value: `${Math.round(c.qualityOfLife)}`, sub: "/ 100 (HDI)" },
           ]}
@@ -139,7 +139,7 @@ export default async function CountryPage({
               >
                 <span className="block text-sm font-medium text-text">{r.label}</span>
                 <span className="mt-0.5 block tabular text-lg font-bold text-accent">
-                  {usd(r.salary)}
+                  <Money usd={r.salary} period="year" />
                 </span>
                 <span className="block text-xs text-text-muted">{r.category}</span>
               </Link>
@@ -180,8 +180,8 @@ export default async function CountryPage({
                           {r.label}
                         </Link>
                       </td>
-                      <td className="px-3 py-2 text-end tabular font-semibold text-text">{usd(r.salary)}</td>
-                      <td className="px-3 py-2 text-end tabular text-text-muted">{usd(monthly(r.salary))}</td>
+                      <td className="px-3 py-2 text-end tabular font-semibold text-text"><Money usd={r.salary} period="year" /></td>
+                      <td className="px-3 py-2 text-end tabular text-text-muted"><Money usd={r.salary} period="month" /></td>
                     </tr>
                   ))}
                 </tbody>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import SalaryExplorer from "@/components/SalaryExplorer";
 import Sources from "@/components/Sources";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import CurrencySwitcher from "@/components/CurrencySwitcher";
 import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
 import { OCCUPATIONS } from "@/lib/data";
@@ -21,11 +22,14 @@ export default function Home() {
     <main className="mx-auto min-h-dvh w-full max-w-3xl px-4 py-5 sm:py-8">
       <JsonLd />
       {/* top bar */}
-      <div className="mb-5 flex items-center justify-between px-1">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 px-1">
         <span className="text-lg font-bold tracking-tight">
           SalaryCompare<span className="text-accent">.ai</span>
         </span>
-        <LanguageSwitcher />
+        <div className="flex items-center gap-2">
+          <CurrencySwitcher />
+          <LanguageSwitcher />
+        </div>
       </div>
 
       <SalaryExplorer />

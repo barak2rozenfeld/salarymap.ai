@@ -87,6 +87,7 @@ Owners: ARCH, RES(Research), DE(Data Eng), FE(Frontend), SEO, MON, DEVOPS, QA
 | PM-2 | Embeddable charts with attribution | FE | Organic growth (backlinks) |
 | PM-3 | Additional chart kinds (map, box/range) | FE | Content depth for SEO |
 | PM-4 | Localized entity names (occupations/countries) | FE/SEO | Multilingual content quality |
+| PM-5 | ✅ 2026-12-09 Display currency (auto-detected on-device) + year/month/week period; World Bank FX → `data/currencies.json`; legal-compliance PASS. Open: refresh rates via `scripts/build_currencies.py` (not yet in CI — needs owner approval). | FE/DE | Usability for non-US visitors |
 Everything else (auth, subscriptions, payments, recruitment, runtime chatbot) is
 **out of scope by product boundary** and will not be built.
 

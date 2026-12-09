@@ -3,7 +3,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { scaleLinear } from "d3-scale";
 import { AnimatePresence, motion } from "framer-motion";
-import { flagUrl, formatUsd, type Metric, type Point } from "@/lib/data";
+import { flagUrl, type Metric, type Point } from "@/lib/data";
+import { useCurrency } from "./CurrencyProvider";
 import { useI18n } from "./LocaleProvider";
 
 type Placed = Point & {
@@ -82,14 +83,16 @@ function resolve(
   }));
 }
 
+/** Round up to a short number (×10^k) so the top and half-way ticks read cleanly. */
+function niceCeil(v: number) {
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  const step = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((s) => s * p >= v) ?? 10;
+  return step * p;
+}
 function niceMax(v: number) {
   const step = v > 180000 ? 60000 : v > 120000 ? 30000 : v > 60000 ? 25000 : 10000;
   return Math.ceil(v / step) * step;
 }
-function fmtMoney(n: number) {
-  return n >= 1000 ? `$${Math.round(n / 1000)}K` : `$${n}`;
-}
-
 export default function ScatterChart({
   points,
   metric,
@@ -100,6 +103,7 @@ export default function ScatterChart({
   youCode?: string | null;
 }) {
   const { t } = useI18n();
+  const { fmt, fmtCompact, factor } = useCurrency();
   const wrapRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 640, h: 480 });
   const [hover, setHover] = useState<string | null>(null);
@@ -132,7 +136,8 @@ export default function ScatterChart({
   const ih = Math.max(10, h - m.top - m.bottom);
   const r = compact ? 9 : 13;
 
-  const maxSalary = niceMax(Math.max(...points.map((p) => p.salary), 1));
+  const dataMax = Math.max(...points.map((p) => p.salary), 1);
+  const maxSalary = factor === 1 ? niceMax(dataMax) : niceCeil(dataMax * factor) / factor;
   // Fit the x-axis to the actual spread of the metric (real-world indices like
   // HDI are tightly clustered), so countries spread across the full width.
   const xsVals = points.length ? points.map((p) => p.x) : [0, 1];
@@ -293,7 +298,7 @@ export default function ScatterChart({
             fill="var(--text-muted)"
             fontSize={compact ? 10 : 12}
           >
-            {compact ? fmtMoney(t).replace("$", "") : fmtMoney(t)}
+            {compact ? fmtCompact(t).replace("$", "") : fmtCompact(t)}
           </text>
         ))}
 
@@ -422,7 +427,7 @@ export default function ScatterChart({
             </div>
             <div className="mt-2 flex items-center justify-between text-sm">
               <span className="text-text-muted">{t("chart.salary")}</span>
-              <span className="tabular font-bold text-accent">{formatUsd(hovered.salary)}</span>
+              <span className="tabular font-bold text-accent">{fmt(hovered.salary)}</span>
             </div>
             <div className="mt-1 flex items-center justify-between text-xs">
               <span className="text-text-muted">{t(`metrics.${metric.id}`)}</span>

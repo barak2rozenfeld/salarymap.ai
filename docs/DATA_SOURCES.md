@@ -14,7 +14,7 @@ Always keep the required citation in each dataset's `meta` block (see DATA_SCHEM
 | **Eurostat** | EU net earnings, hours, price levels | EU/EFTA/candidate **only** | CC BY 4.0 (source ack.) | ✅ *(EU-area data only)* | **USE for EU detail** — must drop non-EU rows |
 | **World Bank** | **Cost-of-living / price level** (Price Level Index) + **ICP PPP** | 176 economies | **CC BY 4.0** | ✅ | **PRIMARY — cost of living & PPP** |
 | **UNDP HDI** | **Quality of life** (Human Development Index + components) | ~190 countries | **CC BY 3.0 IGO** | ✅ | **PRIMARY — quality of life** |
-| **Frankfurter** (ECB) | Currency conversion → USD | 219+ currencies | ECB reference rates, free incl. commercial; API no key/quota | ✅ | **USE — FX** |
+| **Frankfurter** (ECB) | Currency conversion → USD | 219+ currencies | ECB reference rates, free incl. commercial; API no key/quota | ✅ | **NOT USED** — FX display uses World Bank `PA.NUS.FCRF` |
 | OECD Better Life Index | Quality-of-life alt. | OECD | BLI site: **commercial needs permission** (rights@oecd.org) | ⚠️ ambiguous | **AVOID** (use HDI) unless permission obtained |
 | **Numbeo** | Cost of living (crowdsourced) | Global | Paid license; **forbids republishing via public feed/API** w/o consent | ❌ for our model | **DO NOT USE** (we publish data publicly) |
 | Glassdoor / Levels.fyi / LinkedIn | Salary | Global | Proprietary; scraping prohibited | ❌ | **DO NOT USE** |
@@ -24,7 +24,7 @@ Always keep the required citation in each dataset's `meta` block (see DATA_SCHEM
   OECD/Eurostat to enrich net pay & hours where available.
 - **Cost of living**: build our own index from **World Bank Price Level Index + ICP PPP**.
 - **Quality of life**: **UNDP HDI** (+ optionally compose with WB/WHO indicators later).
-- **FX**: Frankfurter (ECB), cached in the pipeline.
+- **FX**: World Bank `PA.NUS.FCRF` (official rate, period average) → `data/currencies.json`, display only.
 
 All are SDMX/CSV/JSON APIs → fit the Python pipeline; cache + commit JSON.
 
@@ -36,7 +36,7 @@ All are SDMX/CSV/JSON APIs → fit the Python pipeline; cache + commit JSON.
 - Eurostat: "Source: Eurostat" + note any modification + non-responsibility disclaimer.
 - World Bank: "The World Bank: <dataset>: <source>" (CC BY 4.0); no WB logo/endorsement.
 - UNDP: "Source: UNDP Human Development Reports (CC BY 3.0 IGO)"; use latest data.
-- FX: "Exchange rates: Frankfurter (ECB)."
+- FX: covered by the World Bank attribution (`PA.NUS.FCRF`, CC BY 4.0).
 
 ## Comparison metrics — availability tiers
 | Metric | Feasible now? | From |

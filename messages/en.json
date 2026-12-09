@@ -8,7 +8,7 @@
     "titleAfter": " live?",
     "rankingAfter": " salary by country",
     "subtitle": "Salary vs. {metric} · Estimated from public data",
-    "subtitleRanking": "Gross annual salary (USD) · Estimated from public data"
+    "subtitleRanking": "Gross salary · Estimated from public data"
   },
   "views": {
     "map": "Salary map",
@@ -34,7 +34,13 @@
     "compareBy": "Compare by",
     "occupation": "Occupation",
     "explore": "Explore other professions",
-    "search": "Search…"
+    "search": "Search…",
+    "currency": "Currency"
+  },
+  "period": {
+    "year": "Year",
+    "month": "Month",
+    "week": "Week"
   },
   "picker": {
     "open": "Customize countries",
@@ -73,7 +79,9 @@
     "average": "Average salary",
     "bestValue": "Best real value",
     "perYear": "per year",
-    "adjustedHint": "cost-adjusted"
+    "adjustedHint": "cost-adjusted",
+    "perMonth": "per month",
+    "perWeek": "per week"
   },
   "table": {
     "title": "Full breakdown by country",
@@ -84,7 +92,9 @@
     "cost": "Cost of living",
     "quality": "Quality of life",
     "adjusted": "Real value*",
-    "note": "* Gross salary adjusted for local cost of living, so a higher value means more real purchasing power. Indices run from 0 to 100."
+    "note": "* Gross salary adjusted for local cost of living, so a higher value means more real purchasing power. Indices run from 0 to 100.",
+    "grossMonth": "Gross / month",
+    "grossWeek": "Gross / week"
   },
   "categories": {
     "Technology": "Technology",
@@ -109,7 +119,7 @@
   },
   "sources": {
     "heading": "Sources & methodology",
-    "intro": "Every figure is built from public, commercially licensed data. Salaries are gross annual USD, and cost of living and quality of life are shown as indices from 0 to 100.",
+    "intro": "Every figure is built from public, commercially licensed data. Salaries are modelled as gross annual US$ and can be shown in other currencies or per month/week, converted at World Bank official average exchange rates. Cost of living and quality of life are shown as indices from 0 to 100.",
     "method": "Method: salary = US median wage for the role (BLS OEWS) scaled by each country's national income level (World Bank GNI per capita, PPP). Cost of living = World Bank relative price level; quality of life = UNDP HDI. Per-country-per-role figures are estimates, not individually measured.",
     "updated": "Data last built {date}",
     "items": {
@@ -143,5 +153,8 @@
   "value": {
     "gross": "Gross pay",
     "real": "Real value"
+  },
+  "money": {
+    "fxNote": "Estimates are modelled in US$ and converted at World Bank official average exchange rates ({years}); market rates may differ. Purchasing-power-adjusted values stay in US$."
   }
 }

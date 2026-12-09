@@ -8,7 +8,7 @@
     "titleAfter": "?",
     "rankingAfter": " · salario por país",
     "subtitle": "Salario vs. {metric} · Estimado a partir de datos públicos",
-    "subtitleRanking": "Salario bruto anual (USD) · Estimado a partir de datos públicos"
+    "subtitleRanking": "Salario bruto · Estimado a partir de datos públicos"
   },
   "views": {
     "map": "Mapa salarial",
@@ -34,7 +34,8 @@
     "compareBy": "Comparar por",
     "occupation": "Profesión",
     "explore": "Explorar otras profesiones",
-    "search": "Buscar…"
+    "search": "Buscar…",
+    "currency": "Moneda"
   },
   "picker": {
     "open": "Personalizar países",
@@ -73,7 +74,9 @@
     "average": "Salario promedio",
     "bestValue": "Mejor valor real",
     "perYear": "por año",
-    "adjustedHint": "ajustado al costo"
+    "adjustedHint": "ajustado al costo",
+    "perMonth": "al mes",
+    "perWeek": "a la semana"
   },
   "table": {
     "title": "Desglose completo por país",
@@ -84,7 +87,9 @@
     "cost": "Costo de vida",
     "quality": "Calidad de vida",
     "adjusted": "Valor real*",
-    "note": "* Salario bruto ajustado al costo de vida local, por lo que un valor mayor significa más poder adquisitivo real. Los índices van de 0 a 100."
+    "note": "* Salario bruto ajustado al costo de vida local, por lo que un valor mayor significa más poder adquisitivo real. Los índices van de 0 a 100.",
+    "grossMonth": "Bruto / mes",
+    "grossWeek": "Bruto / semana"
   },
   "categories": {
     "Technology": "Tecnología",
@@ -109,7 +114,7 @@
   },
   "sources": {
     "heading": "Fuentes y metodología",
-    "intro": "Cada cifra se basa en datos públicos con licencia comercial. Los salarios son brutos anuales en USD, y el costo de vida y la calidad de vida se muestran como índices de 0 a 100.",
+    "intro": "Cada cifra se basa en datos públicos con licencia comercial. Los salarios se modelan como brutos anuales en US$ y pueden mostrarse en otras monedas o por mes/semana, convertidos con los tipos de cambio oficiales promedio del Banco Mundial. El costo de vida y la calidad de vida se muestran como índices de 0 a 100.",
     "method": "Método: salario = salario medio de EE. UU. para el puesto (BLS OEWS) escalado por el nivel de ingreso nacional (Banco Mundial, INB per cápita, PPA). Costo de vida = nivel de precios relativo del Banco Mundial; calidad de vida = IDH del PNUD. Las cifras por país y profesión son estimaciones, no medidas individualmente.",
     "updated": "Datos generados por última vez el {date}",
     "items": {
@@ -143,5 +148,13 @@
   "value": {
     "gross": "Sueldo bruto",
     "real": "Valor real"
+  },
+  "period": {
+    "year": "Año",
+    "month": "Mes",
+    "week": "Semana"
+  },
+  "money": {
+    "fxNote": "Las estimaciones se modelan en US$ y se convierten con los tipos de cambio oficiales promedio del Banco Mundial ({years}); los tipos de mercado pueden diferir. Los valores ajustados por poder adquisitivo se mantienen en US$."
   }
 }

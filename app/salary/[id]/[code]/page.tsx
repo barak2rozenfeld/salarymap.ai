@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Money from "@/components/Money";
 import ContentShell from "@/components/ContentShell";
 import { Flag, StatCards } from "@/components/ContentPieces";
 import {
@@ -143,8 +144,8 @@ export default async function SalaryPage({
       <div className="mt-6">
         <StatCards
           stats={[
-            { label: "Gross / year", value: usd(row.gross), sub: `#${rank} of ${rows.length}`, highlight: true },
-            { label: "Per month", value: usd(row.monthly) },
+            { label: "Gross / year", value: <Money usd={row.gross} period="year" />, sub: `#${rank} of ${rows.length}`, highlight: true },
+            { label: "Per month", value: <Money usd={row.gross} period="month" /> },
             { label: "Real value", value: usd(row.adjusted), sub: "cost-adjusted" },
             { label: "Quality of life", value: `${Math.round(c.qualityOfLife)}`, sub: "/ 100" },
           ]}
@@ -166,24 +167,24 @@ export default async function SalaryPage({
           <tbody>
             <tr className="border-b border-border/50 bg-accent/5">
               <td className="px-3 py-2 font-semibold text-text">{c.name}</td>
-              <td className="px-3 py-2 text-end tabular font-semibold text-text">{usd(row.gross)}</td>
+              <td className="px-3 py-2 text-end tabular font-semibold text-text"><Money usd={row.gross} period="year" /></td>
               <td className="px-3 py-2 text-end tabular text-text">{usd(row.adjusted)}</td>
             </tr>
             <tr className="border-b border-border/50">
               <td className="px-3 py-2 text-text-muted">Global average</td>
-              <td className="px-3 py-2 text-end tabular text-text-muted">{usd(stats.average)}</td>
+              <td className="px-3 py-2 text-end tabular text-text-muted"><Money usd={stats.average} period="year" /></td>
               <td className="px-3 py-2 text-end tabular text-text-muted">—</td>
             </tr>
             {us && (
               <tr className="border-b border-border/50">
                 <td className="px-3 py-2 text-text-muted">United States</td>
-                <td className="px-3 py-2 text-end tabular text-text-muted">{usd(us.gross)}</td>
+                <td className="px-3 py-2 text-end tabular text-text-muted"><Money usd={us.gross} period="year" /></td>
                 <td className="px-3 py-2 text-end tabular text-text-muted">{usd(us.adjusted)}</td>
               </tr>
             )}
             <tr>
               <td className="px-3 py-2 text-text-muted">Top: {stats.highest.name}</td>
-              <td className="px-3 py-2 text-end tabular text-text-muted">{usd(stats.highest.gross)}</td>
+              <td className="px-3 py-2 text-end tabular text-text-muted"><Money usd={stats.highest.gross} period="year" /></td>
               <td className="px-3 py-2 text-end tabular text-text-muted">{usd(stats.highest.adjusted)}</td>
             </tr>
           </tbody>
@@ -206,7 +207,7 @@ export default async function SalaryPage({
                     <Flag code={r.code} size={18} />
                     {r.name}
                   </span>
-                  <span className="tabular text-text-muted">{usd(r.gross)}</span>
+                  <span className="tabular text-text-muted"><Money usd={r.gross} period="year" /></span>
                 </Link>
               </li>
             ))}
@@ -224,7 +225,7 @@ export default async function SalaryPage({
                   className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-surface/50"
                 >
                   <span className="text-text">{r.label}</span>
-                  <span className="tabular text-text-muted">{usd(r.salary)}</span>
+                  <span className="tabular text-text-muted"><Money usd={r.salary} period="year" /></span>
                 </Link>
               </li>
             ))}

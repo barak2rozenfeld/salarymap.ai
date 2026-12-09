@@ -8,7 +8,7 @@
     "titleAfter": "?",
     "rankingAfter": " – Gehalt nach Land",
     "subtitle": "Gehalt vs. {metric} · Geschätzt aus öffentlichen Daten",
-    "subtitleRanking": "Brutto-Jahresgehalt (USD) · Geschätzt aus öffentlichen Daten"
+    "subtitleRanking": "Bruttogehalt · Geschätzt aus öffentlichen Daten"
   },
   "views": {
     "map": "Gehaltskarte",
@@ -34,7 +34,8 @@
     "compareBy": "Vergleichen nach",
     "occupation": "Beruf",
     "explore": "Weitere Berufe entdecken",
-    "search": "Suchen…"
+    "search": "Suchen…",
+    "currency": "Währung"
   },
   "picker": {
     "open": "Länder anpassen",
@@ -73,7 +74,9 @@
     "average": "Durchschnittsgehalt",
     "bestValue": "Bester realer Wert",
     "perYear": "pro Jahr",
-    "adjustedHint": "kostenbereinigt"
+    "adjustedHint": "kostenbereinigt",
+    "perMonth": "pro Monat",
+    "perWeek": "pro Woche"
   },
   "table": {
     "title": "Vollständige Aufschlüsselung nach Land",
@@ -84,7 +87,9 @@
     "cost": "Lebenshaltungskosten",
     "quality": "Lebensqualität",
     "adjusted": "Realer Wert*",
-    "note": "* Bruttogehalt an die lokalen Lebenshaltungskosten angepasst – ein höherer Wert bedeutet mehr reale Kaufkraft. Indizes von 0 bis 100."
+    "note": "* Bruttogehalt an die lokalen Lebenshaltungskosten angepasst – ein höherer Wert bedeutet mehr reale Kaufkraft. Indizes von 0 bis 100.",
+    "grossMonth": "Brutto / Monat",
+    "grossWeek": "Brutto / Woche"
   },
   "categories": {
     "Technology": "Technologie",
@@ -109,7 +114,7 @@
   },
   "sources": {
     "heading": "Quellen & Methodik",
-    "intro": "Jede Zahl basiert auf öffentlichen, kommerziell lizenzierten Daten. Gehälter sind Brutto-Jahreswerte in USD; Lebenshaltungskosten und Lebensqualität werden als Indizes von 0 bis 100 dargestellt.",
+    "intro": "Jede Zahl basiert auf öffentlichen, kommerziell lizenzierten Daten. Gehälter werden als Bruttojahresbetrag in US$ modelliert und können in anderen Währungen oder pro Monat/Woche angezeigt werden, umgerechnet zu offiziellen durchschnittlichen Wechselkursen der Weltbank. Lebenshaltungskosten und Lebensqualität werden als Indizes von 0 bis 100 dargestellt.",
     "method": "Methode: Gehalt = US-Medianlohn für den Beruf (BLS OEWS), skaliert mit dem nationalen Einkommensniveau (Weltbank, BNE pro Kopf, KKP). Lebenshaltungskosten = relatives Preisniveau der Weltbank; Lebensqualität = UNDP HDI. Werte je Land und Beruf sind Schätzungen, nicht einzeln gemessen.",
     "updated": "Daten zuletzt erstellt am {date}",
     "items": {
@@ -143,5 +148,13 @@
   "value": {
     "gross": "Bruttolohn",
     "real": "Realer Wert"
+  },
+  "period": {
+    "year": "Jahr",
+    "month": "Monat",
+    "week": "Woche"
+  },
+  "money": {
+    "fxNote": "Schätzungen werden in US$ modelliert und zu offiziellen durchschnittlichen Wechselkursen der Weltbank ({years}) umgerechnet; Marktkurse können abweichen. Kaufkraftbereinigte Werte bleiben in US$."
   }
 }

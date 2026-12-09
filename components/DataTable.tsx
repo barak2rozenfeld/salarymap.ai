@@ -2,8 +2,16 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { flagUrl, formatUsd, type TableRow } from "@/lib/data";
+import { flagUrl, type TableRow } from "@/lib/data";
+import type { Period } from "@/lib/currency";
 import { useI18n } from "./LocaleProvider";
+import { useCurrency } from "./CurrencyProvider";
+
+const GROSS_KEY: Record<Period, string> = {
+  year: "table.gross",
+  month: "table.grossMonth",
+  week: "table.grossWeek",
+};
 
 function Bar({ value, tone }: { value: number; tone: "cost" | "quality" }) {
   const color = tone === "quality" ? "bg-accent/70" : "bg-amber-400/70";
@@ -19,6 +27,8 @@ function Bar({ value, tone }: { value: number; tone: "cost" | "quality" }) {
 
 export default function DataTable({ rows }: { rows: TableRow[] }) {
   const { t } = useI18n();
+  const { fmt, fmtReal, ready, period: chosen } = useCurrency();
+  const period: Period = ready ? chosen : "year";
   const [open, setOpen] = useState(false);
   if (!rows.length) return null;
 
@@ -64,8 +74,8 @@ export default function DataTable({ rows }: { rows: TableRow[] }) {
             <tr className="bg-surface-2 text-start text-[11px] uppercase tracking-[0.1em] text-text-muted">
               <th className="px-3 py-2.5 text-start font-medium">{t("table.rank")}</th>
               <th className="px-3 py-2.5 text-start font-medium">{t("table.country")}</th>
-              <th className="px-3 py-2.5 text-end font-medium">{t("table.gross")}</th>
-              <th className="px-3 py-2.5 text-end font-medium">{t("table.monthly")}</th>
+              <th className="px-3 py-2.5 text-end font-medium">{t(GROSS_KEY[period])}</th>
+              <th className="px-3 py-2.5 text-end font-medium">{t(period === "year" ? "table.monthly" : "table.gross")}</th>
               <th className="px-3 py-2.5 text-start font-medium">{t("table.cost")}</th>
               <th className="px-3 py-2.5 text-start font-medium">{t("table.quality")}</th>
               <th className="px-3 py-2.5 text-end font-medium">{t("table.adjusted")}</th>
@@ -88,12 +98,14 @@ export default function DataTable({ rows }: { rows: TableRow[] }) {
                   </div>
                 </td>
                 <td className={`px-3 py-2.5 text-end tabular font-semibold ${i === 0 ? "text-accent" : "text-text"}`}>
-                  {formatUsd(r.gross)}
+                  {fmt(r.gross)}
                 </td>
-                <td className="px-3 py-2.5 text-end tabular text-text-muted">{formatUsd(r.monthly)}</td>
+                <td className="px-3 py-2.5 text-end tabular text-text-muted">
+                  {fmt(r.gross, period === "year" ? "month" : "year")}
+                </td>
                 <td className="px-3 py-2.5"><Bar value={r.costOfLiving} tone="cost" /></td>
                 <td className="px-3 py-2.5"><Bar value={r.qualityOfLife} tone="quality" /></td>
-                <td className="px-3 py-2.5 text-end tabular font-medium text-text">{formatUsd(r.adjusted)}</td>
+                <td className="px-3 py-2.5 text-end tabular font-medium text-text">{fmtReal(r.adjusted)}</td>
               </tr>
             ))}
           </tbody>

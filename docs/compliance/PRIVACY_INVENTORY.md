@@ -20,6 +20,8 @@ runtime. Advertising/analytics are **not currently active**.
 | `salarymap.countries` | selected countries for comparison (UI preference) | No |
 | `salarymap.you` | user's chosen reference country/occupation (UI preference) | No |
 | `salarymap.consent` | cookie-consent choice ("granted"/"denied") | No |
+| `salarymap.currency` | chosen display currency (ISO code; default guessed on-device from time zone/browser language, no network) | No |
+| `salarymap.period` | chosen pay period (year/month/week) | No |
 
 (Keys keep the legacy lowercase prefix as a stable technical identifier; not public-facing.)
 

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { LocaleProvider } from "@/components/LocaleProvider";
+import { CurrencyProvider } from "@/components/CurrencyProvider";
 import ConsentBanner from "@/components/ConsentBanner";
 import AdSense from "@/components/AdSense";
 import { COUNTRIES, OCCUPATIONS } from "@/lib/data";
@@ -84,7 +85,9 @@ export default function RootLayout({
           <span className="a3" />
         </div>
         <div className="grid-overlay" aria-hidden />
-        <LocaleProvider>{children}</LocaleProvider>
+        <LocaleProvider>
+          <CurrencyProvider>{children}</CurrencyProvider>
+        </LocaleProvider>
         <ConsentBanner />
         <AdSense />
       </body>

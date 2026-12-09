@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const ROWS = [
   {
     type: "Essential",
-    purpose: "Remember your language and consent choice. Always on — the Site can't work without them.",
+    purpose: "Remember your language, consent choice, display currency and pay period, and comparison selections (countries, your country). Always on — the Site can't work without them.",
     who: "SalaryCompare.ai (local storage)",
   },
   {

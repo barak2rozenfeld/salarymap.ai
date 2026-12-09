@@ -43,6 +43,12 @@ live checks (headers, robots, sitemap, canonical, hreflang, MX) re-run today.
   but **no MX record exists** for salarycompare.ai (only SOA; Vercel DNS) → rights
   requests cannot be received, undermining the promised rights mechanism.
 
+- **Currency selector (2026-12-09): PASS WITH CONDITIONS** (legal-compliance
+  review, no critical findings). Conditions addressed in the same change:
+  "annual USD" copy reworded (12 locales), FX disclosure on content pages,
+  Cookie/Privacy Policy storage inventory updated (R22 resolved). Rate-staleness
+  for high-devaluation currencies accepted with disclosure (R21, open).
+
 ## Previously identified, still-open
 - **UNDP HDI license (CC BY 3.0 IGO) — NOT VERIFIED / HIGH**, yet `usedInProduction:true`
   (`source_registry.json:29–44`).

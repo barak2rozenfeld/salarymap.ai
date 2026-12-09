@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import CookieSettingsButton from "./CookieSettingsButton";
+import CurrencySwitcher from "./CurrencySwitcher";
+import FxNote from "./FxNote";
 
 export type Crumb = { href: string; label: string };
 
@@ -27,18 +29,21 @@ export default function ContentShell({
         />
       )}
 
-      <header className="mb-5 flex items-center justify-between px-1">
+      <header className="mb-5 flex flex-wrap items-center justify-between gap-2 px-1">
         <Link href="/" className="text-lg font-bold tracking-tight">
           SalaryCompare<span className="text-accent">.ai</span>
         </Link>
-        <nav className="flex items-center gap-4 text-sm text-text-muted">
-          <Link href="/professions" className="transition-colors hover:text-text">
-            Professions
-          </Link>
-          <Link href="/countries" className="transition-colors hover:text-text">
-            Countries
-          </Link>
-        </nav>
+        <div className="flex items-center gap-3">
+          <nav className="flex items-center gap-4 text-sm text-text-muted">
+            <Link href="/professions" className="transition-colors hover:text-text">
+              Professions
+            </Link>
+            <Link href="/countries" className="transition-colors hover:text-text">
+              Countries
+            </Link>
+          </nav>
+          <CurrencySwitcher />
+        </div>
       </header>
 
       {crumbs && crumbs.length > 0 && (
@@ -59,6 +64,8 @@ export default function ContentShell({
           </ol>
         </nav>
       )}
+
+      <FxNote className="mb-4" />
 
       {children}
 

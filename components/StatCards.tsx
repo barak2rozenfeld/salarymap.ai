@@ -4,6 +4,14 @@ import { motion } from "framer-motion";
 import { flagUrl, type KeyStats } from "@/lib/data";
 import CountUp from "./CountUp";
 import { useI18n } from "./LocaleProvider";
+import { useCurrency } from "./CurrencyProvider";
+import type { Period } from "@/lib/currency";
+
+const PER_KEY: Record<Period, string> = {
+  year: "stats.perYear",
+  month: "stats.perMonth",
+  week: "stats.perWeek",
+};
 
 const ICONS: Record<string, React.ReactNode> = {
   highest: (
@@ -22,6 +30,7 @@ const ICONS: Record<string, React.ReactNode> = {
 
 export default function StatCards({ stats }: { stats: KeyStats | null }) {
   const { t } = useI18n();
+  const { fmt, fmtReal, period, ready } = useCurrency();
   if (!stats) return null;
 
   type Card = {
@@ -30,10 +39,11 @@ export default function StatCards({ stats }: { stats: KeyStats | null }) {
     value: number;
     row?: { code: string; name: string };
     accent?: boolean;
+    real?: boolean;
   };
   const cards: Card[] = [
     { key: "highest", label: t("stats.highest"), row: stats.highest, value: stats.highest.gross, accent: true },
-    { key: "bestValue", label: t("stats.bestValue"), row: stats.bestValue, value: stats.bestValue.adjusted },
+    { key: "bestValue", label: t("stats.bestValue"), row: stats.bestValue, value: stats.bestValue.adjusted, real: true },
     { key: "average", label: t("stats.average"), value: stats.average },
     { key: "lowest", label: t("stats.lowest"), row: stats.lowest, value: stats.lowest.gross },
   ];
@@ -62,7 +72,7 @@ export default function StatCards({ stats }: { stats: KeyStats | null }) {
             </svg>
           </div>
           <div className={`relative mt-1 text-lg font-bold tabular sm:text-xl ${c.accent ? "text-accent" : "text-text"}`}>
-            <CountUp value={c.value} />
+            <CountUp value={c.value} format={c.real ? fmtReal : fmt} />
           </div>
           <div className="relative mt-1 flex items-center gap-1.5 text-xs text-text-muted">
             {c.row ? (
@@ -72,7 +82,7 @@ export default function StatCards({ stats }: { stats: KeyStats | null }) {
                 <span className="truncate">{c.row.name}</span>
               </>
             ) : (
-              <span>{t("stats.perYear")}</span>
+              <span>{t(PER_KEY[ready ? period : "year"])}</span>
             )}
           </div>
         </motion.div>

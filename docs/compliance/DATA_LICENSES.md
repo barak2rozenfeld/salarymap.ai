@@ -14,6 +14,11 @@ conditions` and attributed.
 - License: **CC BY 4.0** (World Bank Open Data). Commercial use + redistribution +
   derivatives permitted **with attribution**. *Agent-verified: yes.*
 - Attribution: "Source: World Bank, World Development Indicators (CC BY 4.0)."
+- `PA.NUS.FCRF` is also used (2026-12-09) for the optional display-currency
+  selector (`data/currencies.json`, built by `scripts/build_currencies.py`):
+  USD estimates are converted for display only, with an on-page note that rates
+  are official period averages and market rates may differ. Iran is shown in US$
+  only (official rate unrepresentative); PPP-adjusted values always stay in US$.
 
 ### UNDP — Human Development Index
 - Dataset: HDR composite indices.

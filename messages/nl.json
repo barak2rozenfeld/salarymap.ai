@@ -8,7 +8,7 @@
     "titleAfter": "?",
     "rankingAfter": " · salaris per land",
     "subtitle": "Salaris vs. {metric} · Geschat op basis van openbare data",
-    "subtitleRanking": "Bruto jaarsalaris (USD) · Geschat op basis van openbare data"
+    "subtitleRanking": "Brutosalaris · Geschat op basis van openbare data"
   },
   "views": {
     "map": "Salariskaart",
@@ -34,7 +34,8 @@
     "compareBy": "Vergelijk op",
     "occupation": "Beroep",
     "explore": "Ontdek andere beroepen",
-    "search": "Zoeken…"
+    "search": "Zoeken…",
+    "currency": "Valuta"
   },
   "picker": {
     "open": "Landen aanpassen",
@@ -73,7 +74,9 @@
     "average": "Gemiddeld salaris",
     "bestValue": "Beste reële waarde",
     "perYear": "per jaar",
-    "adjustedHint": "gecorrigeerd voor kosten"
+    "adjustedHint": "gecorrigeerd voor kosten",
+    "perMonth": "per maand",
+    "perWeek": "per week"
   },
   "table": {
     "title": "Volledig overzicht per land",
@@ -84,7 +87,9 @@
     "cost": "Kosten van levensonderhoud",
     "quality": "Levenskwaliteit",
     "adjusted": "Reële waarde*",
-    "note": "* Brutosalaris gecorrigeerd voor de lokale kosten van levensonderhoud, dus een hogere waarde betekent meer reële koopkracht. Indexen lopen van 0 tot 100."
+    "note": "* Brutosalaris gecorrigeerd voor de lokale kosten van levensonderhoud, dus een hogere waarde betekent meer reële koopkracht. Indexen lopen van 0 tot 100.",
+    "grossMonth": "Bruto / maand",
+    "grossWeek": "Bruto / week"
   },
   "categories": {
     "Technology": "Technologie",
@@ -109,7 +114,7 @@
   },
   "sources": {
     "heading": "Bronnen en methodologie",
-    "intro": "Elk cijfer is gebaseerd op openbare, commercieel gelicentieerde data. Salarissen zijn bruto jaarbedragen in USD; kosten van levensonderhoud en levenskwaliteit worden getoond als indexen van 0 tot 100.",
+    "intro": "Elk cijfer is gebaseerd op openbare, commercieel gelicentieerde data. Salarissen worden gemodelleerd als bruto jaarbedragen in US$ en kunnen in andere valuta of per maand/week worden getoond, omgerekend tegen de officiële gemiddelde wisselkoersen van de Wereldbank. Kosten van levensonderhoud en levenskwaliteit worden getoond als indexen van 0 tot 100.",
     "method": "Methode: salaris = Amerikaans mediaanloon voor het beroep (BLS OEWS) geschaald naar het nationale inkomensniveau van elk land (BNI per hoofd, KKP, Wereldbank). Kosten van levensonderhoud = relatief prijsniveau (Wereldbank); levenskwaliteit = HDI van UNDP. Cijfers per land en beroep zijn schattingen, geen individuele metingen.",
     "updated": "Data laatst opgebouwd op {date}",
     "items": {
@@ -143,5 +148,13 @@
   "value": {
     "gross": "Brutoloon",
     "real": "Reële waarde"
+  },
+  "period": {
+    "year": "Jaar",
+    "month": "Maand",
+    "week": "Week"
+  },
+  "money": {
+    "fxNote": "Schattingen worden in US$ gemodelleerd en omgerekend tegen de officiële gemiddelde wisselkoersen van de Wereldbank ({years}); marktkoersen kunnen afwijken. Koopkrachtgecorrigeerde waarden blijven in US$."
   }
 }

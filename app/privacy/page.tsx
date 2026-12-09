@@ -49,8 +49,10 @@ export default function PrivacyPage() {
         <ul className="list-disc space-y-1 ps-5">
           <li>
             <strong className="text-text">Local preferences</strong> — settings such
-            as language and your consent choice, stored in your browser&apos;s local
-            storage on your device and not transmitted to us.
+            as language, display currency, pay period and your consent choice, stored
+            in your browser&apos;s local storage on your device and not transmitted to
+            us. The default currency is inferred on your device from your time zone
+            and browser language; nothing is sent to us to do this.
           </li>
           <li>
             <strong className="text-text">Server logs</strong> — our hosting provider
