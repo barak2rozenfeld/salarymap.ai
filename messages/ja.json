@@ -12,7 +12,8 @@
   },
   "views": {
     "map": "給与マップ",
-    "ranking": "給与のみ"
+    "ranking": "給与のみ",
+    "value": "給与と生活費"
   },
   "you": {
     "label": "あなたの国",
@@ -112,9 +113,21 @@
     "method": "方法：給与 = その職業の米国給与中央値（BLS OEWS）を、各国の国民所得水準（世界銀行の1人あたりGNI、購買力平価）で調整。生活コスト = 世界銀行の相対価格水準、生活の質 = UNDPのHDI。国別・職業別の数値は推計であり、個別に測定したものではありません。",
     "updated": "データ最終生成日 {date}",
     "items": {
-      "worldbank": { "name": "世界銀行（世界開発指標）", "use": "国民所得、物価、購買力平価", "license": "CC BY 4.0" },
-      "undp": { "name": "UNDP 人間開発報告書（HDI）", "use": "生活の質（HDI）", "license": "CC BY 3.0 IGO" },
-      "bls": { "name": "米国労働統計局（OEWS）", "use": "米国の職業別給与中央値", "license": "パブリックドメイン" }
+      "worldbank": {
+        "name": "世界銀行（世界開発指標）",
+        "use": "国民所得、物価、購買力平価",
+        "license": "CC BY 4.0"
+      },
+      "undp": {
+        "name": "UNDP 人間開発報告書（HDI）",
+        "use": "生活の質（HDI）",
+        "license": "CC BY 3.0 IGO"
+      },
+      "bls": {
+        "name": "米国労働統計局（OEWS）",
+        "use": "米国の職業別給与中央値",
+        "license": "パブリックドメイン"
+      }
     }
   },
   "footer": {
@@ -126,5 +139,9 @@
     "homeDescription": "インタラクティブなグラフで、職業別・国別の給与を探索しましょう。",
     "salaryTitle": "{occupation}の世界の給与",
     "salaryDescription": "{occupation}はどこで最も稼げ、どこが本当に住む価値があるのか？"
+  },
+  "value": {
+    "gross": "総給与",
+    "real": "実質価値"
   }
 }

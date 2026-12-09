@@ -12,7 +12,8 @@
   },
   "views": {
     "map": "Mappa salariale",
-    "ranking": "Solo stipendio"
+    "ranking": "Solo stipendio",
+    "value": "Stipendio vs. costo"
   },
   "you": {
     "label": "Il tuo paese",
@@ -112,9 +113,21 @@
     "method": "Metodo: stipendio = salario mediano USA per la professione (BLS OEWS) scalato in base al livello di reddito nazionale di ciascun paese (RNL pro capite, PPA, Banca Mondiale). Costo della vita = livello dei prezzi relativo (Banca Mondiale); qualità della vita = ISU dell'UNDP. Le cifre per paese e professione sono stime, non misurazioni individuali.",
     "updated": "Dati aggiornati al {date}",
     "items": {
-      "worldbank": { "name": "Banca Mondiale (World Development Indicators)", "use": "Reddito nazionale, prezzi e PPA", "license": "CC BY 4.0" },
-      "undp": { "name": "Rapporto sullo sviluppo umano UNDP (ISU)", "use": "Qualità della vita (ISU)", "license": "CC BY 3.0 IGO" },
-      "bls": { "name": "U.S. Bureau of Labor Statistics (OEWS)", "use": "Salari mediani per professione USA", "license": "Pubblico dominio" }
+      "worldbank": {
+        "name": "Banca Mondiale (World Development Indicators)",
+        "use": "Reddito nazionale, prezzi e PPA",
+        "license": "CC BY 4.0"
+      },
+      "undp": {
+        "name": "Rapporto sullo sviluppo umano UNDP (ISU)",
+        "use": "Qualità della vita (ISU)",
+        "license": "CC BY 3.0 IGO"
+      },
+      "bls": {
+        "name": "U.S. Bureau of Labor Statistics (OEWS)",
+        "use": "Salari mediani per professione USA",
+        "license": "Pubblico dominio"
+      }
     }
   },
   "footer": {
@@ -126,5 +139,9 @@
     "homeDescription": "Esplora gli stipendi per professione e paese con grafici interattivi.",
     "salaryTitle": "Stipendio di {occupation} nel mondo",
     "salaryDescription": "Dove guadagna di più {occupation} e dove conviene davvero vivere?"
+  },
+  "value": {
+    "gross": "Stipendio lordo",
+    "real": "Valore reale"
   }
 }

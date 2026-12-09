@@ -12,7 +12,8 @@
   },
   "views": {
     "map": "Salariskaart",
-    "ranking": "Alleen salaris"
+    "ranking": "Alleen salaris",
+    "value": "Loon vs. kosten"
   },
   "you": {
     "label": "Jouw land",
@@ -112,9 +113,21 @@
     "method": "Methode: salaris = Amerikaans mediaanloon voor het beroep (BLS OEWS) geschaald naar het nationale inkomensniveau van elk land (BNI per hoofd, KKP, Wereldbank). Kosten van levensonderhoud = relatief prijsniveau (Wereldbank); levenskwaliteit = HDI van UNDP. Cijfers per land en beroep zijn schattingen, geen individuele metingen.",
     "updated": "Data laatst opgebouwd op {date}",
     "items": {
-      "worldbank": { "name": "Wereldbank (World Development Indicators)", "use": "Nationaal inkomen, prijzen en KKP", "license": "CC BY 4.0" },
-      "undp": { "name": "UNDP Human Development Report (HDI)", "use": "Levenskwaliteit (HDI)", "license": "CC BY 3.0 IGO" },
-      "bls": { "name": "U.S. Bureau of Labor Statistics (OEWS)", "use": "Amerikaanse mediaanlonen per beroep", "license": "Publiek domein" }
+      "worldbank": {
+        "name": "Wereldbank (World Development Indicators)",
+        "use": "Nationaal inkomen, prijzen en KKP",
+        "license": "CC BY 4.0"
+      },
+      "undp": {
+        "name": "UNDP Human Development Report (HDI)",
+        "use": "Levenskwaliteit (HDI)",
+        "license": "CC BY 3.0 IGO"
+      },
+      "bls": {
+        "name": "U.S. Bureau of Labor Statistics (OEWS)",
+        "use": "Amerikaanse mediaanlonen per beroep",
+        "license": "Publiek domein"
+      }
     }
   },
   "footer": {
@@ -126,5 +139,9 @@
     "homeDescription": "Ontdek salarissen per beroep en land met interactieve grafieken.",
     "salaryTitle": "Salaris van {occupation} wereldwijd",
     "salaryDescription": "Waar verdient een {occupation} het meest, en waar is het echt de moeite waard om te wonen?"
+  },
+  "value": {
+    "gross": "Brutoloon",
+    "real": "Reële waarde"
   }
 }

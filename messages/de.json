@@ -12,7 +12,8 @@
   },
   "views": {
     "map": "Gehaltskarte",
-    "ranking": "Nur Gehalt"
+    "ranking": "Nur Gehalt",
+    "value": "Lohn vs. Kosten"
   },
   "you": {
     "label": "Dein Land",
@@ -112,9 +113,21 @@
     "method": "Methode: Gehalt = US-Medianlohn für den Beruf (BLS OEWS), skaliert mit dem nationalen Einkommensniveau (Weltbank, BNE pro Kopf, KKP). Lebenshaltungskosten = relatives Preisniveau der Weltbank; Lebensqualität = UNDP HDI. Werte je Land und Beruf sind Schätzungen, nicht einzeln gemessen.",
     "updated": "Daten zuletzt erstellt am {date}",
     "items": {
-      "worldbank": { "name": "Weltbank (World Development Indicators)", "use": "Nationales Einkommen, Preise & KKP", "license": "CC BY 4.0" },
-      "undp": { "name": "UNDP Bericht über menschliche Entwicklung (HDI)", "use": "Lebensqualität (HDI)", "license": "CC BY 3.0 IGO" },
-      "bls": { "name": "US-Arbeitsstatistikamt (OEWS)", "use": "US-Medianlöhne nach Beruf", "license": "Gemeinfrei" }
+      "worldbank": {
+        "name": "Weltbank (World Development Indicators)",
+        "use": "Nationales Einkommen, Preise & KKP",
+        "license": "CC BY 4.0"
+      },
+      "undp": {
+        "name": "UNDP Bericht über menschliche Entwicklung (HDI)",
+        "use": "Lebensqualität (HDI)",
+        "license": "CC BY 3.0 IGO"
+      },
+      "bls": {
+        "name": "US-Arbeitsstatistikamt (OEWS)",
+        "use": "US-Medianlöhne nach Beruf",
+        "license": "Gemeinfrei"
+      }
     }
   },
   "footer": {
@@ -126,5 +139,9 @@
     "homeDescription": "Gehälter nach Beruf und Land in interaktiven Diagrammen erkunden.",
     "salaryTitle": "{occupation} – Gehalt weltweit",
     "salaryDescription": "Wo verdient man als {occupation} am meisten und wo lohnt es sich wirklich zu leben?"
+  },
+  "value": {
+    "gross": "Bruttolohn",
+    "real": "Realer Wert"
   }
 }

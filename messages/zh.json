@@ -12,7 +12,8 @@
   },
   "views": {
     "map": "薪资地图",
-    "ranking": "仅薪资"
+    "ranking": "仅薪资",
+    "value": "薪资 vs 成本"
   },
   "you": {
     "label": "您的国家",
@@ -112,9 +113,21 @@
     "method": "方法：薪资 = 该职业的美国薪资中位数（BLS OEWS），按各国的国民收入水平（世界银行人均 GNI，购买力平价）进行缩放。生活成本 = 世界银行相对价格水平；生活质量 = 联合国开发计划署人类发展指数（HDI）。各国各职业的数字为估算值，并非逐一实测。",
     "updated": "数据最后生成于 {date}",
     "items": {
-      "worldbank": { "name": "世界银行（世界发展指标）", "use": "国民收入、价格与购买力平价", "license": "CC BY 4.0" },
-      "undp": { "name": "联合国开发计划署《人类发展报告》（HDI）", "use": "生活质量（HDI）", "license": "CC BY 3.0 IGO" },
-      "bls": { "name": "美国劳工统计局（OEWS）", "use": "美国各职业薪资中位数", "license": "公共领域" }
+      "worldbank": {
+        "name": "世界银行（世界发展指标）",
+        "use": "国民收入、价格与购买力平价",
+        "license": "CC BY 4.0"
+      },
+      "undp": {
+        "name": "联合国开发计划署《人类发展报告》（HDI）",
+        "use": "生活质量（HDI）",
+        "license": "CC BY 3.0 IGO"
+      },
+      "bls": {
+        "name": "美国劳工统计局（OEWS）",
+        "use": "美国各职业薪资中位数",
+        "license": "公共领域"
+      }
     }
   },
   "footer": {
@@ -126,5 +139,9 @@
     "homeDescription": "通过交互式图表探索各职业、各国家的薪资。",
     "salaryTitle": "{occupation}在全球的薪资",
     "salaryDescription": "{occupation}在哪里收入最高？哪里才真正值得生活？"
+  },
+  "value": {
+    "gross": "税前薪资",
+    "real": "实际价值"
   }
 }

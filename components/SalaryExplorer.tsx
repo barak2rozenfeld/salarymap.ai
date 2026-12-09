@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Dropdown from "./Dropdown";
 import ScatterChart from "./ScatterChart";
 import SalaryBars from "./SalaryBars";
+import ValueBars from "./ValueBars";
 import InsightSummary from "./InsightSummary";
 import StatCards from "./StatCards";
 import DataTable from "./DataTable";
@@ -31,7 +32,7 @@ import {
 } from "@/lib/data";
 import { guessCountryCode } from "@/lib/geo";
 
-type View = "map" | "ranking";
+type View = "map" | "ranking" | "value";
 
 const ALL_CODES: string[] = COUNTRIES.map((c) => c.code);
 const REGION_CODES: Record<Region, string[]> = REGIONS.reduce(
@@ -212,11 +213,11 @@ export default function SalaryExplorer() {
         </div>
 
         <div className="flex shrink-0 rounded-full border border-border bg-surface p-1 text-sm">
-          {(["map", "ranking"] as View[]).map((v) => (
+          {(["map", "ranking", "value"] as View[]).map((v) => (
             <button
               key={v}
               onClick={() => setView(v)}
-              className={`relative rounded-full px-4 py-1.5 font-medium transition-colors ${
+              className={`relative rounded-full px-3.5 py-1.5 font-medium transition-colors ${
                 view === v ? "text-bg" : "text-text-muted hover:text-text"
               }`}
             >
@@ -224,7 +225,7 @@ export default function SalaryExplorer() {
                 <motion.span layoutId="viewpill" className="absolute inset-0 rounded-full bg-accent"
                   transition={{ type: "spring", stiffness: 350, damping: 30 }} />
               )}
-              <span className="relative z-10">{v === "map" ? t("views.map") : t("views.ranking")}</span>
+              <span className="relative z-10">{t(`views.${v}`)}</span>
             </button>
           ))}
         </div>
@@ -350,8 +351,10 @@ export default function SalaryExplorer() {
         </div>
       ) : view === "map" ? (
         <ScatterChart points={points} metric={metric} youCode={youCode} />
-      ) : (
+      ) : view === "ranking" ? (
         <SalaryBars points={ranking} />
+      ) : (
+        <ValueBars rows={table} />
       )}
 
       {countries.length > 0 && <StatCards stats={stats} />}

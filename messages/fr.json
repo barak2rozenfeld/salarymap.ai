@@ -12,7 +12,8 @@
   },
   "views": {
     "map": "Carte des salaires",
-    "ranking": "Salaire seul"
+    "ranking": "Salaire seul",
+    "value": "Salaire vs coût"
   },
   "you": {
     "label": "Votre pays",
@@ -112,9 +113,21 @@
     "method": "Méthode : salaire = salaire médian américain pour le poste (BLS OEWS) ajusté au niveau de revenu national (Banque mondiale, RNB par habitant, PPA). Coût de la vie = niveau de prix relatif de la Banque mondiale ; qualité de vie = IDH du PNUD. Les chiffres par pays et par métier sont des estimations, non mesurées individuellement.",
     "updated": "Données générées le {date}",
     "items": {
-      "worldbank": { "name": "Banque mondiale (Indicateurs du développement dans le monde)", "use": "Revenu national, prix et PPA", "license": "CC BY 4.0" },
-      "undp": { "name": "Rapport sur le développement humain du PNUD (IDH)", "use": "Qualité de vie (IDH)", "license": "CC BY 3.0 IGO" },
-      "bls": { "name": "Bureau américain des statistiques du travail (OEWS)", "use": "Salaires médians par profession aux États-Unis", "license": "Domaine public" }
+      "worldbank": {
+        "name": "Banque mondiale (Indicateurs du développement dans le monde)",
+        "use": "Revenu national, prix et PPA",
+        "license": "CC BY 4.0"
+      },
+      "undp": {
+        "name": "Rapport sur le développement humain du PNUD (IDH)",
+        "use": "Qualité de vie (IDH)",
+        "license": "CC BY 3.0 IGO"
+      },
+      "bls": {
+        "name": "Bureau américain des statistiques du travail (OEWS)",
+        "use": "Salaires médians par profession aux États-Unis",
+        "license": "Domaine public"
+      }
     }
   },
   "footer": {
@@ -126,5 +139,9 @@
     "homeDescription": "Explorez les salaires par profession et par pays grâce à des graphiques interactifs.",
     "salaryTitle": "Salaire d'un {occupation} dans le monde",
     "salaryDescription": "Où un {occupation} gagne-t-il le plus, et où vaut-il vraiment la peine de vivre ?"
+  },
+  "value": {
+    "gross": "Salaire brut",
+    "real": "Valeur réelle"
   }
 }

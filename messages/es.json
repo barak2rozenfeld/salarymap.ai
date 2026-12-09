@@ -12,7 +12,8 @@
   },
   "views": {
     "map": "Mapa salarial",
-    "ranking": "Solo salario"
+    "ranking": "Solo salario",
+    "value": "Sueldo vs. coste"
   },
   "you": {
     "label": "Tu país",
@@ -112,9 +113,21 @@
     "method": "Método: salario = salario medio de EE. UU. para el puesto (BLS OEWS) escalado por el nivel de ingreso nacional (Banco Mundial, INB per cápita, PPA). Costo de vida = nivel de precios relativo del Banco Mundial; calidad de vida = IDH del PNUD. Las cifras por país y profesión son estimaciones, no medidas individualmente.",
     "updated": "Datos generados por última vez el {date}",
     "items": {
-      "worldbank": { "name": "Banco Mundial (Indicadores del Desarrollo Mundial)", "use": "Ingreso nacional, precios y PPA", "license": "CC BY 4.0" },
-      "undp": { "name": "Informe sobre Desarrollo Humano del PNUD (IDH)", "use": "Calidad de vida (IDH)", "license": "CC BY 3.0 IGO" },
-      "bls": { "name": "Oficina de Estadísticas Laborales de EE. UU. (OEWS)", "use": "Salarios medianos por ocupación en EE. UU.", "license": "Dominio público" }
+      "worldbank": {
+        "name": "Banco Mundial (Indicadores del Desarrollo Mundial)",
+        "use": "Ingreso nacional, precios y PPA",
+        "license": "CC BY 4.0"
+      },
+      "undp": {
+        "name": "Informe sobre Desarrollo Humano del PNUD (IDH)",
+        "use": "Calidad de vida (IDH)",
+        "license": "CC BY 3.0 IGO"
+      },
+      "bls": {
+        "name": "Oficina de Estadísticas Laborales de EE. UU. (OEWS)",
+        "use": "Salarios medianos por ocupación en EE. UU.",
+        "license": "Dominio público"
+      }
     }
   },
   "footer": {
@@ -126,5 +139,9 @@
     "homeDescription": "Explora salarios por profesión y país mediante gráficos interactivos.",
     "salaryTitle": "Salario de {occupation} en el mundo",
     "salaryDescription": "¿Dónde gana más un {occupation} y dónde vale realmente la pena vivir?"
+  },
+  "value": {
+    "gross": "Sueldo bruto",
+    "real": "Valor real"
   }
 }

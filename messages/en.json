@@ -12,7 +12,8 @@
   },
   "views": {
     "map": "Salary map",
-    "ranking": "Salary only"
+    "ranking": "Salary only",
+    "value": "Pay vs. cost"
   },
   "you": {
     "label": "Your country",
@@ -112,9 +113,21 @@
     "method": "Method: salary = US median wage for the role (BLS OEWS) scaled by each country's national income level (World Bank GNI per capita, PPP). Cost of living = World Bank relative price level; quality of life = UNDP HDI. Per-country-per-role figures are estimates, not individually measured.",
     "updated": "Data last built {date}",
     "items": {
-      "worldbank": { "name": "World Bank (World Development Indicators)", "use": "National income, prices & PPP", "license": "CC BY 4.0" },
-      "undp": { "name": "UNDP Human Development Report (HDI)", "use": "Quality of life (HDI)", "license": "CC BY 3.0 IGO" },
-      "bls": { "name": "U.S. Bureau of Labor Statistics (OEWS)", "use": "US occupational median wages", "license": "Public domain" }
+      "worldbank": {
+        "name": "World Bank (World Development Indicators)",
+        "use": "National income, prices & PPP",
+        "license": "CC BY 4.0"
+      },
+      "undp": {
+        "name": "UNDP Human Development Report (HDI)",
+        "use": "Quality of life (HDI)",
+        "license": "CC BY 3.0 IGO"
+      },
+      "bls": {
+        "name": "U.S. Bureau of Labor Statistics (OEWS)",
+        "use": "US occupational median wages",
+        "license": "Public domain"
+      }
     }
   },
   "footer": {
@@ -126,5 +139,9 @@
     "homeDescription": "Explore salaries by profession and country through interactive charts.",
     "salaryTitle": "{occupation} Salary Around the World",
     "salaryDescription": "Where does a {occupation} earn the most, and where is it actually worth living?"
+  },
+  "value": {
+    "gross": "Gross pay",
+    "real": "Real value"
   }
 }
