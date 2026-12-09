@@ -256,7 +256,7 @@ export default function SalaryExplorer() {
       </div>
 
       {/* country filter: toggle whole regions, then fine-tune individual countries */}
-      <div className="mb-4 -mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="mb-4 flex flex-wrap items-center gap-2">
         <button
           onClick={() => updateSelected(new Set(allOn ? [] : ALL_CODES))}
           className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
