@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import Dropdown from "./Dropdown";
 import ScatterChart from "./ScatterChart";
@@ -11,6 +11,7 @@ import DataTable from "./DataTable";
 import AdSlot from "./AdSlot";
 import { useI18n } from "./LocaleProvider";
 import {
+  COUNTRIES,
   METRICS,
   OCCUPATIONS,
   REGIONS,
@@ -18,10 +19,15 @@ import {
   buildRanking,
   buildTable,
   countriesIn,
+  flagUrl,
+  formatUsd,
   keyStats,
+  regionOf,
+  salaryFor,
   type MetricId,
   type Region,
 } from "@/lib/data";
+import { guessCountryCode } from "@/lib/geo";
 
 type View = "map" | "ranking";
 
@@ -31,6 +37,12 @@ export default function SalaryExplorer() {
   const [metricId, setMetricId] = useState<MetricId>("quality-of-life");
   const [view, setView] = useState<View>("map");
   const [region, setRegion] = useState<Region | null>(null);
+  const [youCode, setYouCode] = useState<string | null>(null);
+
+  // Guess the visitor's country (client-only; timezone then locale).
+  useEffect(() => {
+    setYouCode(guessCountryCode());
+  }, []);
 
   const occ = OCCUPATIONS.find((o) => o.id === occId)!;
   const metric = METRICS.find((m) => m.id === metricId)!;
@@ -51,6 +63,9 @@ export default function SalaryExplorer() {
   ];
 
   const quickPicks = OCCUPATIONS.filter((o) => o.id !== occId).slice(0, 5);
+
+  const youCountry = youCode ? COUNTRIES.find((c) => c.code === youCode) : undefined;
+  const youSalary = youCountry ? salaryFor(occId, youCountry) : null;
 
   return (
     <section className="ring-glow rounded-3xl border border-border bg-surface/50 p-4 shadow-2xl shadow-black/50 backdrop-blur-md sm:p-7">
@@ -142,7 +157,31 @@ export default function SalaryExplorer() {
         })}
       </div>
 
-      {view === "map" ? <ScatterChart points={points} metric={metric} /> : <SalaryBars points={ranking} />}
+      {/* guessed home country */}
+      {youCountry && (
+        <button
+          type="button"
+          onClick={() => setRegion(regionOf(youCountry.code) ?? null)}
+          title={t("you.focus")}
+          className="mb-4 flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-sm text-text transition-colors hover:border-accent"
+        >
+          <span aria-hidden>📍</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={flagUrl(youCountry.code)} alt="" width={20} height={14} className="flag-chip h-3.5 w-5" />
+          <span className="font-medium">
+            {t("you.label")}: {youCountry.name}
+          </span>
+          {youSalary != null && (
+            <span className="text-text-muted">· {formatUsd(youSalary)}</span>
+          )}
+        </button>
+      )}
+
+      {view === "map" ? (
+        <ScatterChart points={points} metric={metric} youCode={youCode} />
+      ) : (
+        <SalaryBars points={ranking} />
+      )}
 
       <StatCards stats={stats} />
 

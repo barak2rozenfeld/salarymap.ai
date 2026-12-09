@@ -89,7 +89,15 @@ function fmtMoney(n: number) {
   return n >= 1000 ? `$${Math.round(n / 1000)}K` : `$${n}`;
 }
 
-export default function ScatterChart({ points, metric }: { points: Point[]; metric: Metric }) {
+export default function ScatterChart({
+  points,
+  metric,
+  youCode,
+}: {
+  points: Point[];
+  metric: Metric;
+  youCode?: string | null;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 640, h: 480 });
   const [hover, setHover] = useState<string | null>(null);
@@ -158,16 +166,24 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
     };
   }, [points, compact]);
 
+  // Labels to reserve room for: the auto-featured standouts + the visitor's
+  // own country (always labelled, even on mobile).
+  const labeledSet = useMemo(() => {
+    const s = new Set(featured);
+    if (youCode && points.some((p) => p.code === youCode)) s.add(youCode);
+    return s;
+  }, [featured, youCode, points]);
+
   const placed = useMemo(
     () =>
       resolve(
         points.map((p) => ({ ...p, ox: x(p.x), oy: y(p.salary) })),
         r,
-        featured,
+        labeledSet,
         { minX: m.left, maxX: m.left + iw, minY: m.top + r, maxY: m.top + ih - r },
       ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [points, w, h, r, compact, maxSalary, featured],
+    [points, w, h, r, compact, maxSalary, labeledSet],
   );
   const hovered = placed.find((p) => p.code === hover) ?? null;
 
@@ -277,8 +293,9 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
           const isHover = hover === p.code;
           const isFeatured = featured.has(p.code);
           const isBest = p.code === bestCode;
-          const showLabel = !compact && (isFeatured || isHover);
-          const rr = isHover ? r + 3 : isFeatured ? r + 1 : r;
+          const isYou = p.code === youCode;
+          const showLabel = isYou || isHover || (!compact && isFeatured);
+          const rr = isHover ? r + 3 : isYou || isFeatured ? r + 1 : r;
           const labelRight = p.labelRight;
           const delay = entered ? 0 : 0.1 + i * 0.03;
           const cid = `clip-${p.code}`;
@@ -308,6 +325,10 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
                   <circle r={rr + 3} fill="#34e3b0" opacity={0.12} filter="url(#softGlow)" />
                 </>
               )}
+              {/* soft gold glow marking the visitor's own country */}
+              {isYou && !isHover && (
+                <circle r={rr + 5} fill="#ffd45e" opacity={0.18} filter="url(#softGlow)" />
+              )}
               {isHover && <circle r={rr + 7} fill="#34e3b0" opacity={0.2} filter="url(#softGlow)" />}
               <image
                 href={flagUrl(p.code)}
@@ -322,18 +343,37 @@ export default function ScatterChart({ points, metric }: { points: Point[]; metr
               <circle
                 r={rr}
                 fill="none"
-                stroke={isHover || isBest ? "#34e3b0" : isFeatured ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.35)"}
-                strokeWidth={isHover ? 2.5 : isFeatured ? 2 : 1.5}
+                stroke={
+                  isYou
+                    ? "#ffd45e"
+                    : isHover || isBest
+                      ? "#34e3b0"
+                      : isFeatured
+                        ? "rgba(255,255,255,0.7)"
+                        : "rgba(255,255,255,0.35)"
+                }
+                strokeWidth={isHover ? 2.5 : isYou ? 2.5 : isFeatured ? 2 : 1.5}
                 style={{ transition: "all 0.18s ease" }}
               />
+              {/* pin above the visitor's own country */}
+              {isYou && (
+                <text
+                  y={-rr - 5}
+                  textAnchor="middle"
+                  fontSize={13}
+                  style={{ pointerEvents: "none" }}
+                >
+                  📍
+                </text>
+              )}
               {showLabel && (
                 <text
                   x={labelRight ? rr + 7 : -rr - 7}
                   y={4}
                   textAnchor={labelRight ? "start" : "end"}
                   fontSize={12.5}
-                  fontWeight={isHover || isFeatured ? 700 : 500}
-                  fill={isHover ? "#eafff8" : isBest ? "#34e3b0" : "var(--text)"}
+                  fontWeight={isHover || isFeatured || isYou ? 700 : 500}
+                  fill={isHover ? "#eafff8" : isYou ? "#ffd45e" : isBest ? "#34e3b0" : "var(--text)"}
                   opacity={1}
                   style={{ pointerEvents: "none", paintOrder: "stroke" }}
                   stroke="var(--bg)"
