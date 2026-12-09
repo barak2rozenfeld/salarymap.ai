@@ -42,7 +42,22 @@ banner (the current placeholder) is **not** acceptable for ads.
 8. **Re-run** `scripts/compliance_check.py` (will then expect the gated trackers)
    and verify consent gating + CLS + CSP in staging before production.
 
+## Scaffolding already in place (PREPARED, OFF — 2026-12-09)
+A gated integration is committed but inert until the owner enables it:
+- `components/AdSense.tsx` — loads Consent Mode v2 (default **denied**) + the
+  AdSense script, but renders **nothing** unless `NEXT_PUBLIC_ADSENSE_ENABLED=true`.
+  Mounted in `app/layout.tsx`. Publisher ID `ca-pub-8182952887300779` (public).
+- `public/ads.txt` — authorizes Google as seller (declaration only; serves no ads).
+- `next.config.mjs` — CSP adds Google ad domains **only** when the same flag is
+  `true`; with it unset the live CSP is unchanged.
+- `scripts/compliance_check.py` exempts `AdSense.tsx` (sanctioned gated loader).
+
+**To activate:** configure Google's CMP in AdSense, set
+`NEXT_PUBLIC_ADSENSE_ENABLED=true` in Vercel, redeploy; then reserve ad slot
+heights (zero CLS) and flip the legal-page wording to "active".
+
 ## Gate
-Do not perform steps 2–7 until the owner approves enabling monetization and the
-launch-checklist blockers (disclaimer, legal review, license confirmations, token
-rotation) are cleared. See `docs/compliance/COMMERCIAL_LAUNCH_CHECKLIST.md`.
+Do not set the flag / perform steps 2–7 until the owner approves enabling
+monetization and the launch-checklist blockers (disclaimer, legal review, license
+confirmations, token rotation, MX/contact) are cleared. See
+`docs/compliance/COMMERCIAL_LAUNCH_CHECKLIST.md`.

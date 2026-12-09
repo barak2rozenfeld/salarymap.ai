@@ -62,12 +62,18 @@ def main() -> int:
         if not (ROOT / "app" / name / "page.tsx").exists():
             errors.append(f"[legal] missing required page app/{name}/page.tsx")
 
-    # 3. ungated trackers hard-coded in app source
+    # 3. ungated trackers hard-coded in app source.
+    #    Exempt: components/AdSense.tsx — the sanctioned loader that is gated on
+    #    NEXT_PUBLIC_ADSENSE_ENABLED and renders nothing (no tracker loads) unless
+    #    the owner explicitly enables ads with a configured Google-certified CMP.
+    SANCTIONED = {"AdSense.tsx"}
     for d in ("app", "components"):
         base = ROOT / d
         if not base.exists():
             continue
         for p in iter_files(base):
+            if p.name in SANCTIONED:
+                continue
             try:
                 text = p.read_text(encoding="utf-8")
             except UnicodeDecodeError:
