@@ -45,19 +45,54 @@ const REGION_CODES: Record<Region, string[]> = REGIONS.reduce(
 const STORAGE_KEY = "salarymap.countries";
 const YOU_KEY = "salarymap.you";
 
-export default function SalaryExplorer() {
+// Ordered list of distinct fields/categories (derived from the dataset).
+const FIELDS: string[] = (() => {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const o of OCCUPATIONS) {
+    if (!seen.has(o.category)) {
+      seen.add(o.category);
+      out.push(o.category);
+    }
+  }
+  return out;
+})();
+
+export default function SalaryExplorer({
+  initialOccId,
+  focusCountryCode,
+  embedded = false,
+}: {
+  /** Seed the explorer to a given profession (profession pages). */
+  initialOccId?: string;
+  /** Highlight a given country as "you" (country pages). */
+  focusCountryCode?: string;
+  /** Rendered inside another page: no own <h1>, no ad slots. */
+  embedded?: boolean;
+} = {}) {
   const { t, locale, country, occupation } = useI18n();
-  const [occId, setOccId] = useState("software-engineer");
+  const seedOcc =
+    initialOccId && OCCUPATIONS.some((o) => o.id === initialOccId)
+      ? initialOccId
+      : "software-engineer";
+  const [occId, setOccId] = useState(seedOcc);
   const [metricId, setMetricId] = useState<MetricId>("quality-of-life");
   const [view, setView] = useState<View>("map");
+  // Field/domain filter — lets users browse a whole field, not just one role.
+  const [field, setField] = useState<string | null>(null);
+  const HeadingTag = (embedded ? "h2" : "h1") as "h1" | "h2";
   // Which countries are shown. Deterministic default (all) → hydration-safe;
   // the saved subset is restored on mount.
   const [selected, setSelected] = useState<Set<string>>(() => new Set(ALL_CODES));
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [youCode, setYouCode] = useState<string | null>(null);
+  const [youCode, setYouCode] = useState<string | null>(
+    focusCountryCode && ALL_CODES.includes(focusCountryCode) ? focusCountryCode : null,
+  );
 
-  // Resolve the visitor's country (client-only): saved choice first, else guess.
+  // Resolve the visitor's country (client-only): a page-level focus wins, then a
+  // saved choice, else a best-effort guess.
   useEffect(() => {
+    if (focusCountryCode && ALL_CODES.includes(focusCountryCode)) return;
     try {
       const saved = window.localStorage.getItem(YOU_KEY);
       if (saved && ALL_CODES.includes(saved)) {
@@ -108,6 +143,18 @@ export default function SalaryExplorer() {
   };
 
   const occ = OCCUPATIONS.find((o) => o.id === occId)!;
+  // Pick a whole field: narrow the role list and jump to its first role if the
+  // current selection is outside the field.
+  const pickField = (cat: string | null) => {
+    setField(cat);
+    if (cat && occ.category !== cat) {
+      const first = OCCUPATIONS.find((o) => o.category === cat);
+      if (first) setOccId(first.id);
+    }
+  };
+  const occOptions = (field ? OCCUPATIONS.filter((o) => o.category === field) : OCCUPATIONS).map(
+    (o) => ({ id: o.id, label: occupation(o.id, o.label), group: t(`categories.${o.category}`) }),
+  );
   const metric = METRICS.find((m) => m.id === metricId)!;
   const metricLabel = t(`metrics.${metric.id}`);
   // Only English injects an "a"/"an" article; other locales phrase the title
@@ -172,12 +219,12 @@ export default function SalaryExplorer() {
 
   return (
     <section className="ring-glow rounded-3xl border border-border bg-surface/50 p-4 shadow-2xl shadow-black/50 backdrop-blur-md sm:p-7">
-      <AdSlot className="mb-5" />
+      {!embedded && <AdSlot className="mb-5" />}
 
       {/* title + view toggle */}
       <header className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold leading-tight tracking-tight sm:text-[34px]">
+          <HeadingTag className="text-2xl font-bold leading-tight tracking-tight sm:text-[34px]">
             {view === "map" ? (
               <>
                 <span className="text-text-muted">
@@ -199,7 +246,7 @@ export default function SalaryExplorer() {
                 <span className="text-text">{t("hero.rankingAfter")}</span>
               </>
             )}
-          </h1>
+          </HeadingTag>
           <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-text-muted">
             <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs font-medium text-accent">
               {t(`categories.${occ.category}`)}
@@ -231,16 +278,41 @@ export default function SalaryExplorer() {
         </div>
       </header>
 
+      {/* field/domain filter — pick a whole field, not just one role */}
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <button
+          onClick={() => pickField(null)}
+          aria-pressed={field === null}
+          className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+            field === null
+              ? "border-accent bg-accent text-bg"
+              : "border-border text-text-muted hover:border-accent/50 hover:text-text"
+          }`}
+        >
+          {t("regions.all")}
+        </button>
+        {FIELDS.map((cat) => (
+          <button
+            key={cat}
+            onClick={() => pickField(cat)}
+            aria-pressed={field === cat}
+            className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+              field === cat
+                ? "border-accent bg-accent text-bg"
+                : "border-border text-text-muted hover:border-accent/50 hover:text-text"
+            }`}
+          >
+            {t(`categories.${cat}`)}
+          </button>
+        ))}
+      </div>
+
       {/* primary controls — occupation (+ compare-by) at the top for quick access */}
       <div className={`mb-5 grid grid-cols-1 gap-3 ${view === "map" ? "sm:grid-cols-2" : ""}`}>
         <Dropdown
           caption={t("controls.occupation")}
           value={occId}
-          options={OCCUPATIONS.map((o) => ({
-            id: o.id,
-            label: occupation(o.id, o.label),
-            group: t(`categories.${o.category}`),
-          }))}
+          options={occOptions}
           onChange={setOccId}
           searchable
           searchPlaceholder={t("controls.search")}
@@ -363,7 +435,7 @@ export default function SalaryExplorer() {
 
       <DataTable rows={table} />
 
-      <AdSlot className="mt-6" />
+      {!embedded && <AdSlot className="mt-6" />}
 
       <div className="mt-6">
         <p className="mb-3 text-sm font-medium text-text-muted">{t("controls.explore")}</p>

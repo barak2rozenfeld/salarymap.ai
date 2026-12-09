@@ -2,11 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ContentShell from "@/components/ContentShell";
+import SalaryExplorer from "@/components/SalaryExplorer";
 import { Flag, StatCards } from "@/components/ContentPieces";
 import { COUNTRIES, OCCUPATIONS, salaryFor, type Country } from "@/lib/data";
 import { abs, breadcrumbLd, usd } from "@/lib/seo";
 
 type Params = { code: string };
+
+// A handful of high-interest roles surfaced as a "most common" shortcut.
+const POPULAR_IDS = [
+  "software-engineer", "ai-engineer", "data-scientist", "nurse", "physician",
+  "teacher", "accountant", "lawyer", "pilot", "electrician", "civil-engineer", "chef",
+];
+// Stable field order (as the dataset lists them) for grouping the table.
+const FIELD_ORDER: string[] = [...new Set(OCCUPATIONS.map((o) => o.category))];
 
 export function generateStaticParams(): Params[] {
   return COUNTRIES.map((c) => ({ code: c.code.toLowerCase() }));
@@ -58,6 +67,14 @@ export default async function CountryPage({
   const top = list[0];
   const bottom = list[list.length - 1];
   const slug = c.code.toLowerCase();
+  const monthly = (s: number) => Math.round(s / 12 / 100) * 100;
+  const popular = POPULAR_IDS.map((pid) => list.find((r) => r.id === pid)).filter(
+    (r): r is NonNullable<typeof r> => Boolean(r),
+  );
+  const groups = FIELD_ORDER.map((cat) => ({
+    cat,
+    rows: list.filter((r) => r.category === cat),
+  })).filter((g) => g.rows.length > 0);
 
   const crumbs = [
     { href: "/", label: "Home" },
@@ -101,39 +118,77 @@ export default async function CountryPage({
         />
       </div>
 
+      <section className="mt-10">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-accent">
+          Explore on the map
+        </p>
+        <SalaryExplorer focusCountryCode={c.code} embedded />
+      </section>
+
+      {popular.length > 0 && (
+        <>
+          <h2 className="mt-10 mb-3 text-lg font-bold tracking-tight">
+            Most common roles in {c.name}
+          </h2>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {popular.map((r) => (
+              <Link
+                key={r.id}
+                href={`/salary/${r.id}/${slug}`}
+                className="rounded-2xl border border-border bg-surface/40 px-3.5 py-3 transition-colors hover:border-accent/60 hover:bg-surface/70"
+              >
+                <span className="block text-sm font-medium text-text">{r.label}</span>
+                <span className="mt-0.5 block tabular text-lg font-bold text-accent">
+                  {usd(r.salary)}
+                </span>
+                <span className="block text-xs text-text-muted">{r.category}</span>
+              </Link>
+            ))}
+          </div>
+        </>
+      )}
+
       <h2 className="mt-10 mb-3 text-lg font-bold tracking-tight">
         Pay by profession in {c.name}
       </h2>
-      <div className="overflow-x-auto rounded-2xl border border-border">
-        <table className="w-full min-w-[480px] border-collapse text-sm">
-          <thead>
-            <tr className="border-b border-border text-xs uppercase tracking-wide text-text-muted">
-              <th className="px-3 py-2.5 text-start font-semibold">#</th>
-              <th className="px-3 py-2.5 text-start font-semibold">Profession</th>
-              <th className="px-3 py-2.5 text-end font-semibold">Gross / year</th>
-              <th className="px-3 py-2.5 text-end font-semibold">Monthly</th>
-            </tr>
-          </thead>
-          <tbody>
-            {list.map((r, i) => (
-              <tr key={r.id} className="border-b border-border/50 last:border-0 hover:bg-surface/40">
-                <td className="px-3 py-2 tabular text-text-muted">{i + 1}</td>
-                <td className="px-3 py-2">
-                  <Link
-                    href={`/salary/${r.id}/${slug}`}
-                    className="font-medium text-text hover:text-accent"
-                  >
-                    {r.label}
-                  </Link>
-                </td>
-                <td className="px-3 py-2 text-end tabular font-semibold text-text">{usd(r.salary)}</td>
-                <td className="px-3 py-2 text-end tabular text-text-muted">
-                  {usd(Math.round(r.salary / 12 / 100) * 100)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="space-y-6">
+        {groups.map((g) => (
+          <div key={g.cat}>
+            <h3 className="mb-2 flex items-center gap-2 text-sm font-bold tracking-tight text-text">
+              {g.cat}
+              <span className="rounded-full border border-border bg-surface px-2 py-0.5 text-[11px] font-medium text-text-muted">
+                {g.rows.length}
+              </span>
+            </h3>
+            <div className="overflow-x-auto rounded-2xl border border-border">
+              <table className="w-full min-w-[420px] border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-border text-xs uppercase tracking-wide text-text-muted">
+                    <th className="px-3 py-2.5 text-start font-semibold">Profession</th>
+                    <th className="px-3 py-2.5 text-end font-semibold">Gross / year</th>
+                    <th className="px-3 py-2.5 text-end font-semibold">Monthly</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {g.rows.map((r) => (
+                    <tr key={r.id} className="border-b border-border/50 last:border-0 hover:bg-surface/40">
+                      <td className="px-3 py-2">
+                        <Link
+                          href={`/salary/${r.id}/${slug}`}
+                          className="font-medium text-text hover:text-accent"
+                        >
+                          {r.label}
+                        </Link>
+                      </td>
+                      <td className="px-3 py-2 text-end tabular font-semibold text-text">{usd(r.salary)}</td>
+                      <td className="px-3 py-2 text-end tabular text-text-muted">{usd(monthly(r.salary))}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
       </div>
 
       <p className="mt-8 text-sm text-text-muted">

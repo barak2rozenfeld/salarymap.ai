@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ContentShell from "@/components/ContentShell";
+import SalaryExplorer from "@/components/SalaryExplorer";
 import { Flag, StatCards } from "@/components/ContentPieces";
 import {
   OCCUPATIONS,
@@ -129,6 +130,13 @@ export default async function ProfessionPage({
           ]}
         />
       </div>
+
+      <section className="mt-10">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-accent">
+          Explore on the map
+        </p>
+        <SalaryExplorer initialOccId={id} embedded />
+      </section>
 
       <h2 className="mt-10 mb-3 text-lg font-bold tracking-tight">
         {occ.label} salary in every country
