@@ -147,9 +147,9 @@ export default function ScatterChart({
 
   // Featured countries get a permanent label + highlight; everything else is a
   // clean flag that reveals its name on hover/tap. Keeps a dense map readable.
+  const goodRight = metric.higherIsBetter;
   const { featured, bestCode } = useMemo(() => {
-    if (compact || points.length === 0)
-      return { featured: new Set<string>(), bestCode: "" };
+    if (points.length === 0) return { featured: new Set<string>(), bestCode: "" };
     const sMax = Math.max(...points.map((p) => p.salary));
     const sMin = Math.min(...points.map((p) => p.salary));
     const xMax = Math.max(...points.map((p) => p.x));
@@ -157,14 +157,23 @@ export default function ScatterChart({
     const nz = (a: number, b: number, v: number) => (b > a ? (v - a) / (b - a) : 0);
     const top = points.reduce((a, b) => (b.salary > a.salary ? b : a));
     const low = points.reduce((a, b) => (b.salary < a.salary ? b : a));
-    const hiQ = points.reduce((a, b) => (b.x > a.x ? b : a));
-    const score = (p: Point) => nz(sMin, sMax, p.salary) + nz(xMin, xMax, p.x);
+    // The notable extreme on the "good" side of the metric.
+    const goodX = points.reduce((a, b) =>
+      (goodRight ? b.x > a.x : b.x < a.x) ? b : a,
+    );
+    const score = (p: Point) =>
+      nz(sMin, sMax, p.salary) + (goodRight ? nz(xMin, xMax, p.x) : 1 - nz(xMin, xMax, p.x));
     const best = points.reduce((a, b) => (score(b) > score(a) ? b : a));
+    // On small sets (e.g. a single region), label everyone; otherwise the
+    // standouts only (keeps a dense map readable). Compact never auto-labels.
+    if (compact) return { featured: new Set<string>(), bestCode: best.code };
+    if (points.length <= 8)
+      return { featured: new Set(points.map((p) => p.code)), bestCode: best.code };
     return {
-      featured: new Set([top.code, low.code, hiQ.code, best.code]),
+      featured: new Set([top.code, low.code, goodX.code, best.code]),
       bestCode: best.code,
     };
-  }, [points, compact]);
+  }, [points, compact, goodRight]);
 
   // Labels to reserve room for: the auto-featured standouts + the visitor's
   // own country (always labelled, even on mobile).
@@ -238,15 +247,15 @@ export default function ScatterChart({
           </clipPath>
         </defs>
 
-        {/* quadrant tints */}
-        <rect x={midX} y={m.top} width={m.left + iw - midX} height={midY - m.top} fill="url(#quadGood)" rx={6} />
-        <rect x={m.left} y={m.top} width={midX - m.left} height={midY - m.top} fill="url(#quadBad)" rx={6} />
-        <rect x={m.left} y={midY} width={midX - m.left} height={m.top + ih - midY} fill="url(#quadBad)" opacity={0.4} rx={6} />
+        {/* quadrant tints — the "good" side flips when lower x is better (e.g. cost of living) */}
+        <rect x={goodRight ? midX : m.left} y={m.top} width={goodRight ? m.left + iw - midX : midX - m.left} height={midY - m.top} fill="url(#quadGood)" rx={6} />
+        <rect x={goodRight ? m.left : midX} y={m.top} width={goodRight ? midX - m.left : m.left + iw - midX} height={midY - m.top} fill="url(#quadBad)" rx={6} />
+        <rect x={goodRight ? m.left : midX} y={midY} width={goodRight ? midX - m.left : m.left + iw - midX} height={m.top + ih - midY} fill="url(#quadBad)" opacity={0.4} rx={6} />
 
         {/* "best" badge in the winning quadrant */}
-        <text x={m.left + iw - 8} y={m.top + 16} textAnchor="end" fontSize={10} fontWeight={700}
+        <text x={goodRight ? m.left + iw - 8 : m.left + 8} y={m.top + 16} textAnchor={goodRight ? "end" : "start"} fontSize={10} fontWeight={700}
           fill="#34e3b0" opacity={0.55} letterSpacing={1}>
-          HIGH PAY · GREAT LIFE
+          {metric.goodQuadrant}
         </text>
 
         {/* dashed cross lines */}

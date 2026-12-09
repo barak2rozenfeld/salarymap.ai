@@ -89,3 +89,13 @@ Owners: ARCH, RES(Research), DE(Data Eng), FE(Frontend), SEO, MON, DEVOPS, QA
 | PM-4 | Localized entity names (occupations/countries) | FE/SEO | Multilingual content quality |
 Everything else (auth, subscriptions, payments, recruitment, runtime chatbot) is
 **out of scope by product boundary** and will not be built.
+
+## QA log
+- 2026-12-09 — Self-QA pass (QA): region filters, ranking view, country-guess
+  pill, metric switch, data table all verified error-free; `window.__errs` empty;
+  prod build clean (7 static routes). **Fixed:** chart "good" direction was hard-coded
+  to the right, so *Cost of living* mislabeled expensive countries as best. Added
+  `Metric.higherIsBetter`/`goodQuadrant`; quadrant tint, badge, best-pick and the
+  insight summary now flip for lower-is-better metrics. Small regions (≤8 pts) now
+  label every country. Known non-bug: a single "hydration" notice in the Cursor
+  preview browser is instrumentation injected pre-hydration, not app code.

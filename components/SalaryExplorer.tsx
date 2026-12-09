@@ -185,7 +185,7 @@ export default function SalaryExplorer() {
 
       <StatCards stats={stats} />
 
-      <InsightSummary occupation={occ.label} points={points} metricLabel={metricLabel} />
+      <InsightSummary occupation={occ.label} points={points} metricLabel={metricLabel} higherIsBetter={metric.higherIsBetter} />
 
       {/* controls */}
       <div className={`mt-7 grid grid-cols-1 gap-3 ${view === "map" ? "sm:grid-cols-2" : ""}`}>

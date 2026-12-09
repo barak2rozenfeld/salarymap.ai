@@ -186,6 +186,10 @@ export type Metric = {
   id: MetricId;
   label: string;
   axisLabel: string;
+  /** Whether a higher x-value is "better" (drives the good quadrant + best pick). */
+  higherIsBetter: boolean;
+  /** Short tag shown in the winning quadrant of the scatter. */
+  goodQuadrant: string;
   value: (c: Country, salaryUsd: number) => number;
 };
 
@@ -194,18 +198,24 @@ export const METRICS: Metric[] = [
     id: "quality-of-life",
     label: "Quality of life",
     axisLabel: "QUALITY OF LIFE →",
+    higherIsBetter: true,
+    goodQuadrant: "HIGH PAY · GREAT LIFE",
     value: (c) => c.qualityOfLife,
   },
   {
     id: "cost-of-living",
     label: "Cost of living",
     axisLabel: "← AFFORDABLE        COST OF LIVING →",
+    higherIsBetter: false,
+    goodQuadrant: "HIGH PAY · AFFORDABLE",
     value: (c) => c.costOfLiving,
   },
   {
     id: "take-home",
     label: "Real spending power",
     axisLabel: "REAL SPENDING POWER →",
+    higherIsBetter: true,
+    goodQuadrant: "HIGH PAY · STRONG VALUE",
     value: (c, salary) => {
       const adjusted = salary / (0.4 + (c.costOfLiving / 100) * 1.2);
       return Math.max(4, Math.min(100, adjusted / 2600));

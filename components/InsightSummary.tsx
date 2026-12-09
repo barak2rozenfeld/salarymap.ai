@@ -7,10 +7,12 @@ export default function InsightSummary({
   occupation,
   points,
   metricLabel,
+  higherIsBetter = true,
 }: {
   occupation: string;
   points: Point[];
   metricLabel: string;
+  higherIsBetter?: boolean;
 }) {
   const { t } = useI18n();
   if (!points.length) return null;
@@ -19,9 +21,11 @@ export default function InsightSummary({
   const bottom = sorted[sorted.length - 1];
   const avg = Math.round(points.reduce((s, p) => s + p.salary, 0) / points.length);
   const maxSalary = top.salary;
-  // "best overall" = balances high pay with the selected metric
+  // "best overall" = balances high pay with the selected metric. When a lower
+  // x is better (e.g. cost of living) we reward the cheaper side instead.
+  const good = (x: number) => (higherIsBetter ? x / 100 : 1 - x / 100);
   const best = [...points].sort(
-    (a, b) => b.salary / maxSalary + b.x / 100 - (a.salary / maxSalary + a.x / 100),
+    (a, b) => b.salary / maxSalary + good(b.x) - (a.salary / maxSalary + good(a.x)),
   )[0];
   const spread = Math.round((top.salary / Math.max(bottom.salary, 1)) * 10) / 10;
 
