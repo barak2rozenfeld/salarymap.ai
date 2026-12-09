@@ -21,7 +21,9 @@ import {
   countriesIn,
   flagUrl,
   formatUsd,
+  indefiniteArticle,
   keyStats,
+  lowerLabel,
   regionOf,
   salaryFor,
   type MetricId,
@@ -32,7 +34,7 @@ import { guessCountryCode } from "@/lib/geo";
 type View = "map" | "ranking";
 
 export default function SalaryExplorer() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [occId, setOccId] = useState("software-engineer");
   const [metricId, setMetricId] = useState<MetricId>("quality-of-life");
   const [view, setView] = useState<View>("map");
@@ -47,6 +49,8 @@ export default function SalaryExplorer() {
   const occ = OCCUPATIONS.find((o) => o.id === occId)!;
   const metric = METRICS.find((m) => m.id === metricId)!;
   const metricLabel = t(`metrics.${metric.id}`);
+  // English (incl. en-fallback locales) gets an "a"/"an" article; Hebrew has none.
+  const article = locale === "he" ? "" : indefiniteArticle(occ.label);
   const countries = useMemo(() => countriesIn(region), [region]);
   const points = useMemo(() => buildPoints(occId, metric, countries), [occId, metric, countries]);
   const ranking = useMemo(() => buildRanking(occId, countries), [occId, countries]);
@@ -77,10 +81,13 @@ export default function SalaryExplorer() {
           <h1 className="text-2xl font-bold leading-tight tracking-tight sm:text-[34px]">
             {view === "map" ? (
               <>
-                <span className="text-text-muted">{t("hero.titleBefore")}</span>
+                <span className="text-text-muted">
+                  {t("hero.titleBefore")}
+                  {article && `${article} `}
+                </span>
                 <motion.span key={occId} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25 }} className="gradient-text">
-                  {occ.label.toLowerCase()}
+                  {lowerLabel(occ.label)}
                 </motion.span>
                 <span className="text-text">{t("hero.titleAfter")}</span>
               </>
@@ -185,7 +192,7 @@ export default function SalaryExplorer() {
 
       <StatCards stats={stats} />
 
-      <InsightSummary occupation={occ.label} points={points} metricLabel={metricLabel} higherIsBetter={metric.higherIsBetter} />
+      <InsightSummary occupation={occ.label} points={points} metricLabel={metricLabel} higherIsBetter={metric.higherIsBetter} article={article ? article[0].toUpperCase() + article.slice(1) : ""} />
 
       {/* controls */}
       <div className={`mt-7 grid grid-cols-1 gap-3 ${view === "map" ? "sm:grid-cols-2" : ""}`}>

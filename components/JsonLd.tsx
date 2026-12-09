@@ -1,4 +1,4 @@
-import { DATASET_META } from "@/lib/data";
+import { COUNTRIES, DATASET_META, OCCUPATIONS } from "@/lib/data";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://salarymap.ai";
 
@@ -17,13 +17,29 @@ export default function JsonLd() {
     {
       "@type": "Dataset",
       "@id": `${SITE_URL}/#dataset`,
-      name: "Global salary estimates by profession and country",
+      name: `Global salary estimates for ${OCCUPATIONS.length} professions across ${COUNTRIES.length} countries`,
       description: DATASET_META.methodology,
       url: SITE_URL,
       isAccessibleForFree: true,
       creator: { "@type": "Organization", name: "SalaryMap.ai", url: SITE_URL },
+      keywords: [
+        "salary comparison",
+        "salary by country",
+        "cost of living",
+        "quality of life",
+        "software engineer salary",
+        "AI engineer salary",
+        "data scientist salary",
+      ],
+      variableMeasured: [
+        "Gross annual salary (USD)",
+        "Cost of living index",
+        "Quality of life index (HDI)",
+        "Real spending power",
+      ],
       measurementTechnique: DATASET_META.measure,
       dateModified: DATASET_META.generatedAt,
+      spatialCoverage: COUNTRIES.map((c) => c.name),
       license: "https://creativecommons.org/licenses/by/4.0/",
       citation: DATASET_META.sources.map((s) => s.name),
       isBasedOn: DATASET_META.sources.map((s) => ({

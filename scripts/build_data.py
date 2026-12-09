@@ -145,6 +145,13 @@ COUNTRIES = [
 OCCUPATIONS = [
     ("software-engineer", "Software Engineer", "Technology", "15-1252"),
     ("data-scientist", "Data Scientist", "Technology", "15-2051"),
+    # AI roles — BLS has no dedicated AI code; 15-1221 "Computer & Information
+    # Research Scientists" is the bucket whose definition explicitly covers
+    # artificial intelligence & machine learning. ML engineers are reported
+    # under Software Developers (15-1252).
+    ("ai-engineer", "AI Engineer", "Technology", "15-1221"),
+    ("machine-learning-engineer", "Machine Learning Engineer", "Technology", "15-1252"),
+    ("data-engineer", "Data Engineer", "Technology", "15-1243"),
     ("web-developer", "Web Developer", "Technology", "15-1254"),
     ("devops-engineer", "DevOps Engineer", "Technology", "15-1244"),
     ("cybersecurity-analyst", "Cybersecurity Analyst", "Technology", "15-1212"),

@@ -173,6 +173,38 @@ export function flagUrl(code: string, w = 80): string {
   return `https://flagcdn.com/w${w}/${code.toLowerCase()}.png`;
 }
 
+/**
+ * Lowercase a job label for mid-sentence use WITHOUT mangling acronyms
+ * (AI, UX, IT, HR, QA, CEO) or mixed-case tokens (DevOps).
+ * "AI Engineer" → "AI engineer", "UX Designer" → "UX designer".
+ */
+export function lowerLabel(label: string): string {
+  return label
+    .split(" ")
+    .map((w) => {
+      const letters = w.replace(/[^A-Za-z]/g, "");
+      const isAcronym = letters.length >= 2 && letters === letters.toUpperCase();
+      const hasInnerCap = /[a-z][A-Z]/.test(w); // DevOps, iOS…
+      return isAcronym || hasInnerCap ? w : w.toLowerCase();
+    })
+    .join(" ");
+}
+
+// Letters whose spoken name starts with a vowel sound (for acronyms: "an AI").
+const VOWEL_SOUND_LETTERS = new Set(["A", "E", "F", "H", "I", "L", "M", "N", "O", "R", "S", "X"]);
+
+/** English indefinite article ("a"/"an") for a job label, acronym-aware. */
+export function indefiniteArticle(label: string): "a" | "an" {
+  const first = label.trim().split(/\s+/)[0] ?? "";
+  const letters = first.replace(/[^A-Za-z]/g, "");
+  if (!letters) return "a";
+  const isAcronym = letters.length >= 2 && letters === letters.toUpperCase();
+  if (isAcronym) return VOWEL_SOUND_LETTERS.has(letters[0]) ? "an" : "a";
+  const lw = letters.toLowerCase();
+  if (lw.startsWith("u")) return "a"; // "a university professor", "a unit…"
+  return /^[aeio]/.test(lw) ? "an" : "a";
+}
+
 // Explicit locale → deterministic on server & client (avoids hydration drift).
 const usdFormatter = new Intl.NumberFormat("en-US");
 export function formatUsd(n: number): string {

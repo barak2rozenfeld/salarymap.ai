@@ -4,7 +4,7 @@
     "menu": "Menu"
   },
   "hero": {
-    "titleBefore": "Where should a ",
+    "titleBefore": "Where should ",
     "titleAfter": " live?",
     "rankingAfter": " salary by country",
     "subtitle": "Salary vs. {metric} · Estimated from public data",
@@ -78,7 +78,7 @@
     "Public Service": "Public Service"
   },
   "insight": {
-    "topBottom": "A {occupation} earns the most in {topCountry} ({topSalary}) and the least in {bottomCountry} ({bottomSalary}), a {spread}x gap across these {count} countries. The average is {avg}.",
+    "topBottom": "{article} {occupation} earns the most in {topCountry} ({topSalary}) and the least in {bottomCountry} ({bottomSalary}), a {spread}x gap across these {count} countries. The average is {avg}.",
     "balance": "Balancing pay with {metric}, {bestCountry} stands out as a strong overall choice."
   },
   "sources": {

@@ -8,11 +8,13 @@ export default function InsightSummary({
   points,
   metricLabel,
   higherIsBetter = true,
+  article = "",
 }: {
   occupation: string;
   points: Point[];
   metricLabel: string;
   higherIsBetter?: boolean;
+  article?: string;
 }) {
   const { t } = useI18n();
   if (!points.length) return null;
@@ -33,6 +35,7 @@ export default function InsightSummary({
     <div className="mt-6 rounded-2xl border border-border bg-surface/50 p-4 text-sm leading-relaxed text-text-muted sm:p-5">
       <p>
         {t("insight.topBottom", {
+          article,
           occupation,
           topCountry: top.name,
           topSalary: money(top.salary),

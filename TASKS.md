@@ -91,6 +91,15 @@ Everything else (auth, subscriptions, payments, recruitment, runtime chatbot) is
 **out of scope by product boundary** and will not be built.
 
 ## QA log
+- 2026-12-09 — AI roles + SEO expansion (DE/FE/SEO). Added **AI Engineer**
+  (SOC 15-1221), **Machine Learning Engineer** (15-1252), **Data Engineer**
+  (15-1243) → 128 occupations, all real BLS medians, 0 dups, 0 null salaries
+  (verified). SEO: metadata/OG/Twitter counts now derive from the dataset
+  (no stale "107"); added AI keywords; enriched Dataset JSON-LD
+  (variableMeasured, keywords, spatialCoverage). **Fixed grammar bug** surfaced
+  by acronym labels: hero + summary now pick "a"/"an" correctly and no longer
+  lowercase acronyms (AI/UX/IT/HR/DevOps) via `lowerLabel`/`indefiniteArticle`.
+  Build clean (7 static routes); live-verified "Where should an AI engineer live?".
 - 2026-12-09 — Self-QA pass (QA): region filters, ranking view, country-guess
   pill, metric switch, data table all verified error-free; `window.__errs` empty;
   prod build clean (7 static routes). **Fixed:** chart "good" direction was hard-coded

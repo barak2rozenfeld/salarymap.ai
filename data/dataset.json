@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-09T00:04:04Z",
+    "generatedAt": "2026-12-09T00:55:33Z",
     "currency": "USD",
     "measure": "gross annual; US medians (BLS) scaled by national income level",
     "methodology": "salary(occupation, country) = US median annual wage (BLS OEWS 2023) × income_factor(country), where income_factor = GNI per capita PPP (World Bank) relative to the US. Cost of living = relative price level (World Bank PPP ÷ exchange rate, US baseline 60). Quality of life = UNDP HDI × 100. Per-country-per-occupation values are ESTIMATES, not directly measured.",
@@ -1439,6 +1439,30 @@
       "soc": "15-2051",
       "socTitle": "Data Scientists",
       "usMedianUsd": 108020
+    },
+    {
+      "id": "ai-engineer",
+      "label": "AI Engineer",
+      "category": "Technology",
+      "soc": "15-1221",
+      "socTitle": "Computer and Information Research Scientists",
+      "usMedianUsd": 145080
+    },
+    {
+      "id": "machine-learning-engineer",
+      "label": "Machine Learning Engineer",
+      "category": "Technology",
+      "soc": "15-1252",
+      "socTitle": "Software Developers",
+      "usMedianUsd": 132270
+    },
+    {
+      "id": "data-engineer",
+      "label": "Data Engineer",
+      "category": "Technology",
+      "soc": "15-1243",
+      "socTitle": "Database Architects",
+      "usMedianUsd": 134700
     },
     {
       "id": "web-developer",

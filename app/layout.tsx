@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { LocaleProvider } from "@/components/LocaleProvider";
+import { COUNTRIES, OCCUPATIONS } from "@/lib/data";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -9,10 +10,14 @@ const inter = Inter({
   display: "swap",
 });
 
+// Counts come from the dataset so SEO copy never goes stale when data grows.
+const N_COUNTRIES = COUNTRIES.length;
+const N_JOBS = OCCUPATIONS.length;
+
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://salarymap.ai";
 const TITLE = "SalaryMap.ai: Visualizing the World's Salaries";
 const DESCRIPTION =
-  "Explore salaries by profession across 107 countries through interactive charts. See where a software engineer earns the most, and where it's actually worth living, built from World Bank, UNDP and US BLS data.";
+  `Compare salaries for ${N_JOBS}+ professions across ${N_COUNTRIES} countries through interactive charts. See where a software engineer, AI engineer or nurse earns the most, and where it's actually worth living, built from World Bank, UNDP and US BLS data.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -26,6 +31,9 @@ export const metadata: Metadata = {
     "salary comparison",
     "salary by country",
     "software engineer salary",
+    "AI engineer salary",
+    "machine learning engineer salary",
+    "data scientist salary",
     "cost of living",
     "quality of life",
     "global salaries",
@@ -35,8 +43,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     title: TITLE,
-    description:
-      "Salary vs. quality of life, visualized across 107 countries. Explore salaries by profession and country.",
+    description: `Salary vs. quality of life, visualized across ${N_COUNTRIES} countries and ${N_JOBS}+ professions. Explore where each job is worth the most.`,
     url: "/",
     siteName: "SalaryMap.ai",
     locale: "en_US",
@@ -45,8 +52,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: TITLE,
-    description:
-      "Salary vs. quality of life, visualized across 107 countries.",
+    description: `Salary vs. quality of life, visualized across ${N_COUNTRIES} countries and ${N_JOBS}+ professions.`,
   },
   robots: {
     index: true,
