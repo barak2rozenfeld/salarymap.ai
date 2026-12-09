@@ -1,0 +1,83 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+export type Crumb = { href: string; label: string };
+
+/**
+ * Server-rendered shell for the static, indexable content pages
+ * (professions / countries / salary combos). Keeps a consistent header,
+ * breadcrumb, internal-link footer and optional JSON-LD — all crawlable.
+ */
+export default function ContentShell({
+  children,
+  crumbs,
+  jsonLd,
+}: {
+  children: ReactNode;
+  crumbs?: Crumb[];
+  jsonLd?: object;
+}) {
+  return (
+    <main className="mx-auto min-h-dvh w-full max-w-3xl px-4 py-5 sm:py-8">
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
+
+      <header className="mb-5 flex items-center justify-between px-1">
+        <Link href="/" className="text-lg font-bold tracking-tight">
+          SalaryMap<span className="text-accent">.ai</span>
+        </Link>
+        <nav className="flex items-center gap-4 text-sm text-text-muted">
+          <Link href="/professions" className="transition-colors hover:text-text">
+            Professions
+          </Link>
+          <Link href="/countries" className="transition-colors hover:text-text">
+            Countries
+          </Link>
+        </nav>
+      </header>
+
+      {crumbs && crumbs.length > 0 && (
+        <nav aria-label="Breadcrumb" className="mb-4 px-1 text-xs text-text-muted">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            {crumbs.map((c, i) => (
+              <li key={c.href} className="flex items-center gap-1.5">
+                {i > 0 && <span aria-hidden className="text-text-muted/50">/</span>}
+                {i === crumbs.length - 1 ? (
+                  <span className="text-text">{c.label}</span>
+                ) : (
+                  <Link href={c.href} className="transition-colors hover:text-text">
+                    {c.label}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+
+      {children}
+
+      <footer className="mt-10 border-t border-border/60 pt-6 px-1 text-xs text-text-muted">
+        <nav className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link href="/" className="transition-colors hover:text-text">
+            Home
+          </Link>
+          <Link href="/professions" className="transition-colors hover:text-text">
+            All professions
+          </Link>
+          <Link href="/countries" className="transition-colors hover:text-text">
+            All countries
+          </Link>
+        </nav>
+        <p className="mt-4 leading-relaxed text-text-muted/70">
+          Salary figures are modelled estimates built from public World Bank, UNDP and
+          US BLS data — not individual offers. See each page for methodology.
+        </p>
+      </footer>
+    </main>
+  );
+}

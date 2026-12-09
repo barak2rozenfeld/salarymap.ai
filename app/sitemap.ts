@@ -1,14 +1,40 @@
 import type { MetadataRoute } from "next";
+import { COUNTRIES, OCCUPATIONS } from "@/lib/data";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://salarymap.ai";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: SITE_URL,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
+  const now = new Date();
+  const codes = COUNTRIES.map((c) => c.code.toLowerCase());
+
+  const core: MetadataRoute.Sitemap = [
+    { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/professions`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/countries`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
   ];
+
+  const professions: MetadataRoute.Sitemap = OCCUPATIONS.map((o) => ({
+    url: `${SITE_URL}/professions/${o.id}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  const countries: MetadataRoute.Sitemap = codes.map((code) => ({
+    url: `${SITE_URL}/countries/${code}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  const combos: MetadataRoute.Sitemap = OCCUPATIONS.flatMap((o) =>
+    codes.map((code) => ({
+      url: `${SITE_URL}/salary/${o.id}/${code}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  );
+
+  return [...core, ...professions, ...countries, ...combos];
 }
