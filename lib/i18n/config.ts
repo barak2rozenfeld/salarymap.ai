@@ -4,7 +4,7 @@
 // anywhere. The next-intl wiring (routing.ts / request.ts / middleware) will
 // import these constants during the i18n implementation task.
 
-export const locales = ["en", "he", "ar", "de", "es", "fr", "pt"] as const;
+export const locales = ["en", "he", "ar", "de", "es", "fr", "pt", "it", "ru", "zh"] as const;
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "en";
@@ -21,6 +21,9 @@ export const localeLabels: Record<Locale, string> = {
   es: "Español",
   fr: "Français",
   pt: "Português",
+  it: "Italiano",
+  ru: "Русский",
+  zh: "中文",
 };
 
 // Locale prefixing strategy — "always" means even the default locale is prefixed

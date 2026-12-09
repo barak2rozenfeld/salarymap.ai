@@ -9,6 +9,9 @@ import de from "@/messages/de.json";
 import es from "@/messages/es.json";
 import fr from "@/messages/fr.json";
 import pt from "@/messages/pt.json";
+import it from "@/messages/it.json";
+import ru from "@/messages/ru.json";
+import zh from "@/messages/zh.json";
 import type { Locale } from "./config";
 
 type Messages = typeof en;
@@ -22,4 +25,7 @@ export const MESSAGES: Record<Locale, Messages> = {
   es: es as Messages,
   fr: fr as Messages,
   pt: pt as Messages,
+  it: it as Messages,
+  ru: ru as Messages,
+  zh: zh as Messages,
 };

@@ -1,0 +1,130 @@
+{
+  "nav": {
+    "brand": "SalaryMap",
+    "menu": "菜单"
+  },
+  "hero": {
+    "titleBefore": "",
+    "titleAfter": "最适合在哪个国家生活？",
+    "rankingAfter": " · 各国薪资",
+    "subtitle": "薪资与{metric} · 基于公开数据估算",
+    "subtitleRanking": "年度税前薪资（美元）· 基于公开数据估算"
+  },
+  "views": {
+    "map": "薪资地图",
+    "ranking": "仅薪资"
+  },
+  "you": {
+    "label": "您的国家",
+    "focus": "在地图上显示您所在的地区",
+    "choose": "选择您的国家",
+    "addRegion": "添加我的地区"
+  },
+  "regions": {
+    "all": "所有地区",
+    "europe": "欧洲",
+    "americas": "美洲",
+    "asia": "亚洲",
+    "middle-east": "中东",
+    "africa": "非洲",
+    "oceania": "大洋洲"
+  },
+  "controls": {
+    "compareBy": "对比维度",
+    "occupation": "职业",
+    "explore": "探索其他职业",
+    "search": "搜索…"
+  },
+  "picker": {
+    "open": "自定义国家",
+    "title": "选择国家",
+    "search": "搜索国家…",
+    "selectAll": "全选",
+    "clear": "清除",
+    "all": "全部",
+    "none": "无",
+    "done": "完成",
+    "selectedOf": "已选 {n} / {total}",
+    "empty": "未选择任何国家。请至少添加一个以查看图表。"
+  },
+  "axis": {
+    "quality-of-life": "生活质量 →",
+    "cost-of-living": "← 实惠        生活成本 →",
+    "take-home": "实际购买力 →"
+  },
+  "quadrant": {
+    "quality-of-life": "高薪 · 优质生活",
+    "cost-of-living": "高薪 · 实惠",
+    "take-home": "高薪 · 超值"
+  },
+  "metrics": {
+    "quality-of-life": "生活质量",
+    "cost-of-living": "生活成本",
+    "take-home": "实际购买力"
+  },
+  "chart": {
+    "salary": "薪资",
+    "advertisement": "广告"
+  },
+  "stats": {
+    "highest": "最高薪资",
+    "lowest": "最低薪资",
+    "average": "平均薪资",
+    "bestValue": "最佳实际价值",
+    "perYear": "每年",
+    "adjustedHint": "经成本调整"
+  },
+  "table": {
+    "title": "各国完整明细",
+    "rank": "#",
+    "country": "国家",
+    "gross": "年薪（税前）",
+    "monthly": "月薪",
+    "cost": "生活成本",
+    "quality": "生活质量",
+    "adjusted": "实际价值*",
+    "note": "* 税前薪资经当地生活成本调整，数值越高代表实际购买力越强。指数范围为 0 到 100。"
+  },
+  "categories": {
+    "Technology": "科技",
+    "Healthcare": "医疗",
+    "Engineering": "工程",
+    "Business": "商业",
+    "Management": "管理",
+    "Finance": "金融",
+    "Science": "科学",
+    "Legal": "法律",
+    "Education": "教育",
+    "Creative": "创意",
+    "Trades": "技工",
+    "Transport": "运输",
+    "Hospitality": "酒店服务",
+    "Services": "服务业",
+    "Public Service": "公共服务"
+  },
+  "insight": {
+    "topBottom": "{article}{occupation}在{topCountry}收入最高（{topSalary}），在{bottomCountry}最低（{bottomSalary}），这{count}个国家之间相差 {spread} 倍。平均值为 {avg}。",
+    "balance": "在薪资与{metric}之间权衡，{bestCountry}是综合表现出色的选择。"
+  },
+  "sources": {
+    "heading": "来源与方法",
+    "intro": "每个数字均基于可商用的公开数据。薪资为税前年薪（美元），生活成本和生活质量以 0 到 100 的指数表示。",
+    "method": "方法：薪资 = 该职业的美国薪资中位数（BLS OEWS），按各国的国民收入水平（世界银行人均 GNI，购买力平价）进行缩放。生活成本 = 世界银行相对价格水平；生活质量 = 联合国开发计划署人类发展指数（HDI）。各国各职业的数字为估算值，并非逐一实测。",
+    "updated": "数据最后生成于 {date}",
+    "items": {
+      "worldbank": { "name": "世界银行（世界发展指标）", "use": "国民收入、价格与购买力平价", "license": "CC BY 4.0" },
+      "undp": { "name": "联合国开发计划署《人类发展报告》（HDI）", "use": "生活质量（HDI）", "license": "CC BY 3.0 IGO" },
+      "bls": { "name": "美国劳工统计局（OEWS）", "use": "美国各职业薪资中位数", "license": "公共领域" }
+    }
+  },
+  "footer": {
+    "note": "基于公开数据估算：世界银行、UNDP（HDI）和美国 BLS（OEWS）",
+    "updated": "更新于 {date}"
+  },
+  "seo": {
+    "homeTitle": "SalaryMap.ai：全球薪资可视化",
+    "homeDescription": "通过交互式图表探索各职业、各国家的薪资。",
+    "salaryTitle": "{occupation}在全球的薪资",
+    "salaryDescription": "{occupation}在哪里收入最高？哪里才真正值得生活？"
+  }
+}

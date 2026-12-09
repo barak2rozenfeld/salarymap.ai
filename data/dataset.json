@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-09T06:22:40Z",
+    "generatedAt": "2026-12-09T07:38:57Z",
     "currency": "USD",
     "measure": "gross annual; US medians (BLS) scaled by national income level",
     "methodology": "salary(occupation, country) = US median annual wage (BLS OEWS 2023) × income_factor(country), where income_factor = GNI per capita PPP (World Bank) relative to the US. Cost of living = relative price level (World Bank PPP ÷ exchange rate, US baseline 60). Quality of life = UNDP HDI × 100. Per-country-per-occupation values are ESTIMATES, not directly measured.",
@@ -2759,6 +2759,134 @@
       "soc": "43-5052",
       "socTitle": "Postal Service Mail Carriers",
       "usMedianUsd": 56330
+    },
+    {
+      "id": "cardiologist",
+      "label": "Cardiologist",
+      "category": "Healthcare",
+      "soc": "29-1212",
+      "socTitle": "Cardiologists",
+      "usMedianUsd": 239200
+    },
+    {
+      "id": "ophthalmologist",
+      "label": "Ophthalmologist",
+      "category": "Healthcare",
+      "soc": "29-1241",
+      "socTitle": "Ophthalmologists, Except Pediatric",
+      "usMedianUsd": 239200
+    },
+    {
+      "id": "physician-assistant",
+      "label": "Physician Assistant",
+      "category": "Healthcare",
+      "soc": "29-1071",
+      "socTitle": "Physician Assistants",
+      "usMedianUsd": 130020
+    },
+    {
+      "id": "nurse-anesthetist",
+      "label": "Nurse Anesthetist",
+      "category": "Healthcare",
+      "soc": "29-1151",
+      "socTitle": "Nurse Anesthetists",
+      "usMedianUsd": 212650
+    },
+    {
+      "id": "urban-planner",
+      "label": "Urban Planner",
+      "category": "Public Service",
+      "soc": "19-3051",
+      "socTitle": "Urban and Regional Planners",
+      "usMedianUsd": 81800
+    },
+    {
+      "id": "meteorologist",
+      "label": "Meteorologist",
+      "category": "Science",
+      "soc": "19-2021",
+      "socTitle": "Atmospheric and Space Scientists",
+      "usMedianUsd": 92860
+    },
+    {
+      "id": "technical-writer",
+      "label": "Technical Writer",
+      "category": "Creative",
+      "soc": "27-3042",
+      "socTitle": "Technical Writers",
+      "usMedianUsd": 80050
+    },
+    {
+      "id": "animator",
+      "label": "Animator",
+      "category": "Creative",
+      "soc": "27-1014",
+      "socTitle": "Special Effects Artists and Animators",
+      "usMedianUsd": 99060
+    },
+    {
+      "id": "insurance-agent",
+      "label": "Insurance Agent",
+      "category": "Business",
+      "soc": "41-3021",
+      "socTitle": "Insurance Sales Agents",
+      "usMedianUsd": 59080
+    },
+    {
+      "id": "stockbroker",
+      "label": "Stockbroker",
+      "category": "Finance",
+      "soc": "41-3031",
+      "socTitle": "Securities, Commodities, and Financial Services Sales Agents",
+      "usMedianUsd": 76900
+    },
+    {
+      "id": "tax-preparer",
+      "label": "Tax Preparer",
+      "category": "Finance",
+      "soc": "13-2082",
+      "socTitle": "Tax Preparers",
+      "usMedianUsd": 49010
+    },
+    {
+      "id": "machinist",
+      "label": "Machinist",
+      "category": "Trades",
+      "soc": "51-4041",
+      "socTitle": "Machinists",
+      "usMedianUsd": 50840
+    },
+    {
+      "id": "aircraft-mechanic",
+      "label": "Aircraft Mechanic",
+      "category": "Trades",
+      "soc": "49-3011",
+      "socTitle": "Aircraft Mechanics and Service Technicians",
+      "usMedianUsd": 75020
+    },
+    {
+      "id": "detective",
+      "label": "Detective",
+      "category": "Public Service",
+      "soc": "33-3021",
+      "socTitle": "Detectives and Criminal Investigators",
+      "usMedianUsd": 91100
+    },
+    {
+      "id": "school-counselor",
+      "label": "School Counselor",
+      "category": "Education",
+      "soc": "21-1012",
+      "socTitle": "Educational, Guidance, and Career Counselors and Advisors",
+      "usMedianUsd": 61710
+    },
+    {
+      "id": "elementary-teacher",
+      "label": "Elementary School Teacher",
+      "category": "Education",
+      "soc": "25-2021",
+      "socTitle": "Elementary School Teachers, Except Special Education",
+      "usMedianUsd": 63680
     }
   ]
 }

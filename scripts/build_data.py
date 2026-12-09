@@ -318,6 +318,23 @@ OCCUPATIONS = [
     ("waiter", "Waiter", "Hospitality", "35-3031"),
     ("correctional-officer", "Correctional Officer", "Public Service", "33-3012"),
     ("postal-worker", "Postal Worker", "Public Service", "43-5052"),
+    # ── Batch 5: more professions ──
+    ("cardiologist", "Cardiologist", "Healthcare", "29-1212"),
+    ("ophthalmologist", "Ophthalmologist", "Healthcare", "29-1241"),
+    ("physician-assistant", "Physician Assistant", "Healthcare", "29-1071"),
+    ("nurse-anesthetist", "Nurse Anesthetist", "Healthcare", "29-1151"),
+    ("urban-planner", "Urban Planner", "Public Service", "19-3051"),
+    ("meteorologist", "Meteorologist", "Science", "19-2021"),
+    ("technical-writer", "Technical Writer", "Creative", "27-3042"),
+    ("animator", "Animator", "Creative", "27-1014"),
+    ("insurance-agent", "Insurance Agent", "Business", "41-3021"),
+    ("stockbroker", "Stockbroker", "Finance", "41-3031"),
+    ("tax-preparer", "Tax Preparer", "Finance", "13-2082"),
+    ("machinist", "Machinist", "Trades", "51-4041"),
+    ("aircraft-mechanic", "Aircraft Mechanic", "Trades", "49-3011"),
+    ("detective", "Detective", "Public Service", "33-3021"),
+    ("school-counselor", "School Counselor", "Education", "21-1012"),
+    ("elementary-teacher", "Elementary School Teacher", "Education", "25-2021"),
 ]
 
 

@@ -1,0 +1,130 @@
+{
+  "nav": {
+    "brand": "SalaryMap",
+    "menu": "Menu"
+  },
+  "hero": {
+    "titleBefore": "Dove conviene vivere come ",
+    "titleAfter": "?",
+    "rankingAfter": " · stipendio per paese",
+    "subtitle": "Stipendio vs. {metric} · Stimato da dati pubblici",
+    "subtitleRanking": "Stipendio lordo annuo (USD) · Stimato da dati pubblici"
+  },
+  "views": {
+    "map": "Mappa salariale",
+    "ranking": "Solo stipendio"
+  },
+  "you": {
+    "label": "Il tuo paese",
+    "focus": "Mostra la tua regione sulla mappa",
+    "choose": "Scegli il tuo paese",
+    "addRegion": "Aggiungi la mia regione"
+  },
+  "regions": {
+    "all": "Tutte le regioni",
+    "europe": "Europa",
+    "americas": "Americhe",
+    "asia": "Asia",
+    "middle-east": "Medio Oriente",
+    "africa": "Africa",
+    "oceania": "Oceania"
+  },
+  "controls": {
+    "compareBy": "Confronta per",
+    "occupation": "Professione",
+    "explore": "Esplora altre professioni",
+    "search": "Cerca…"
+  },
+  "picker": {
+    "open": "Personalizza paesi",
+    "title": "Scegli i paesi",
+    "search": "Cerca paesi…",
+    "selectAll": "Seleziona tutti",
+    "clear": "Cancella",
+    "all": "Tutti",
+    "none": "Nessuno",
+    "done": "Fatto",
+    "selectedOf": "{n} di {total} selezionati",
+    "empty": "Nessun paese selezionato. Aggiungine almeno uno per vedere il grafico."
+  },
+  "axis": {
+    "quality-of-life": "QUALITÀ DELLA VITA →",
+    "cost-of-living": "← CONVENIENTE        COSTO DELLA VITA →",
+    "take-home": "POTERE D'ACQUISTO REALE →"
+  },
+  "quadrant": {
+    "quality-of-life": "STIPENDIO ALTO · OTTIMA VITA",
+    "cost-of-living": "STIPENDIO ALTO · CONVENIENTE",
+    "take-home": "STIPENDIO ALTO · GRANDE VALORE"
+  },
+  "metrics": {
+    "quality-of-life": "Qualità della vita",
+    "cost-of-living": "Costo della vita",
+    "take-home": "Potere d'acquisto reale"
+  },
+  "chart": {
+    "salary": "Stipendio",
+    "advertisement": "PUBBLICITÀ"
+  },
+  "stats": {
+    "highest": "Stipendio più alto",
+    "lowest": "Stipendio più basso",
+    "average": "Stipendio medio",
+    "bestValue": "Miglior valore reale",
+    "perYear": "all'anno",
+    "adjustedHint": "corretto per il costo"
+  },
+  "table": {
+    "title": "Dettaglio completo per paese",
+    "rank": "#",
+    "country": "Paese",
+    "gross": "Lordo / anno",
+    "monthly": "Mensile",
+    "cost": "Costo della vita",
+    "quality": "Qualità della vita",
+    "adjusted": "Valore reale*",
+    "note": "* Stipendio lordo corretto per il costo della vita locale: un valore più alto indica un maggiore potere d'acquisto reale. Gli indici vanno da 0 a 100."
+  },
+  "categories": {
+    "Technology": "Tecnologia",
+    "Healthcare": "Sanità",
+    "Engineering": "Ingegneria",
+    "Business": "Business",
+    "Management": "Management",
+    "Finance": "Finanza",
+    "Science": "Scienza",
+    "Legal": "Legale",
+    "Education": "Istruzione",
+    "Creative": "Creatività",
+    "Trades": "Mestieri",
+    "Transport": "Trasporti",
+    "Hospitality": "Ospitalità",
+    "Services": "Servizi",
+    "Public Service": "Servizio pubblico"
+  },
+  "insight": {
+    "topBottom": "{article} {occupation} guadagna di più in {topCountry} ({topSalary}) e di meno in {bottomCountry} ({bottomSalary}), un divario di {spread}x tra questi {count} paesi. La media è {avg}.",
+    "balance": "Bilanciando lo stipendio con {metric}, {bestCountry} si distingue come un'ottima scelta complessiva."
+  },
+  "sources": {
+    "heading": "Fonti e metodologia",
+    "intro": "Ogni cifra è costruita a partire da dati pubblici con licenza commerciale. Gli stipendi sono lordi annui in USD; costo della vita e qualità della vita sono indici da 0 a 100.",
+    "method": "Metodo: stipendio = salario mediano USA per la professione (BLS OEWS) scalato in base al livello di reddito nazionale di ciascun paese (RNL pro capite, PPA, Banca Mondiale). Costo della vita = livello dei prezzi relativo (Banca Mondiale); qualità della vita = ISU dell'UNDP. Le cifre per paese e professione sono stime, non misurazioni individuali.",
+    "updated": "Dati aggiornati al {date}",
+    "items": {
+      "worldbank": { "name": "Banca Mondiale (World Development Indicators)", "use": "Reddito nazionale, prezzi e PPA", "license": "CC BY 4.0" },
+      "undp": { "name": "Rapporto sullo sviluppo umano UNDP (ISU)", "use": "Qualità della vita (ISU)", "license": "CC BY 3.0 IGO" },
+      "bls": { "name": "U.S. Bureau of Labor Statistics (OEWS)", "use": "Salari mediani per professione USA", "license": "Pubblico dominio" }
+    }
+  },
+  "footer": {
+    "note": "Stimato da dati pubblici: Banca Mondiale, UNDP (ISU) e US BLS (OEWS)",
+    "updated": "Aggiornato il {date}"
+  },
+  "seo": {
+    "homeTitle": "SalaryMap.ai: gli stipendi del mondo in un grafico",
+    "homeDescription": "Esplora gli stipendi per professione e paese con grafici interattivi.",
+    "salaryTitle": "Stipendio di {occupation} nel mondo",
+    "salaryDescription": "Dove guadagna di più {occupation} e dove conviene davvero vivere?"
+  }
+}
