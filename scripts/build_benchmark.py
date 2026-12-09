@@ -22,11 +22,13 @@ cross-country validation is expanded in Phase 2 (ILOSTAT / StatCan / MOM).
 """
 import json
 import os
+import sys
 
 from etl_common import ROOT, fetch_json, write_atomic
 
-YEAR = 2018
-OUT = os.path.join(ROOT, "data", "benchmark.json")
+# `py scripts/build_benchmark.py 2022` → data/benchmark_2022.json; default 2018 → data/benchmark.json
+YEAR = int(sys.argv[1]) if len(sys.argv) > 1 else 2018
+OUT = os.path.join(ROOT, "data", "benchmark.json" if YEAR == 2018 else f"benchmark_{YEAR}.json")
 
 # Eurostat geo code -> our ISO2 where they differ
 GEO_FIX = {"EL": "GR", "UK": "GB"}

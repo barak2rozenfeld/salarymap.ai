@@ -1,0 +1,107 @@
+{
+  "_meta": {
+    "purpose": "Occupation-group salary elasticities calibrated on official Eurostat earnings (replaces hand-set Phase 3 tilts).",
+    "model": "salary = usMedian * incomeFactor^incomeExp * (costOfLiving/60)^costExp, per ISCO-08 major group via the SOC->ISCO crosswalk; exponents 1/1 = current engine; US unchanged (= BLS median).",
+    "benchmark": "Eurostat SES 2018 (earn_ses_annual) median gross annual earnings, full-time, ISCO-08 major groups; EUR->USD via World Bank PA.NUS.FCRF",
+    "method": "Per-group least squares on log earnings with one shared intercept (absorbs 2018 vs 2023 reference-year gap; not used for prediction); slopes ridge-shrunk toward 1; penalty chosen by leave-one-country-out CV.",
+    "assumption": "Elasticities estimated from European cross-country variation (34 countries) are applied worldwide; extrapolation outside Europe's income range is unvalidated.",
+    "nCells": 204,
+    "nCountries": 34,
+    "lambdaGrid": [
+      0.0,
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0,
+      30.0,
+      100.0
+    ],
+    "lambdaChosen": 10.0,
+    "cvOutOfSample": {
+      "currentEngine": {
+        "logRMSE": 0.2765,
+        "MdAPE_pct": 20.8,
+        "meanSpearmanByGroup": 0.946
+      },
+      "calibrated": {
+        "logRMSE": 0.2665,
+        "MdAPE_pct": 19.7,
+        "meanSpearmanByGroup": 0.946
+      },
+      "byLambda": {
+        "0.0": {
+          "logRMSE": 0.2972,
+          "MdAPE_pct": 19.8,
+          "meanSpearmanByGroup": 0.944
+        },
+        "0.1": {
+          "logRMSE": 0.2907,
+          "MdAPE_pct": 19.4,
+          "meanSpearmanByGroup": 0.944
+        },
+        "0.3": {
+          "logRMSE": 0.2832,
+          "MdAPE_pct": 19.5,
+          "meanSpearmanByGroup": 0.944
+        },
+        "1.0": {
+          "logRMSE": 0.2734,
+          "MdAPE_pct": 19.4,
+          "meanSpearmanByGroup": 0.945
+        },
+        "3.0": {
+          "logRMSE": 0.2673,
+          "MdAPE_pct": 19.6,
+          "meanSpearmanByGroup": 0.946
+        },
+        "10.0": {
+          "logRMSE": 0.2665,
+          "MdAPE_pct": 19.7,
+          "meanSpearmanByGroup": 0.946
+        },
+        "30.0": {
+          "logRMSE": 0.2699,
+          "MdAPE_pct": 20.6,
+          "meanSpearmanByGroup": 0.946
+        },
+        "100.0": {
+          "logRMSE": 0.2736,
+          "MdAPE_pct": 20.6,
+          "meanSpearmanByGroup": 0.946
+        }
+      }
+    },
+    "status": "candidate — branch only, not deployed; requires legal-compliance review + owner approval"
+  },
+  "default": {
+    "incomeExp": 1.0,
+    "costExp": 1.0
+  },
+  "byIscoMajor": {
+    "OC1": {
+      "incomeExp": 1.099,
+      "costExp": 1.091
+    },
+    "OC2": {
+      "incomeExp": 1.099,
+      "costExp": 1.09
+    },
+    "OC4": {
+      "incomeExp": 1.009,
+      "costExp": 1.012
+    },
+    "OC5": {
+      "incomeExp": 1.057,
+      "costExp": 1.06
+    },
+    "OC7": {
+      "incomeExp": 1.066,
+      "costExp": 1.058
+    },
+    "OC8": {
+      "incomeExp": 1.027,
+      "costExp": 1.004
+    }
+  }
+}
