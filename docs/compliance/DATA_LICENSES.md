@@ -30,7 +30,13 @@ conditions` and attributed.
   requested. Attribution: "Source: U.S. Bureau of Labor Statistics, OEWS."
 
 ## Runtime third-party content
-### flagcdn.com — flag images
+### Country flags — flag-icons (MIT), self-hosted
+- Flag SVGs are vendored into `public/flags/` from the **flag-icons** package
+  (MIT) by `scripts/gen_flags.mjs`. Served from our own origin → no runtime
+  third-party request, no visitor IP/UA leak (R7/R20 resolved). See
+  `ASSET_LICENSES.md` + `THIRD_PARTY_NOTICES.md`.
+
+### flagcdn.com — flag images (REMOVED 2026-12-09)
 - Flags themselves are public-domain/uncopyrightable in most jurisdictions; the
   CDN is offered free including commercial use. **ToS UNVERIFIED** (*agent-verified:
   no*). **Privacy:** leaks visitor IP/UA with no consent gate (R7) — recommend

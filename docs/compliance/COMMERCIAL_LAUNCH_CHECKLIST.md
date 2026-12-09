@@ -19,7 +19,7 @@ Legend: ✅ done · 🟡 in progress / reversible fix on branch · ⬜ todo · �
 - ✅ Machine-readable source registry + ETL approval gate.
 - ✅ World Bank (CC BY 4.0) and BLS (US public domain) verified.
 - 🔴 ⬜ Confirm UNDP HDI commercial-reuse terms (UNVERIFIED).
-- 🔴 ⬜ Confirm flagcdn ToS OR self-host flags.
+- ✅ Flags self-hosted (flag-icons, MIT) — flagcdn ToS risk removed.
 - ⬜ Visible data-source attribution + methodology + last-updated on salary pages.
 
 ## C. Accuracy & liability
@@ -29,12 +29,11 @@ Legend: ✅ done · 🟡 in progress / reversible fix on branch · ⬜ todo · �
 
 ## D. Privacy (GDPR/CCPA)
 - 🔴 ⬜ **Working contact channel** — `hello@salarycompare.ai` has **no MX record** and cannot receive mail; the GDPR/CCPA rights channel in the Privacy Policy is non-functional until MX/forwarding is provisioned (R19).
-- 🟡 ⬜ Disclose flagcdn.com as a third-party recipient (IP+UA) or self-host flags (R7/R20).
+- ✅ Flags self-hosted — no third-party recipient of visitor IP/UA remains (R7/R20 resolved).
 - ✅ App collects no personal data; no forms; no DB; no accounts.
 - 🟡 GPC signal respected by consent banner.
 - 🔴 ⬜ Finalized, lawyer-reviewed Privacy Policy with real controller identity + processors (Vercel, future Google).
 - ⬜ Confirm Vercel DPA/plan.
-- 🟡 ⬜ Self-host flags to remove third-party IP leak (recommended).
 
 ## E. Cookies, consent & ads
 - ✅ No ads/analytics/trackers currently loaded (verified + CI-enforced).

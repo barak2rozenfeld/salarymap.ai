@@ -42,7 +42,7 @@ const nextConfig = {
     // to the ads-off baseline, so no ad/tracking origin is ever permitted until
     // the owner activates ads with a configured Google-certified CMP.
     const adsEnabled = process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true";
-    const img = ["'self'", "data:", "https://flagcdn.com"];
+    const img = ["'self'", "data:"]; // flags are now self-hosted (public/flags)
     const script = ["'self'", "'unsafe-inline'"];
     const frame = [];
     const connect = ["'self'"];

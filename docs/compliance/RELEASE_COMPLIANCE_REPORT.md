@@ -46,9 +46,9 @@ live checks (headers, robots, sitemap, canonical, hreflang, MX) re-run today.
 ## Previously identified, still-open
 - **UNDP HDI license (CC BY 3.0 IGO) — NOT VERIFIED / HIGH**, yet `usedInProduction:true`
   (`source_registry.json:29–44`).
-- **flagcdn — HIGH (privacy) / NOT VERIFIED (license)**: runtime requests leak visitor
-  IP+UA to a third party with no consent gate and flagcdn is **not disclosed** as a
-  recipient in the Privacy Policy (which lists only Vercel).
+- ~~**flagcdn — HIGH (privacy)**~~ **RESOLVED 2026-12-09**: flags are now self-hosted
+  (flag-icons, MIT) under `public/flags`, served from `'self'`; flagcdn removed from
+  the CSP. No third-party flag request / IP+UA leak remains (R7/R20 closed).
 - **Trademark "SalaryCompare.ai" — NOT VERIFIED** (descriptive mark; no clearance).
 - **Operator / legal-entity identity — HIGH**: not provided on any page (needed for
   GDPR controller identity + EU/consumer transparency). Must not be invented.
@@ -67,8 +67,7 @@ live checks (headers, robots, sitemap, canonical, hreflang, MX) re-run today.
    contact) on Privacy/Terms/About. *Accept:* present & consistent.
 4. **Confirm UNDP commercial-reuse terms** or remove HDI from production. *Accept:*
    registry UNDP `licenseVerifiedByAgent:true` with cited source, or `usedInProduction:false`.
-5. **Resolve flagcdn**: self-host flags, or disclose flagcdn as a recipient + confirm ToS.
-   *Accept:* flags served from `'self'`, or Privacy Policy lists flagcdn + verified ToS.
+5. ✅ **flagcdn resolved**: flags self-hosted (flag-icons, MIT), served from `'self'`.
 6. **Trademark clearance** (qualified counsel). *Accept:* documented search/opinion.
 7. **CSP hardening** when ads/analytics land: replace `'unsafe-inline'` with nonces.
 8. **LGPL notice** recorded in THIRD_PARTY_NOTICES (sharp/libvips). 

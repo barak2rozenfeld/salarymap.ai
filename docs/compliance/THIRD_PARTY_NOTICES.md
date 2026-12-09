@@ -18,7 +18,15 @@ build-time dependencies.
 | tailwindcss (dev) | ^4.0.0 | MIT |
 | @tailwindcss/postcss (dev) | ^4.0.0 | MIT |
 | typescript (dev) | ^5 | Apache-2.0 |
+| flag-icons (dev) | ^7.7.0 | MIT |
 | @types/node, @types/react, @types/react-dom, @types/d3-scale (dev) | — | MIT (DefinitelyTyped) |
+
+## Vendored assets (self-hosted)
+- **flag-icons** by lipis — **MIT**. The country-flag SVGs under `public/flags/`
+  are copied verbatim from this package by `scripts/gen_flags.mjs`. MIT notice:
+  *Copyright (c) 2013 Panayiotis Lipiridis. Permission is hereby granted, free of
+  charge, … THE SOFTWARE IS PROVIDED "AS IS".* Full text:
+  https://github.com/lipis/flag-icons/blob/main/LICENSE
 
 ## License distribution (all 131 components, incl. transitive)
 - MIT: 73

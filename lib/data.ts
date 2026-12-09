@@ -206,8 +206,11 @@ export function realSalaryFor(occupationId: string, country: Country): number {
   return roundSalary(pppSalaryRaw(occ, country));
 }
 
-export function flagUrl(code: string, w = 80): string {
-  return `https://flagcdn.com/w${w}/${code.toLowerCase()}.png`;
+// Self-hosted under public/flags (see scripts/gen_flags.mjs), so no visitor IP
+// ever reaches a third-party flag CDN. SVG stays crisp at any size; the width
+// arg is kept for call-site compatibility but is no longer needed.
+export function flagUrl(code: string, _w = 80): string {
+  return `/flags/${code.toLowerCase()}.svg`;
 }
 
 /**

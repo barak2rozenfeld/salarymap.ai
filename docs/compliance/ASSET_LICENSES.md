@@ -9,10 +9,14 @@ Date: 2026-12-09 · Not legal advice.
   Permits commercial use, embedding, and web use. Keep the OFL notice available.
 
 ## Flag images
-- Source: **flagcdn.com** (runtime `<img>`), see `docs/compliance/DATA_LICENSES.md` and
-  `PRIVACY_INVENTORY.md`. Flags are public-domain/uncopyrightable in most
-  jurisdictions. **Privacy caveat (R7):** third-party request leaks visitor IP/UA.
-  Recommended: self-host flag assets to remove the third party.
+- Source: **flag-icons** by lipis — **MIT license**
+  (https://github.com/lipis/flag-icons/blob/main/LICENSE).
+- **Self-hosted**: the SVGs we use are vendored into `public/flags/` by
+  `scripts/gen_flags.mjs` (deterministic, from the `flag-icons` dev dependency).
+  Served from our own origin, so there is **no runtime third-party request** and
+  **no visitor IP/UA leak** (closes R7/R20).
+- MIT requires the license/copyright notice be retained — see
+  `docs/compliance/THIRD_PARTY_NOTICES.md`.
 - `<img>` elements use empty/`aria-hidden` alt because the country name is adjacent
   as text (decorative), consistent with WCAG.
 
@@ -28,6 +32,6 @@ Date: 2026-12-09 · Not legal advice.
 
 ## Summary
 No proprietary or paid third-party image/icon/font asset is embedded. The only
-third-party asset dependency at runtime is flag images via flagcdn (privacy, not
-licensing, concern). Self-hosting flags would make the asset layer fully
+third-party asset dependency at runtime has been removed (flags are now
+self-hosted). Self-hosting flags makes the asset layer fully
 first-party.

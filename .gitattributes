@@ -1,3 +1,7 @@
 # Keep the SBOM byte-identical across OSes so the CI freshness check is reliable.
 data/sbom.json text eol=lf
 scripts/gen_sbom.mjs text eol=lf
+
+# Self-hosted flag SVGs stay LF (matches scripts/gen_flags.mjs output).
+public/flags/*.svg text eol=lf
+scripts/gen_flags.mjs text eol=lf
