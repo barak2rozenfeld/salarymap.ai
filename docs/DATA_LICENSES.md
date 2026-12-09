@@ -1,0 +1,52 @@
+# Data Source Licenses
+
+Date: 2026-12-09 · Human-readable companion to `data/source_registry.json`.
+Not legal advice. Items marked **UNVERIFIED** need owner/legal confirmation.
+
+The ETL approval gate (`scripts/validate_sources.py`, enforced in CI) blocks
+production publication of any source that is not `approved` / `approved-with-
+conditions` and attributed.
+
+## In production (`data/dataset.json`)
+
+### World Bank — World Development Indicators
+- Series: `NY.GNP.PCAP.PP.CD`, `PA.NUS.PPP`, `PA.NUS.FCRF`.
+- License: **CC BY 4.0** (World Bank Open Data). Commercial use + redistribution +
+  derivatives permitted **with attribution**. *Agent-verified: yes.*
+- Attribution: "Source: World Bank, World Development Indicators (CC BY 4.0)."
+
+### UNDP — Human Development Index
+- Dataset: HDR composite indices.
+- License: **stated CC BY 3.0 IGO — UNVERIFIED.** The exact HDRO data-usage terms
+  were **not** independently confirmed. **Confirm commercial-reuse terms before
+  launch** (risk R4/R18). *Agent-verified: no.*
+- Attribution: "Source: UNDP Human Development Report Office (HDI)."
+
+### US Bureau of Labor Statistics — OEWS (May 2023)
+- Field: `A_MEDIAN` national median wages.
+- License: **U.S. Government work, not protected by U.S. copyright (17 U.S.C.
+  §105)** — effectively public domain; reuse permitted. *Agent-verified: yes.*
+- Condition: **must not state or imply BLS/government endorsement.** Citation
+  requested. Attribution: "Source: U.S. Bureau of Labor Statistics, OEWS."
+
+## Runtime third-party content
+### flagcdn.com — flag images
+- Flags themselves are public-domain/uncopyrightable in most jurisdictions; the
+  CDN is offered free including commercial use. **ToS UNVERIFIED** (*agent-verified:
+  no*). **Privacy:** leaks visitor IP/UA with no consent gate (R7) — recommend
+  self-hosting.
+
+## Benchmark only (not published figures; `feat/salary-reliability` branch)
+### Eurostat — Structure of Earnings Survey (`earn_ses_annual`)
+- License: **Eurostat free reuse with attribution** (Commission Decision
+  2011/833/EU). *Agent-verified: yes.* Used solely to score model accuracy; no
+  Eurostat figures are published as salaries. Attribution required if surfaced.
+
+## Prohibited sources (never scraped / used)
+Glassdoor, Levels.fyi, PayScale, Numbeo, LinkedIn — proprietary; ToS prohibit
+scraping/commercial reuse. Recorded in `data/source_registry.json` → `prohibited`.
+
+## Planned/candidate sources (NOT integrated — licenses UNVERIFIED)
+OECD, ILOSTAT, UK ONS (Nomis/OGL v3), Statistics Canada, Singapore MOM
+(data.gov.sg), Israel CBS. Each must be license-verified and added to the registry
+as `approved` before any production use.
