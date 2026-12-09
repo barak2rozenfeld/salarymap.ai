@@ -1,6 +1,11 @@
 # SalaryCompare.ai — Commercial Launch Readiness Checklist
 
-Date: 2026-12-09 · Not legal advice. Tracks GO/NO-GO for public launch + AdSense.
+Date: 2026-12-09 · Not legal advice (the AI is not a lawyer and cannot guarantee
+freedom from litigation). Tracks GO/NO-GO for public launch + AdSense.
+
+**Owner-defined priority order:** data reliability → commercial-usage rights →
+trademarks → privacy → terms of use → security → AdSense. (Rotate the exposed
+token immediately, independent of this order.)
 
 Legend: ✅ done · 🟡 in progress / reversible fix on branch · ⬜ todo · 🔴 blocker
 
@@ -31,7 +36,7 @@ Legend: ✅ done · 🟡 in progress / reversible fix on branch · ⬜ todo · �
 
 ## E. Cookies, consent & ads
 - ✅ No ads/analytics/trackers currently loaded (verified + CI-enforced).
-- 🔴 ⬜ Google-certified CMP + Consent Mode v2 **denied-by-default** (EEA/UK) before ads.
+- 🔴 ⬜ Google-certified CMP (IAB TCF) + Consent Mode v2 **denied-by-default** for EEA/UK/**Switzerland** before ads. Self-built banner NOT acceptable for personalized ads; **Google's own CMP within AdSense (Privacy & messaging) recommended**.
 - ⬜ `ads.txt` with real publisher ID (only once AdSense approved).
 - ⬜ Reserve ad slot heights (zero CLS) when ads added.
 - ⬜ Tighten CSP (nonces) + extend allow-lists for Google ad domains when ads added.

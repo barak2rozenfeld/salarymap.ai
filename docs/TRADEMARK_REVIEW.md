@@ -21,6 +21,20 @@ process for the owner/counsel to obtain a real clearance opinion.
 - **™** is not currently used. It may optionally be used to assert unregistered
   common-law rights without a registration, but this is a brand decision.
 
+## Scope a real clearance must cover (important)
+An exact-match lookup in an official register is **not sufficient**. A proper
+clearance must also assess:
+- **Confusingly-similar marks** (similar spelling, sound, meaning, or appearance),
+  not only identical strings.
+- **Unregistered / common-law commercial use** — businesses already trading under
+  the same or a similar name without a registration can still assert rights.
+- **The relevant goods/services and classes**, and the **target jurisdictions**
+  (the audience is global).
+- **Domain, social-handle, and marketplace** usage of similar names.
+
+The AI cannot and did not perform this; it must be done by a qualified attorney or
+professional clearance service.
+
 ## Risk considerations (general, non-conclusive)
 - "Salary" + "Compare" are **descriptive** terms for a salary-comparison service.
   Descriptive marks are typically **weak / hard to register** without acquired

@@ -11,6 +11,20 @@
 > must not be treated as conclusions. No company, address, registration number,
 > privacy officer, or certification has been invented. No trademark search was
 > performed against any registry.
+>
+> **Not a lawyer / no guarantee.** The AI (Cursor) is not a lawyer and this is not
+> legal advice. It can perform technical checks, review licenses, prepare drafts,
+> and identify risks — it **cannot guarantee freedom from litigation or
+> regulatory action**. Obtain qualified legal counsel in the relevant
+> jurisdictions before public launch and before enabling advertising.
+
+### 0.1 Owner-defined priority order (before enabling ads)
+Per the owner, address items in this sequence:
+**1) Data reliability → 2) Commercial-usage rights (data licenses) →
+3) Trademarks → 4) Privacy → 5) Terms of use → 6) Security → 7) AdSense.**
+This register and the launch checklist are organized to support that order; the
+exposed-token rotation (B1/R1) is the one item to do immediately regardless of
+sequence because it is an active credential compromise.
 
 ---
 
@@ -135,11 +149,17 @@ Full data-flow inventory: `docs/PRIVACY_DATA_INVENTORY.md`.
   is set before consent because nothing loads. CI gate enforces this.
 - The existing `ConsentBanner` is a **placeholder** that writes a choice to
   localStorage and would call `gtag('consent','update',…)` if a gtag were present.
-  It is **not** a Google-certified CMP and does **not** implement IAB TCF.
-- **Blocker for ads (B2):** AdSense in the EEA/UK requires a Google-certified CMP
-  and Consent Mode v2 **defaulting to denied** before choice. Must be added before
-  enabling ads. When added: reserve ad slot heights (zero CLS), add `ads.txt` with
-  the real publisher ID, and extend CSP allow-lists for Google ad domains.
+  It is **not** a Google-certified CMP and does **not** implement IAB TCF. **A
+  self-built cookie mechanism is NOT acceptable for serving personalized ads** and
+  must not be relied on for that purpose.
+- **Blocker for ads (B2):** For personalized advertising to users in the **EEA, the
+  UK, and Switzerland**, Google requires a **Google-certified Consent Management
+  Platform (CMP)** that integrates IAB TCF, plus Consent Mode v2 **defaulting to
+  denied** before the user chooses. **Google's own CMP (available within AdSense /
+  Privacy & messaging, formerly Funding Choices) is the recommended option** and
+  satisfies this requirement. Must be in place before enabling ads. When added:
+  reserve ad slot heights (zero CLS), add `ads.txt` with the real publisher ID, and
+  extend CSP allow-lists for Google ad domains.
 
 ## 7. Salary-data accuracy & liability (§7)
 
