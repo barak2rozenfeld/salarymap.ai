@@ -1,0 +1,93 @@
+{
+  "benchmark": "Eurostat earn_ses_annual 2018, median gross annual (nominal USD)",
+  "models": {
+    "current_ppp": {
+      "formula": "usMedian x incomeFactor (PPP, mislabelled nominal)",
+      "n_cells": 204,
+      "overall": {
+        "MAE_usd": 19871,
+        "MdAPE_pct": 73.0,
+        "bias_pct": 108.7
+      },
+      "by_group": {
+        "OC1": {
+          "n": 34,
+          "mdape": 80.2,
+          "spearman": 0.895
+        },
+        "OC2": {
+          "n": 34,
+          "mdape": 87.9,
+          "spearman": 0.947
+        },
+        "OC4": {
+          "n": 34,
+          "mdape": 75.9,
+          "spearman": 0.931
+        },
+        "OC5": {
+          "n": 34,
+          "mdape": 70.2,
+          "spearman": 0.934
+        },
+        "OC7": {
+          "n": 34,
+          "mdape": 66.7,
+          "spearman": 0.915
+        },
+        "OC8": {
+          "n": 34,
+          "mdape": 59.7,
+          "spearman": 0.924
+        }
+      },
+      "distinct_country_orderings_across_groups": 1
+    },
+    "improved_nominal": {
+      "formula": "usMedian x incomeFactor x costOfLiving/60 (Phase 1 nominal)",
+      "n_cells": 204,
+      "overall": {
+        "MAE_usd": 7419,
+        "MdAPE_pct": 20.7,
+        "bias_pct": 16.0
+      },
+      "by_group": {
+        "OC1": {
+          "n": 34,
+          "mdape": 30.7,
+          "spearman": 0.922
+        },
+        "OC2": {
+          "n": 34,
+          "mdape": 17.8,
+          "spearman": 0.966
+        },
+        "OC4": {
+          "n": 34,
+          "mdape": 16.3,
+          "spearman": 0.961
+        },
+        "OC5": {
+          "n": 34,
+          "mdape": 20.8,
+          "spearman": 0.965
+        },
+        "OC7": {
+          "n": 34,
+          "mdape": 21.4,
+          "spearman": 0.951
+        },
+        "OC8": {
+          "n": 34,
+          "mdape": 20.1,
+          "spearman": 0.958
+        }
+      },
+      "distinct_country_orderings_across_groups": 1
+    }
+  },
+  "identical_ranking_diagnostic": {
+    "distinct_country_orderings_across_9_groups": 1,
+    "note": "1 = every occupational group yields the SAME country ranking (structural flaw P1; Phase 3)."
+  }
+}

@@ -1,0 +1,4 @@
+# Python deps for the data ETL, benchmark builder and validators.
+# stdlib does the rest. Install:  py -m pip install -r scripts/requirements.txt
+certifi>=2024.0.0
+openpyxl>=3.1.0

@@ -1,0 +1,48 @@
+{
+  "_meta": {
+    "description": "US SOC 2018 major group (first 2 digits) -> ISCO-08 major group (1-digit, Eurostat 'OCn'). Used only to align BLS-SOC occupations to the Eurostat SES major-group benchmark. Verified against the official SOC<->ISCO crosswalk published by BLS (https://www.bls.gov/soc/) and the ILO ISCO-08 structure (https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/).",
+    "note": "Major-group level only. A few SOC groups span two ISCO groups; the dominant mapping is chosen and flagged in 'ambiguous'."
+  },
+  "soc_major_to_isco": {
+    "11": "OC1",
+    "13": "OC2",
+    "15": "OC2",
+    "17": "OC2",
+    "19": "OC2",
+    "21": "OC2",
+    "23": "OC2",
+    "25": "OC2",
+    "27": "OC2",
+    "29": "OC2",
+    "31": "OC5",
+    "33": "OC5",
+    "35": "OC5",
+    "37": "OC9",
+    "39": "OC5",
+    "41": "OC5",
+    "43": "OC4",
+    "45": "OC6",
+    "47": "OC7",
+    "49": "OC7",
+    "51": "OC8",
+    "53": "OC8"
+  },
+  "ambiguous": {
+    "13": "SOC 13 (Business/Financial Ops) spans ISCO 2 (Professionals) and 3 (Associate professionals); mapped to OC2 as the dominant level.",
+    "27": "SOC 27 (Arts/Design/Entertainment/Sports/Media) spans ISCO 2 and 3; mapped to OC2.",
+    "33": "SOC 33 (Protective Service) spans ISCO 5 and 0 (Armed forces); mapped to OC5.",
+    "41": "SOC 41 (Sales) spans ISCO 5 and 2 (sales managers excluded here); mapped to OC5.",
+    "51": "SOC 51 (Production) spans ISCO 7 and 8; mapped to OC8."
+  },
+  "isco_labels": {
+    "OC1": "Managers",
+    "OC2": "Professionals",
+    "OC3": "Technicians and associate professionals",
+    "OC4": "Clerical support workers",
+    "OC5": "Service and sales workers",
+    "OC6": "Skilled agricultural, forestry and fishery workers",
+    "OC7": "Craft and related trades workers",
+    "OC8": "Plant and machine operators and assemblers",
+    "OC9": "Elementary occupations"
+  }
+}
