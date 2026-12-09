@@ -14,6 +14,15 @@
     "map": "Salary map",
     "ranking": "Salary only"
   },
+  "regions": {
+    "all": "All regions",
+    "europe": "Europe",
+    "americas": "Americas",
+    "asia": "Asia",
+    "middle-east": "Middle East",
+    "africa": "Africa",
+    "oceania": "Oceania"
+  },
   "controls": {
     "compareBy": "Compare by",
     "occupation": "Occupation",

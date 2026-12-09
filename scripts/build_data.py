@@ -96,6 +96,22 @@ COUNTRIES = [
     ("PK", "PAK", "Pakistan"),
     ("BD", "BGD", "Bangladesh"),
     ("UA", "UKR", "Ukraine"),
+    ("CY", "CYP", "Cyprus"),
+    ("MT", "MLT", "Malta"),
+    ("RS", "SRB", "Serbia"),
+    ("CR", "CRI", "Costa Rica"),
+    ("UY", "URY", "Uruguay"),
+    ("PA", "PAN", "Panama"),
+    ("DO", "DOM", "Dominican Republic"),
+    ("BH", "BHR", "Bahrain"),
+    ("OM", "OMN", "Oman"),
+    ("JO", "JOR", "Jordan"),
+    ("KZ", "KAZ", "Kazakhstan"),
+    ("LK", "LKA", "Sri Lanka"),
+    ("GH", "GHA", "Ghana"),
+    ("TN", "TUN", "Tunisia"),
+    ("ET", "ETH", "Ethiopia"),
+    ("TZ", "TZA", "Tanzania"),
 ]
 
 # ── 50 occupations: id, label, category, US SOC detailed code (2018 SOC) ──────
@@ -193,7 +209,6 @@ OCCUPATIONS = [
     ("barber", "Barber", "Services", "39-5011"),
     ("security-guard", "Security Guard", "Services", "33-9032"),
     # ── Technology (batch 3) ──
-    ("it-support-specialist", "IT Support Specialist", "Technology", "15-1232"),
     ("computer-programmer", "Computer Programmer", "Technology", "15-1251"),
     # ── Healthcare (batch 3) ──
     ("radiologic-technologist", "Radiologic Technologist", "Healthcare", "29-2034"),
@@ -202,33 +217,48 @@ OCCUPATIONS = [
     ("podiatrist", "Podiatrist", "Healthcare", "29-1081"),
     ("medical-assistant", "Medical Assistant", "Healthcare", "31-9092"),
     # ── Engineering (batch 3) ──
-    ("chemical-engineer", "Chemical Engineer", "Engineering", "17-2041"),
     ("biomedical-engineer", "Biomedical Engineer", "Engineering", "17-2031"),
     ("industrial-engineer", "Industrial Engineer", "Engineering", "17-2112"),
     ("petroleum-engineer", "Petroleum Engineer", "Engineering", "17-2171"),
     # ── Science (batch 3) ──
     ("microbiologist", "Microbiologist", "Science", "19-1022"),
-    ("economist", "Economist", "Science", "19-3011"),
     ("astronomer", "Astronomer", "Science", "19-2011"),
     # ── Legal (batch 3) ──
-    ("paralegal", "Paralegal", "Legal", "23-2011"),
     ("judge", "Judge", "Legal", "23-1023"),
     # ── Education (batch 3) ──
     ("kindergarten-teacher", "Kindergarten Teacher", "Education", "25-2012"),
     # ── Business (batch 3) ──
     ("hr-specialist", "HR Specialist", "Business", "13-1071"),
     ("market-research-analyst", "Market Research Analyst", "Business", "13-1161"),
-    ("management-consultant", "Management Consultant", "Business", "13-1111"),
     # ── Creative (batch 3) ──
-    ("photographer", "Photographer", "Creative", "27-4021"),
-    ("journalist", "Journalist", "Creative", "27-3023"),
     ("writer", "Writer & Author", "Creative", "27-3043"),
     # ── Trades (batch 3) ──
-    ("welder", "Welder", "Trades", "51-4121"),
     ("automotive-mechanic", "Automotive Mechanic", "Trades", "49-3023"),
     ("hvac-technician", "HVAC Technician", "Trades", "49-9021"),
-    # ── Transport (batch 3) ──
-    ("truck-driver", "Truck Driver", "Transport", "53-3032"),
+    ("carpenter-2", "Cabinetmaker", "Trades", "51-7011"),
+    ("heavy-equipment-operator", "Heavy Equipment Operator", "Trades", "47-2073"),
+    ("mason", "Mason & Bricklayer", "Trades", "47-2021"),
+    # ── Batch 4: more professions ──
+    ("computer-hardware-engineer", "Computer Hardware Engineer", "Technology", "17-2061"),
+    ("optician", "Optician", "Healthcare", "29-2081"),
+    ("dietitian", "Dietitian", "Healthcare", "29-1031"),
+    ("speech-language-pathologist", "Speech-Language Pathologist", "Healthcare", "29-1127"),
+    ("surgical-technologist", "Surgical Technologist", "Healthcare", "29-2055"),
+    ("home-health-aide", "Home Health Aide", "Healthcare", "31-1121"),
+    ("environmental-engineer", "Environmental Engineer", "Engineering", "17-2081"),
+    ("marine-engineer", "Marine Engineer", "Engineering", "17-2121"),
+    ("sociologist", "Sociologist", "Science", "19-3041"),
+    ("political-scientist", "Political Scientist", "Science", "19-3094"),
+    ("budget-analyst", "Budget Analyst", "Business", "13-2031"),
+    ("logistician", "Logistician", "Business", "13-1081"),
+    ("fashion-designer", "Fashion Designer", "Creative", "27-1022"),
+    ("film-director", "Film & TV Director", "Creative", "27-2012"),
+    ("sound-engineer", "Sound Engineer", "Creative", "27-4014"),
+    ("bus-driver", "Bus Driver", "Transport", "53-3052"),
+    ("bartender", "Bartender", "Hospitality", "35-3011"),
+    ("waiter", "Waiter", "Hospitality", "35-3031"),
+    ("correctional-officer", "Correctional Officer", "Public Service", "33-3012"),
+    ("postal-worker", "Postal Worker", "Public Service", "43-5052"),
 ]
 
 

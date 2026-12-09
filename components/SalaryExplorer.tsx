@@ -13,11 +13,14 @@ import { useI18n } from "./LocaleProvider";
 import {
   METRICS,
   OCCUPATIONS,
+  REGIONS,
   buildPoints,
   buildRanking,
   buildTable,
+  countriesIn,
   keyStats,
   type MetricId,
+  type Region,
 } from "@/lib/data";
 
 type View = "map" | "ranking";
@@ -27,14 +30,25 @@ export default function SalaryExplorer() {
   const [occId, setOccId] = useState("software-engineer");
   const [metricId, setMetricId] = useState<MetricId>("quality-of-life");
   const [view, setView] = useState<View>("map");
+  const [region, setRegion] = useState<Region | null>(null);
 
   const occ = OCCUPATIONS.find((o) => o.id === occId)!;
   const metric = METRICS.find((m) => m.id === metricId)!;
   const metricLabel = t(`metrics.${metric.id}`);
-  const points = useMemo(() => buildPoints(occId, metric), [occId, metric]);
-  const ranking = useMemo(() => buildRanking(occId), [occId]);
-  const table = useMemo(() => buildTable(occId), [occId]);
+  const countries = useMemo(() => countriesIn(region), [region]);
+  const points = useMemo(() => buildPoints(occId, metric, countries), [occId, metric, countries]);
+  const ranking = useMemo(() => buildRanking(occId, countries), [occId, countries]);
+  const table = useMemo(() => buildTable(occId, countries), [occId, countries]);
   const stats = useMemo(() => keyStats(table), [table]);
+
+  const regionChips: { id: Region | null; label: string; count: number }[] = [
+    { id: null, label: t("regions.all"), count: countriesIn(null).length },
+    ...REGIONS.map((r) => ({
+      id: r,
+      label: t(`regions.${r}`),
+      count: countriesIn(r).length,
+    })),
+  ];
 
   const quickPicks = OCCUPATIONS.filter((o) => o.id !== occId).slice(0, 5);
 
@@ -95,6 +109,38 @@ export default function SalaryExplorer() {
           ))}
         </div>
       </header>
+
+      {/* region filter: choose which countries to show */}
+      <div className="mb-4 -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {regionChips.map((c) => {
+          const active = region === c.id;
+          return (
+            <button
+              key={c.id ?? "all"}
+              onClick={() => setRegion(c.id)}
+              className={`relative shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                active
+                  ? "border-accent text-bg"
+                  : "border-border text-text-muted hover:border-accent/50 hover:text-text"
+              }`}
+            >
+              {active && (
+                <motion.span
+                  layoutId="regionpill"
+                  className="absolute inset-0 rounded-full bg-accent"
+                  transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                />
+              )}
+              <span className="relative z-10">
+                {c.label}
+                <span className={`ms-1.5 text-xs ${active ? "text-bg/70" : "text-text-muted/70"}`}>
+                  {c.count}
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
       {view === "map" ? <ScatterChart points={points} metric={metric} /> : <SalaryBars points={ranking} />}
 

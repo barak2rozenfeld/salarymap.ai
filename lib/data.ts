@@ -9,9 +9,59 @@
 // ─────────────────────────────────────────────────────────────
 import dataset from "@/data/dataset.json";
 
+export type Region =
+  | "europe"
+  | "americas"
+  | "asia"
+  | "middle-east"
+  | "africa"
+  | "oceania";
+
+export const REGIONS: Region[] = [
+  "europe",
+  "americas",
+  "asia",
+  "middle-east",
+  "africa",
+  "oceania",
+];
+
+const REGION_BY_CODE: Record<string, Region> = {
+  // Europe
+  CH: "europe", DK: "europe", DE: "europe", NL: "europe", GB: "europe",
+  SE: "europe", FI: "europe", IE: "europe", ES: "europe", PT: "europe",
+  FR: "europe", IT: "europe", NO: "europe", AT: "europe", BE: "europe",
+  LU: "europe", PL: "europe", CZ: "europe", GR: "europe", IS: "europe",
+  EE: "europe", LT: "europe", LV: "europe", SI: "europe", SK: "europe",
+  HU: "europe", RO: "europe", BG: "europe", HR: "europe", CY: "europe",
+  MT: "europe", RS: "europe", UA: "europe",
+  // Americas
+  US: "americas", CA: "americas", BR: "americas", MX: "americas",
+  AR: "americas", CL: "americas", CO: "americas", PE: "americas",
+  CR: "americas", UY: "americas", PA: "americas", DO: "americas",
+  // Asia
+  SG: "asia", JP: "asia", KR: "asia", IN: "asia", CN: "asia", ID: "asia",
+  TH: "asia", VN: "asia", PH: "asia", HK: "asia", MY: "asia", KZ: "asia",
+  LK: "asia", BD: "asia", PK: "asia",
+  // Middle East
+  IL: "middle-east", AE: "middle-east", SA: "middle-east", QA: "middle-east",
+  KW: "middle-east", BH: "middle-east", OM: "middle-east", JO: "middle-east",
+  TR: "middle-east",
+  // Africa
+  ZA: "africa", EG: "africa", MA: "africa", KE: "africa", NG: "africa",
+  GH: "africa", TN: "africa", ET: "africa", TZ: "africa",
+  // Oceania
+  AU: "oceania", NZ: "oceania",
+};
+
+export function regionOf(code: string): Region | undefined {
+  return REGION_BY_CODE[code.toUpperCase()];
+}
+
 export type Country = {
   code: string; // ISO-3166 alpha-2 (lowercased → flag)
   name: string;
+  region?: Region;
   /** 0–100, higher = better quality of life (UNDP HDI × 100) */
   qualityOfLife: number;
   /** 0–100 relative price level (World Bank; US baseline = 60) */
@@ -46,10 +96,16 @@ export const COUNTRIES: Country[] = (dataset.countries as RawCountry[])
   .map((c) => ({
     code: c.code,
     name: c.name,
+    region: regionOf(c.code),
     qualityOfLife: c.qualityOfLife as number,
     costOfLiving: c.costOfLiving as number,
     incomeFactor: c.incomeFactor as number,
   }));
+
+/** Countries in a region, or all of them when region is null. */
+export function countriesIn(region: Region | null): Country[] {
+  return region ? COUNTRIES.filter((c) => c.region === region) : COUNTRIES;
+}
 
 export const OCCUPATIONS: Occupation[] = (dataset.occupations as RawOccupation[])
   .filter((o) => o.usMedianUsd != null)
@@ -158,21 +214,30 @@ export type Point = {
   x: number; // 0–100 metric value
 };
 
-export function buildPoints(occupationId: string, metric: Metric): Point[] {
-  return COUNTRIES.map((c) => {
+export function buildPoints(
+  occupationId: string,
+  metric: Metric,
+  countries: Country[] = COUNTRIES,
+): Point[] {
+  return countries.map((c) => {
     const salary = salaryFor(occupationId, c);
     return { code: c.code, name: c.name, salary, x: metric.value(c, salary) };
   });
 }
 
 /** Points sorted by salary, high → low (for the "salary only" ranking view). */
-export function buildRanking(occupationId: string): Point[] {
-  return COUNTRIES.map((c) => ({
-    code: c.code,
-    name: c.name,
-    salary: salaryFor(occupationId, c),
-    x: 0,
-  })).sort((a, b) => b.salary - a.salary);
+export function buildRanking(
+  occupationId: string,
+  countries: Country[] = COUNTRIES,
+): Point[] {
+  return countries
+    .map((c) => ({
+      code: c.code,
+      name: c.name,
+      salary: salaryFor(occupationId, c),
+      x: 0,
+    }))
+    .sort((a, b) => b.salary - a.salary);
 }
 
 // ── Full per-country breakdown (data table + key stats) ───────
@@ -191,8 +256,11 @@ function adjustFor(gross: number, costOfLiving: number): number {
   return Math.round((gross * (60 / costOfLiving)) / 1000) * 1000;
 }
 
-export function buildTable(occupationId: string): TableRow[] {
-  return COUNTRIES.map((c) => {
+export function buildTable(
+  occupationId: string,
+  countries: Country[] = COUNTRIES,
+): TableRow[] {
+  return countries.map((c) => {
     const gross = salaryFor(occupationId, c);
     return {
       code: c.code,

@@ -14,6 +14,15 @@
     "map": "מפת שכר",
     "ranking": "שכר בלבד"
   },
+  "regions": {
+    "all": "כל האזורים",
+    "europe": "אירופה",
+    "americas": "אמריקה",
+    "asia": "אסיה",
+    "middle-east": "המזרח התיכון",
+    "africa": "אפריקה",
+    "oceania": "אוקיאניה"
+  },
   "controls": {
     "compareBy": "השוואה לפי",
     "occupation": "מקצוע",
