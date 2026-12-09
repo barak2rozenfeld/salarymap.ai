@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { scaleLinear } from "d3-scale";
 import { AnimatePresence, motion } from "framer-motion";
 import { flagUrl, formatUsd, type Metric, type Point } from "@/lib/data";
+import { useI18n } from "./LocaleProvider";
 
 type Placed = Point & {
   px: number;
@@ -98,6 +99,7 @@ export default function ScatterChart({
   metric: Metric;
   youCode?: string | null;
 }) {
+  const { t } = useI18n();
   const wrapRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 640, h: 480 });
   const [hover, setHover] = useState<string | null>(null);
@@ -255,7 +257,7 @@ export default function ScatterChart({
         {/* "best" badge in the winning quadrant */}
         <text x={goodRight ? m.left + iw - 8 : m.left + 8} y={m.top + 16} textAnchor={goodRight ? "end" : "start"} fontSize={10} fontWeight={700}
           fill="#34e3b0" opacity={0.55} letterSpacing={1}>
-          {metric.goodQuadrant}
+          {t(`quadrant.${metric.id}`)}
         </text>
 
         {/* dashed cross lines */}
@@ -397,7 +399,7 @@ export default function ScatterChart({
       </svg>
 
       <div className="pointer-events-none absolute bottom-[-8px] left-0 right-0 text-center text-xs font-semibold tracking-[0.18em] text-text-muted">
-        {metric.axisLabel}
+        {t(`axis.${metric.id}`)}
       </div>
 
       <AnimatePresence>
@@ -419,11 +421,11 @@ export default function ScatterChart({
               <span className="text-sm font-semibold text-text">{hovered.name}</span>
             </div>
             <div className="mt-2 flex items-center justify-between text-sm">
-              <span className="text-text-muted">Salary</span>
+              <span className="text-text-muted">{t("chart.salary")}</span>
               <span className="tabular font-bold text-accent">{formatUsd(hovered.salary)}</span>
             </div>
             <div className="mt-1 flex items-center justify-between text-xs">
-              <span className="text-text-muted">{metric.label}</span>
+              <span className="text-text-muted">{t(`metrics.${metric.id}`)}</span>
               <span className="tabular font-medium text-text">{Math.round(hovered.x)}/100</span>
             </div>
           </motion.div>

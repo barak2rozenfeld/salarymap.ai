@@ -44,6 +44,16 @@
     "selectedOf": "{n} of {total} selected",
     "empty": "No countries selected. Add at least one to see the chart."
   },
+  "axis": {
+    "quality-of-life": "QUALITY OF LIFE →",
+    "cost-of-living": "← AFFORDABLE        COST OF LIVING →",
+    "take-home": "REAL SPENDING POWER →"
+  },
+  "quadrant": {
+    "quality-of-life": "HIGH PAY · GREAT LIFE",
+    "cost-of-living": "HIGH PAY · AFFORDABLE",
+    "take-home": "HIGH PAY · STRONG VALUE"
+  },
   "metrics": {
     "quality-of-life": "Quality of life",
     "cost-of-living": "Cost of living",

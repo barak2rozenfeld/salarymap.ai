@@ -44,6 +44,16 @@
     "selectedOf": "{n} sur {total} sélectionnés",
     "empty": "Aucun pays sélectionné. Ajoutez-en au moins un pour voir le graphique."
   },
+  "axis": {
+    "quality-of-life": "QUALITÉ DE VIE →",
+    "cost-of-living": "← ABORDABLE        COÛT DE LA VIE →",
+    "take-home": "POUVOIR D'ACHAT RÉEL →"
+  },
+  "quadrant": {
+    "quality-of-life": "SALAIRE ÉLEVÉ · BELLE VIE",
+    "cost-of-living": "SALAIRE ÉLEVÉ · ABORDABLE",
+    "take-home": "SALAIRE ÉLEVÉ · FORTE VALEUR"
+  },
   "metrics": {
     "quality-of-life": "Qualité de vie",
     "cost-of-living": "Coût de la vie",

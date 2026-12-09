@@ -44,7 +44,7 @@ const REGION_CODES: Record<Region, string[]> = REGIONS.reduce(
 const STORAGE_KEY = "salarymap.countries";
 
 export default function SalaryExplorer() {
-  const { t, locale } = useI18n();
+  const { t, locale, country, occupation } = useI18n();
   const [occId, setOccId] = useState("software-engineer");
   const [metricId, setMetricId] = useState<MetricId>("quality-of-life");
   const [view, setView] = useState<View>("map");
@@ -93,10 +93,23 @@ export default function SalaryExplorer() {
   // Only English injects an "a"/"an" article; other locales phrase the title
   // themselves (avoids gendered-article issues in de/es/fr/pt and RTL he/ar).
   const article = locale === "en" ? indefiniteArticle(occ.label) : "";
+  // Localized occupation label + a mid-sentence form for the hero.
+  const occLabel = occupation(occ.id, occ.label);
+  const heroLabel = locale === "en" ? lowerLabel(occ.label) : occLabel;
   const countries = useMemo(() => COUNTRIES.filter((c) => selected.has(c.code)), [selected]);
-  const points = useMemo(() => buildPoints(occId, metric, countries), [occId, metric, countries]);
-  const ranking = useMemo(() => buildRanking(occId, countries), [occId, countries]);
-  const table = useMemo(() => buildTable(occId, countries), [occId, countries]);
+  // Localize country names once here so every child (chart, table, stats) inherits them.
+  const points = useMemo(
+    () => buildPoints(occId, metric, countries).map((p) => ({ ...p, name: country(p.code, p.name) })),
+    [occId, metric, countries, country],
+  );
+  const ranking = useMemo(
+    () => buildRanking(occId, countries).map((p) => ({ ...p, name: country(p.code, p.name) })),
+    [occId, countries, country],
+  );
+  const table = useMemo(
+    () => buildTable(occId, countries).map((r) => ({ ...r, name: country(r.code, r.name) })),
+    [occId, countries, country],
+  );
   const stats = useMemo(() => keyStats(table), [table]);
 
   // Each region chip is a multi-select toggle: "on" (all in), "partial", or off.
@@ -134,7 +147,7 @@ export default function SalaryExplorer() {
                 </span>
                 <motion.span key={occId} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25 }} className="gradient-text">
-                  {lowerLabel(occ.label)}
+                  {heroLabel}
                 </motion.span>
                 <span className="text-text">{t("hero.titleAfter")}</span>
               </>
@@ -142,7 +155,7 @@ export default function SalaryExplorer() {
               <>
                 <motion.span key={occId} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25 }} className="gradient-text">
-                  {occ.label}
+                  {occLabel}
                 </motion.span>
                 <span className="text-text">{t("hero.rankingAfter")}</span>
               </>
@@ -237,7 +250,7 @@ export default function SalaryExplorer() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={flagUrl(youCountry.code)} alt="" width={20} height={14} className="flag-chip h-3.5 w-5" />
           <span className="font-medium">
-            {t("you.label")}: {youCountry.name}
+            {t("you.label")}: {country(youCountry.code, youCountry.name)}
           </span>
           {youSalary != null && (
             <span className="text-text-muted">· {formatUsd(youSalary)}</span>
@@ -264,7 +277,7 @@ export default function SalaryExplorer() {
 
       {countries.length > 0 && <StatCards stats={stats} />}
 
-      <InsightSummary occupation={occ.label} points={points} metricLabel={metricLabel} higherIsBetter={metric.higherIsBetter} article={article ? article[0].toUpperCase() + article.slice(1) : ""} />
+      <InsightSummary occupation={occLabel} points={points} metricLabel={metricLabel} higherIsBetter={metric.higherIsBetter} article={article ? article[0].toUpperCase() + article.slice(1) : ""} />
 
       {/* controls */}
       <div className={`mt-7 grid grid-cols-1 gap-3 ${view === "map" ? "sm:grid-cols-2" : ""}`}>
@@ -281,7 +294,7 @@ export default function SalaryExplorer() {
           value={occId}
           options={OCCUPATIONS.map((o) => ({
             id: o.id,
-            label: o.label,
+            label: occupation(o.id, o.label),
             group: t(`categories.${o.category}`),
           }))}
           onChange={setOccId}
@@ -302,7 +315,7 @@ export default function SalaryExplorer() {
               onClick={() => setOccId(o.id)}
               className="rounded-full border border-border bg-surface px-4 py-2 text-sm text-text transition-colors hover:border-accent/60 hover:text-accent"
             >
-              {o.label}
+              {occupation(o.id, o.label)}
             </button>
           ))}
         </div>

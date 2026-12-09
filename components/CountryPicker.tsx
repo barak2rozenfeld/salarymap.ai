@@ -21,7 +21,7 @@ export default function CountryPicker({
   selected: Set<string>;
   onChange: (next: Set<string>) => void;
 }) {
-  const { t } = useI18n();
+  const { t, country } = useI18n();
   const [query, setQuery] = useState("");
 
   // Close on Escape + lock body scroll while open.
@@ -42,11 +42,11 @@ export default function CountryPicker({
     () =>
       BY_REGION.map((g) => ({
         ...g,
-        items: COUNTRIES.filter(
-          (c) => c.region === g.region && (!q || c.name.toLowerCase().includes(q)),
-        ),
+        items: COUNTRIES.filter((c) => c.region === g.region)
+          .map((c) => ({ code: c.code, label: country(c.code, c.name) }))
+          .filter((c) => !q || c.label.toLowerCase().includes(q)),
       })).filter((g) => g.items.length > 0),
-    [q],
+    [q, country],
   );
 
   const toggle = (code: string) => {
@@ -170,7 +170,7 @@ export default function CountryPicker({
                           >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={flagUrl(c.code)} alt="" width={20} height={14} className="flag-chip h-3.5 w-5 shrink-0" />
-                            <span className="min-w-0 flex-1 truncate">{c.name}</span>
+                            <span className="min-w-0 flex-1 truncate">{c.label}</span>
                             <span
                               className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border ${
                                 isOn ? "border-accent bg-accent text-bg" : "border-border"

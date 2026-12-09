@@ -44,6 +44,16 @@
     "selectedOf": "{n} von {total} ausgewählt",
     "empty": "Keine Länder ausgewählt. Füge mindestens eines hinzu, um das Diagramm zu sehen."
   },
+  "axis": {
+    "quality-of-life": "LEBENSQUALITÄT →",
+    "cost-of-living": "← GÜNSTIG        LEBENSHALTUNGSKOSTEN →",
+    "take-home": "REALE KAUFKRAFT →"
+  },
+  "quadrant": {
+    "quality-of-life": "HOHES GEHALT · TOP-LEBEN",
+    "cost-of-living": "HOHES GEHALT · GÜNSTIG",
+    "take-home": "HOHES GEHALT · STARKER WERT"
+  },
   "metrics": {
     "quality-of-life": "Lebensqualität",
     "cost-of-living": "Lebenshaltungskosten",

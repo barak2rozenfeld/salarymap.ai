@@ -44,6 +44,16 @@
     "selectedOf": "{n} de {total} seleccionados",
     "empty": "No hay países seleccionados. Añade al menos uno para ver el gráfico."
   },
+  "axis": {
+    "quality-of-life": "CALIDAD DE VIDA →",
+    "cost-of-living": "← ASEQUIBLE        COSTE DE VIDA →",
+    "take-home": "PODER ADQUISITIVO REAL →"
+  },
+  "quadrant": {
+    "quality-of-life": "SALARIO ALTO · GRAN VIDA",
+    "cost-of-living": "SALARIO ALTO · ASEQUIBLE",
+    "take-home": "SALARIO ALTO · GRAN VALOR"
+  },
   "metrics": {
     "quality-of-life": "Calidad de vida",
     "cost-of-living": "Costo de vida",

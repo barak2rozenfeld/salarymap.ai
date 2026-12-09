@@ -44,6 +44,16 @@
     "selectedOf": "{n} מתוך {total} נבחרו",
     "empty": "לא נבחרו מדינות. הוסיפו לפחות אחת כדי לראות את הגרף."
   },
+  "axis": {
+    "quality-of-life": "איכות חיים →",
+    "cost-of-living": "← זול        יוקר מחיה →",
+    "take-home": "כוח קנייה אמיתי →"
+  },
+  "quadrant": {
+    "quality-of-life": "שכר גבוה · חיים מעולים",
+    "cost-of-living": "שכר גבוה · משתלם",
+    "take-home": "שכר גבוה · ערך חזק"
+  },
   "metrics": {
     "quality-of-life": "איכות חיים",
     "cost-of-living": "יוקר מחיה",
