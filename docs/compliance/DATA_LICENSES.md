@@ -34,6 +34,16 @@ conditions` and attributed.
 - Condition: **must not state or imply BLS/government endorsement.** Citation
   requested. Attribution: "Source: U.S. Bureau of Labor Statistics, OEWS."
 
+### ILOSTAT — median monthly earnings by occupation (PENDING, branch `feat/ilo-anchored-model`)
+- Dataflow `DF_EAR_EMTM_SEX_OCU_CUR_NB` (ISCO-08 major groups, US$), fetched by
+  `scripts/build_ilo.py` → `data/ilo_earnings.json`.
+- License: **CC BY 4.0** (ILO open access policy for data published from 3 May
+  2023, https://www.ilo.org/rights-and-permissions). *Agent-verified: yes.*
+- Use: derived ratio only (group pay ÷ all-occupation pay, relative to the US)
+  that tilts the GNI-based estimate per occupation group. No ILOSTAT value is
+  published directly. Attribution + "modified" notice in the Sources block.
+- Condition: must not imply ILO endorsement; ILO name/logo not used as branding.
+
 ## Runtime third-party content
 ### Country flags — flag-icons (MIT), self-hosted
 - Flag SVGs are vendored into `public/flags/` from the **flag-icons** package
@@ -58,6 +68,6 @@ Glassdoor, Levels.fyi, PayScale, Numbeo, LinkedIn — proprietary; ToS prohibit
 scraping/commercial reuse. Recorded in `data/source_registry.json` → `prohibited`.
 
 ## Planned/candidate sources (NOT integrated — licenses UNVERIFIED)
-OECD, ILOSTAT, UK ONS (Nomis/OGL v3), Statistics Canada, Singapore MOM
+OECD, UK ONS (Nomis/OGL v3), Statistics Canada, Singapore MOM
 (data.gov.sg), Israel CBS. Each must be license-verified and added to the registry
 as `approved` before any production use.

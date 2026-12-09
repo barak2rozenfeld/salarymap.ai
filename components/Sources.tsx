@@ -8,8 +8,14 @@ const LINKS: Record<string, string> = {
   worldbank: "https://data.worldbank.org/",
   undp: "https://hdr.undp.org/",
   bls: "https://www.bls.gov/oes/",
+  ilostat: "https://ilostat.ilo.org/",
 };
-const ORDER = ["worldbank", "undp", "bls"];
+const ORDER = ["worldbank", "undp", "bls", "ilostat"];
+const LICENSE_LINKS: Record<string, string> = {
+  worldbank: "https://creativecommons.org/licenses/by/4.0/",
+  undp: "https://creativecommons.org/licenses/by/3.0/igo/",
+  ilostat: "https://creativecommons.org/licenses/by/4.0/",
+};
 
 export default function Sources() {
   const { t, locale } = useI18n();
@@ -35,7 +41,14 @@ export default function Sources() {
             </a>
             <div className="mt-0.5 text-xs text-text-muted">
               {t(`sources.items.${id}.use`)} ·{" "}
-              <span className="text-text-muted/80">{t(`sources.items.${id}.license`)}</span>
+              {LICENSE_LINKS[id] ? (
+                <a href={LICENSE_LINKS[id]} target="_blank" rel="noopener noreferrer license"
+                  className="text-text-muted/80 underline decoration-dotted underline-offset-2 hover:text-accent">
+                  {t(`sources.items.${id}.license`)}
+                </a>
+              ) : (
+                <span className="text-text-muted/80">{t(`sources.items.${id}.license`)}</span>
+              )}
             </div>
           </li>
         ))}

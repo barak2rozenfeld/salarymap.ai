@@ -116,7 +116,7 @@
   "sources": {
     "heading": "Sources et méthodologie",
     "intro": "Chaque chiffre repose sur des données publiques sous licence commerciale. Les salaires sont modélisés en brut annuel en US$ et peuvent être affichés dans d'autres devises ou par mois/semaine, convertis aux taux de change officiels moyens de la Banque mondiale. Le coût de la vie et la qualité de vie sont présentés sous forme d'indices de 0 à 100.",
-    "method": "Méthode : salaire = salaire médian américain pour le poste (BLS OEWS) ajusté au niveau de revenu national (Banque mondiale, RNB par habitant, PPA). Coût de la vie = niveau de prix relatif de la Banque mondiale ; qualité de vie = IDH du PNUD. Les chiffres par pays et par métier sont des estimations, non mesurées individuellement.",
+    "method": "Méthode : salaire = salaire médian américain pour le poste (BLS OEWS) ajusté au niveau de revenu national (Banque mondiale, RNB par habitant, PPA). Coût de la vie = niveau de prix relatif de la Banque mondiale ; qualité de vie = IDH du PNUD. Les chiffres par pays et par métier sont des estimations, non mesurées individuellement. Les écarts de salaire entre groupes de professions au sein de chaque pays sont ajustés avec les gains médians par profession d'ILOSTAT (CITP-08). Ni préparé, ni révisé, ni approuvé par l'OIT.",
     "updated": "Données générées le {date}",
     "items": {
       "worldbank": {
@@ -133,11 +133,16 @@
         "name": "Bureau américain des statistiques du travail (OEWS)",
         "use": "Salaires médians par profession aux États-Unis",
         "license": "Domaine public"
+      },
+      "ilostat": {
+        "name": "ILOSTAT (International Labour Organization)",
+        "use": "Structure des salaires par profession (modifié : rapports de salaires par pays calculés par SalaryCompare.ai)",
+        "license": "CC BY 4.0"
       }
     }
   },
   "footer": {
-    "note": "Estimé à partir de données publiques : Banque mondiale, PNUD (IDH) et US BLS (OEWS)",
+    "note": "Estimé à partir de données publiques : Banque mondiale, PNUD (IDH), US BLS (OEWS) et ILOSTAT",
     "updated": "Mis à jour le {date}"
   },
   "seo": {

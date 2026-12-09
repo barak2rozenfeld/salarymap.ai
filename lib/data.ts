@@ -1,13 +1,16 @@
 // ─────────────────────────────────────────────────────────────
 // REAL data, built by scripts/build_data.py → data/dataset.json.
 // Sources: World Bank (GNI per-capita PPP, price levels), UNDP HDI,
-// US BLS OEWS (occupation medians). See meta in dataset.json.
+// US BLS OEWS (occupation medians), ILOSTAT (occupational pay structure,
+// data/ilo_earnings.json via scripts/build_ilo.py). See meta in dataset.json.
 //
 // Model: salary(occupation, country) = occupation.usMedianUsd * country.incomeFactor
+//        * ILOSTAT occupation-group tilt
 // (per-country-per-occupation figures are ESTIMATES — see meta.methodology).
 // Rebuild: `py scripts/build_data.py`.
 // ─────────────────────────────────────────────────────────────
 import dataset from "@/data/dataset.json";
+import ilo from "@/data/ilo_earnings.json";
 
 export type Region =
   | "europe"
@@ -182,8 +185,26 @@ const OCC_BY_ID: Map<string, Occupation> = new Map(OCCUPATIONS.map((o) => [o.id,
  * computed ONCE (no second cost-of-living division — this removes the previous
  * double-counting). GNI-derived figures remain a low-confidence fallback (Tier 4).
  */
+type IloCountry = { year: number; source: string; total: number; groups: Record<string, number> };
+const ILO_BY_COUNTRY = ilo.byCountry as Record<string, IloCountry>;
+const ILO_GROUP = ilo.occupationGroup as Record<string, string>;
+
+/**
+ * Occupational pay-structure tilt from ILOSTAT: how the occupation's ISCO-08
+ * major group is paid relative to all occupations in this country, versus the
+ * same relation in the US. 1 when the country or group has no ILOSTAT data.
+ * Only the structure is used — ILOSTAT levels mix net/gross and part-time
+ * definitions across national surveys, so the country level stays GNI-based.
+ */
+function occupationTilt(occ: Occupation, c: Country): number {
+  const e = ILO_BY_COUNTRY[c.code];
+  const g = e?.groups[ILO_GROUP[occ.id]];
+  return e && g ? g / e.total : 1;
+}
+
 export function pppSalaryRaw(occ: Occupation, c: Country): number {
-  return occ.usMedianUsd * c.incomeFactor; // international $, US price base (purchasing power)
+  // international $, US price base (purchasing power)
+  return occ.usMedianUsd * c.incomeFactor * occupationTilt(occ, c);
 }
 export function nominalSalaryRaw(occ: Occupation, c: Country): number {
   return pppSalaryRaw(occ, c) * (c.costOfLiving / 60); // market USD at the local price level

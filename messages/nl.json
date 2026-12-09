@@ -116,7 +116,7 @@
   "sources": {
     "heading": "Bronnen en methodologie",
     "intro": "Elk cijfer is gebaseerd op openbare, commercieel gelicentieerde data. Salarissen worden gemodelleerd als bruto jaarbedragen in US$ en kunnen in andere valuta of per maand/week worden getoond, omgerekend tegen de officiële gemiddelde wisselkoersen van de Wereldbank. Kosten van levensonderhoud en levenskwaliteit worden getoond als indexen van 0 tot 100.",
-    "method": "Methode: salaris = Amerikaans mediaanloon voor het beroep (BLS OEWS) geschaald naar het nationale inkomensniveau van elk land (BNI per hoofd, KKP, Wereldbank). Kosten van levensonderhoud = relatief prijsniveau (Wereldbank); levenskwaliteit = HDI van UNDP. Cijfers per land en beroep zijn schattingen, geen individuele metingen.",
+    "method": "Methode: salaris = Amerikaans mediaanloon voor het beroep (BLS OEWS) geschaald naar het nationale inkomensniveau van elk land (BNI per hoofd, KKP, Wereldbank). Kosten van levensonderhoud = relatief prijsniveau (Wereldbank); levenskwaliteit = HDI van UNDP. Cijfers per land en beroep zijn schattingen, geen individuele metingen. Loonverschillen tussen beroepsgroepen binnen elk land worden bijgesteld met de mediane verdiensten per beroep van ILOSTAT (ISCO-08). Niet opgesteld, beoordeeld of onderschreven door de IAO.",
     "updated": "Data laatst opgebouwd op {date}",
     "items": {
       "worldbank": {
@@ -133,11 +133,16 @@
         "name": "U.S. Bureau of Labor Statistics (OEWS)",
         "use": "Amerikaanse mediaanlonen per beroep",
         "license": "Publiek domein"
+      },
+      "ilostat": {
+        "name": "ILOSTAT (International Labour Organization)",
+        "use": "Loonstructuur per beroep (bewerkt: loonverhoudingen binnen elk land berekend door SalaryCompare.ai)",
+        "license": "CC BY 4.0"
       }
     }
   },
   "footer": {
-    "note": "Geschat op basis van openbare data: Wereldbank, UNDP (HDI) en US BLS (OEWS)",
+    "note": "Geschat op basis van openbare data: Wereldbank, UNDP (HDI), US BLS (OEWS) en ILOSTAT",
     "updated": "Bijgewerkt op {date}"
   },
   "seo": {

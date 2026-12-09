@@ -121,7 +121,7 @@
   "sources": {
     "heading": "Sources & methodology",
     "intro": "Every figure is built from public, commercially licensed data. Salaries are modelled as gross annual US$ and can be shown in other currencies or per month/week, converted at World Bank official average exchange rates. Cost of living and quality of life are shown as indices from 0 to 100.",
-    "method": "Method: salary = US median wage for the role (BLS OEWS) scaled by each country's national income level (World Bank GNI per capita, PPP). Cost of living = World Bank relative price level; quality of life = UNDP HDI. Per-country-per-role figures are estimates, not individually measured.",
+    "method": "Method: salary = US median wage for the role (BLS OEWS) scaled by each country's national income level (World Bank GNI per capita, PPP). Cost of living = World Bank relative price level; quality of life = UNDP HDI. Per-country-per-role figures are estimates, not individually measured. Pay differences between occupation groups within each country are adjusted with ILOSTAT median earnings by occupation (ISCO-08). Not prepared, reviewed or endorsed by the ILO.",
     "updated": "Data last built {date}",
     "items": {
       "worldbank": {
@@ -138,11 +138,16 @@
         "name": "U.S. Bureau of Labor Statistics (OEWS)",
         "use": "US occupational median wages",
         "license": "Public domain"
+      },
+      "ilostat": {
+        "name": "ILOSTAT (International Labour Organization)",
+        "use": "Occupational pay structure (modified: within-country pay ratios computed by SalaryCompare.ai)",
+        "license": "CC BY 4.0"
       }
     }
   },
   "footer": {
-    "note": "Estimated from public data: World Bank, UNDP (HDI) and US BLS (OEWS)",
+    "note": "Estimated from public data: World Bank, UNDP (HDI), US BLS (OEWS) and ILOSTAT",
     "updated": "Updated {date}"
   },
   "seo": {

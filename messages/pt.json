@@ -116,7 +116,7 @@
   "sources": {
     "heading": "Fontes e metodologia",
     "intro": "Cada número se baseia em dados públicos com licença comercial. Os salários são modelados como brutos anuais em US$ e podem ser exibidos em outras moedas ou por mês/semana, convertidos pelas taxas de câmbio oficiais médias do Banco Mundial. Custo de vida e qualidade de vida são mostrados como índices de 0 a 100.",
-    "method": "Método: salário = salário mediano dos EUA para a função (BLS OEWS) ajustado pelo nível de renda nacional (Banco Mundial, RNB per capita, PPC). Custo de vida = nível de preços relativo do Banco Mundial; qualidade de vida = IDH do PNUD. Os valores por país e profissão são estimativas, não medidos individualmente.",
+    "method": "Método: salário = salário mediano dos EUA para a função (BLS OEWS) ajustado pelo nível de renda nacional (Banco Mundial, RNB per capita, PPC). Custo de vida = nível de preços relativo do Banco Mundial; qualidade de vida = IDH do PNUD. Os valores por país e profissão são estimativas, não medidos individualmente. As diferenças salariais entre grupos ocupacionais dentro de cada país são ajustadas com os rendimentos medianos por ocupação do ILOSTAT (CIUO-08). Não elaborado, revisto nem endossado pela OIT.",
     "updated": "Dados gerados pela última vez em {date}",
     "items": {
       "worldbank": {
@@ -133,11 +133,16 @@
         "name": "Agência de Estatísticas do Trabalho dos EUA (OEWS)",
         "use": "Salários medianos por ocupação nos EUA",
         "license": "Domínio público"
+      },
+      "ilostat": {
+        "name": "ILOSTAT (International Labour Organization)",
+        "use": "Estrutura salarial por ocupação (modificado: razões salariais dentro de cada país calculadas pela SalaryCompare.ai)",
+        "license": "CC BY 4.0"
       }
     }
   },
   "footer": {
-    "note": "Estimado a partir de dados públicos: Banco Mundial, PNUD (IDH) e US BLS (OEWS)",
+    "note": "Estimado a partir de dados públicos: Banco Mundial, PNUD (IDH), US BLS (OEWS) e ILOSTAT",
     "updated": "Atualizado em {date}"
   },
   "seo": {

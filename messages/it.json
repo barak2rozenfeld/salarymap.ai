@@ -116,7 +116,7 @@
   "sources": {
     "heading": "Fonti e metodologia",
     "intro": "Ogni dato si basa su dati pubblici con licenza commerciale. Gli stipendi sono modellati come lordo annuo in US$ e possono essere mostrati in altre valute o al mese/settimana, convertiti ai tassi di cambio ufficiali medi della Banca Mondiale. Costo della vita e qualità della vita sono indici da 0 a 100.",
-    "method": "Metodo: stipendio = salario mediano USA per la professione (BLS OEWS) scalato in base al livello di reddito nazionale di ciascun paese (RNL pro capite, PPA, Banca Mondiale). Costo della vita = livello dei prezzi relativo (Banca Mondiale); qualità della vita = ISU dell'UNDP. Le cifre per paese e professione sono stime, non misurazioni individuali.",
+    "method": "Metodo: stipendio = salario mediano USA per la professione (BLS OEWS) scalato in base al livello di reddito nazionale di ciascun paese (RNL pro capite, PPA, Banca Mondiale). Costo della vita = livello dei prezzi relativo (Banca Mondiale); qualità della vita = ISU dell'UNDP. Le cifre per paese e professione sono stime, non misurazioni individuali. Le differenze retributive tra gruppi professionali all'interno di ogni paese sono corrette con i redditi mediani per professione di ILOSTAT (ISCO-08). Non preparato, rivisto né approvato dall'OIL.",
     "updated": "Dati aggiornati al {date}",
     "items": {
       "worldbank": {
@@ -133,11 +133,16 @@
         "name": "U.S. Bureau of Labor Statistics (OEWS)",
         "use": "Salari mediani per professione USA",
         "license": "Pubblico dominio"
+      },
+      "ilostat": {
+        "name": "ILOSTAT (International Labour Organization)",
+        "use": "Struttura retributiva per professione (modificato: rapporti retributivi interni a ogni paese calcolati da SalaryCompare.ai)",
+        "license": "CC BY 4.0"
       }
     }
   },
   "footer": {
-    "note": "Stimato da dati pubblici: Banca Mondiale, UNDP (ISU) e US BLS (OEWS)",
+    "note": "Stimato da dati pubblici: Banca Mondiale, UNDP (ISU), US BLS (OEWS) e ILOSTAT",
     "updated": "Aggiornato il {date}"
   },
   "seo": {

@@ -116,7 +116,7 @@
   "sources": {
     "heading": "Fuentes y metodología",
     "intro": "Cada cifra se basa en datos públicos con licencia comercial. Los salarios se modelan como brutos anuales en US$ y pueden mostrarse en otras monedas o por mes/semana, convertidos con los tipos de cambio oficiales promedio del Banco Mundial. El costo de vida y la calidad de vida se muestran como índices de 0 a 100.",
-    "method": "Método: salario = salario medio de EE. UU. para el puesto (BLS OEWS) escalado por el nivel de ingreso nacional (Banco Mundial, INB per cápita, PPA). Costo de vida = nivel de precios relativo del Banco Mundial; calidad de vida = IDH del PNUD. Las cifras por país y profesión son estimaciones, no medidas individualmente.",
+    "method": "Método: salario = salario medio de EE. UU. para el puesto (BLS OEWS) escalado por el nivel de ingreso nacional (Banco Mundial, INB per cápita, PPA). Costo de vida = nivel de precios relativo del Banco Mundial; calidad de vida = IDH del PNUD. Las cifras por país y profesión son estimaciones, no medidas individualmente. Las diferencias salariales entre grupos ocupacionales dentro de cada país se ajustan con los ingresos medianos por ocupación de ILOSTAT (CIUO-08). No elaborado, revisado ni respaldado por la OIT.",
     "updated": "Datos generados por última vez el {date}",
     "items": {
       "worldbank": {
@@ -133,11 +133,16 @@
         "name": "Oficina de Estadísticas Laborales de EE. UU. (OEWS)",
         "use": "Salarios medianos por ocupación en EE. UU.",
         "license": "Dominio público"
+      },
+      "ilostat": {
+        "name": "ILOSTAT (International Labour Organization)",
+        "use": "Estructura salarial por ocupación (modificado: ratios salariales dentro de cada país calculados por SalaryCompare.ai)",
+        "license": "CC BY 4.0"
       }
     }
   },
   "footer": {
-    "note": "Estimado a partir de datos públicos: Banco Mundial, PNUD (IDH) y US BLS (OEWS)",
+    "note": "Estimado a partir de datos públicos: Banco Mundial, PNUD (IDH), US BLS (OEWS) e ILOSTAT",
     "updated": "Actualizado el {date}"
   },
   "seo": {

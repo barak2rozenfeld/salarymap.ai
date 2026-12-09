@@ -95,7 +95,7 @@ def main():
 
     out = {
         "_meta": {
-            "purpose": "Official pay relativities to the US per ISCO-08 major group; anchors country salary estimates.",
+            "purpose": "Derived pay relativities to the US per ISCO-08 major group; the site uses only the within-country group/total structure.",
             "source": "ILOSTAT, International Labour Organization — median monthly earnings of employees by sex, occupation and currency (DF_EAR_EMTM_SEX_OCU_CUR_NB), US$",
             "license": "CC BY 4.0",
             "url": "https://ilostat.ilo.org/data/",

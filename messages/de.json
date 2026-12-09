@@ -116,7 +116,7 @@
   "sources": {
     "heading": "Quellen & Methodik",
     "intro": "Jede Zahl basiert auf öffentlichen, kommerziell lizenzierten Daten. Gehälter werden als Bruttojahresbetrag in US$ modelliert und können in anderen Währungen oder pro Monat/Woche angezeigt werden, umgerechnet zu offiziellen durchschnittlichen Wechselkursen der Weltbank. Lebenshaltungskosten und Lebensqualität werden als Indizes von 0 bis 100 dargestellt.",
-    "method": "Methode: Gehalt = US-Medianlohn für den Beruf (BLS OEWS), skaliert mit dem nationalen Einkommensniveau (Weltbank, BNE pro Kopf, KKP). Lebenshaltungskosten = relatives Preisniveau der Weltbank; Lebensqualität = UNDP HDI. Werte je Land und Beruf sind Schätzungen, nicht einzeln gemessen.",
+    "method": "Methode: Gehalt = US-Medianlohn für den Beruf (BLS OEWS), skaliert mit dem nationalen Einkommensniveau (Weltbank, BNE pro Kopf, KKP). Lebenshaltungskosten = relatives Preisniveau der Weltbank; Lebensqualität = UNDP HDI. Werte je Land und Beruf sind Schätzungen, nicht einzeln gemessen. Lohnunterschiede zwischen Berufsgruppen innerhalb eines Landes werden mit den ILOSTAT-Medianverdiensten nach Beruf (ISCO-08) angepasst. Nicht von der ILO erstellt, geprüft oder gebilligt.",
     "updated": "Daten zuletzt erstellt am {date}",
     "items": {
       "worldbank": {
@@ -133,11 +133,16 @@
         "name": "US-Arbeitsstatistikamt (OEWS)",
         "use": "US-Medianlöhne nach Beruf",
         "license": "Gemeinfrei"
+      },
+      "ilostat": {
+        "name": "ILOSTAT (International Labour Organization)",
+        "use": "Lohnstruktur nach Berufen (bearbeitet: Lohnrelationen innerhalb der Länder berechnet von SalaryCompare.ai)",
+        "license": "CC BY 4.0"
       }
     }
   },
   "footer": {
-    "note": "Geschätzt aus öffentlichen Daten: Weltbank, UNDP (HDI) und US BLS (OEWS)",
+    "note": "Geschätzt aus öffentlichen Daten: Weltbank, UNDP (HDI), US BLS (OEWS) und ILOSTAT",
     "updated": "Aktualisiert am {date}"
   },
   "seo": {

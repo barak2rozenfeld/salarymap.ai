@@ -85,5 +85,18 @@ IP-disclosure analysis under GDPR/ePrivacy; GDPR/CCPA controller identity, lawfu
 basis for Vercel server logs; adequacy of the "modelled estimates" disclaimer given
 identical cross-occupation rankings.
 
+## Branch review — ILOSTAT occupation-structure model (`feat/ilo-anchored-model`, 2026-12-10)
+Verdict **PASS WITH CONDITIONS** (not merged; owner approval pending).
+- ILO rights page re-fetched by the reviewer: datasets CC BY 4.0 from 3 May 2023.
+- HIGH: user-visible "modified" notice required → added to `sources.items.ilostat.use`
+  (12 locales) + "Not prepared, reviewed or endorsed by the ILO" in `sources.method`.
+- MEDIUM: licence links → CC BY / CC BY IGO labels now link to the licence deeds (`Sources.tsx`).
+- LOW: footer credit now lists ILOSTAT (12 locales; stale Hebrew placeholder replaced).
+- LOW: `_meta.purpose` reworded to "derived". Methodology change: salaries now vary
+  by occupation group within a country (addresses "identical cross-occupation rankings").
+- Open (qualified review, optional): confirm the ILOSTAT data points fall under the
+  post-3-May-2023 publication licence.
+- Targeted re-verification of `Sources.tsx` + message files required before merge.
+
 ## Verified-by reviewer
 Independent `legal-compliance` subagent review, read-only; file:line evidence above.
