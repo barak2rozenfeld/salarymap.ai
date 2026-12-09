@@ -44,6 +44,26 @@ const REGION_CODES: Record<Region, string[]> = REGIONS.reduce(
   {} as Record<Region, string[]>,
 );
 const STORAGE_KEY = "salarymap.countries";
+
+// First-visit selection: capped so the map stays readable; visitors add more.
+const DEFAULT_SIZE = 40;
+const REGION_SHARE = 14;
+const CORE_CODES = [
+  "US", "CA", "GB", "IE", "DE", "NL", "CH", "FR", "ES", "IT", "PT", "PL", "SE", "NO",
+  "DK", "AU", "NZ", "SG", "JP", "KR", "AE", "IL", "IN", "CN", "BR", "MX", "ZA",
+].filter((c) => ALL_CODES.includes(c));
+
+/** Visitor's country + its region's leading countries + well-known destinations, topped up in dataset order. */
+function defaultSelection(youCode: string | null): Set<string> {
+  const out = new Set<string>();
+  const add = (c: string) => out.size < DEFAULT_SIZE && out.add(c);
+  const region = youCode ? regionOf(youCode) : null;
+  if (youCode && ALL_CODES.includes(youCode)) add(youCode);
+  if (region) REGION_CODES[region].slice(0, REGION_SHARE).forEach(add);
+  CORE_CODES.forEach(add);
+  ALL_CODES.forEach(add);
+  return out;
+}
 const YOU_KEY = "salarymap.you";
 
 // Ordered list of distinct fields/categories (derived from the dataset).
@@ -83,9 +103,9 @@ export default function SalaryExplorer({
   // Field/domain filter — lets users browse a whole field, not just one role.
   const [field, setField] = useState<string | null>(null);
   const HeadingTag = (embedded ? "h2" : "h1") as "h1" | "h2";
-  // Which countries are shown. Deterministic default (all) → hydration-safe;
-  // the saved subset is restored on mount.
-  const [selected, setSelected] = useState<Set<string>>(() => new Set(ALL_CODES));
+  // Which countries are shown. Deterministic default (no visitor country) →
+  // hydration-safe; the saved subset or a visitor-tailored default is applied on mount.
+  const [selected, setSelected] = useState<Set<string>>(() => defaultSelection(null));
   const [pickerOpen, setPickerOpen] = useState(false);
   const [youCode, setYouCode] = useState<string | null>(
     focusCountryCode && ALL_CODES.includes(focusCountryCode) ? focusCountryCode : null,
@@ -120,9 +140,16 @@ export default function SalaryExplorer({
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const codes = (JSON.parse(raw) as string[]).filter((c) => ALL_CODES.includes(c));
-      if (codes.length) setSelected(new Set(codes));
+      const codes = raw ? (JSON.parse(raw) as string[]).filter((c) => ALL_CODES.includes(c)) : [];
+      if (codes.length) {
+        setSelected(new Set(codes));
+        return;
+      }
+      const focus = focusCountryCode && ALL_CODES.includes(focusCountryCode) ? focusCountryCode : null;
+      const savedYou = window.localStorage.getItem(YOU_KEY);
+      setSelected(
+        defaultSelection(focus ?? (savedYou && ALL_CODES.includes(savedYou) ? savedYou : guessCountryCode())),
+      );
     } catch {
       /* ignore malformed storage */
     }
