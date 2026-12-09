@@ -1,0 +1,117 @@
+{
+  "nav": {
+    "brand": "SalaryMap",
+    "menu": "Menú"
+  },
+  "hero": {
+    "titleBefore": "¿Dónde conviene vivir como ",
+    "titleAfter": "?",
+    "rankingAfter": " · salario por país",
+    "subtitle": "Salario vs. {metric} · Estimado a partir de datos públicos",
+    "subtitleRanking": "Salario bruto anual (USD) · Estimado a partir de datos públicos"
+  },
+  "views": {
+    "map": "Mapa salarial",
+    "ranking": "Solo salario"
+  },
+  "you": {
+    "label": "Tu país",
+    "focus": "Mostrar tu región en el mapa"
+  },
+  "regions": {
+    "all": "Todas las regiones",
+    "europe": "Europa",
+    "americas": "América",
+    "asia": "Asia",
+    "middle-east": "Oriente Medio",
+    "africa": "África",
+    "oceania": "Oceanía"
+  },
+  "controls": {
+    "compareBy": "Comparar por",
+    "occupation": "Profesión",
+    "explore": "Explorar otras profesiones"
+  },
+  "picker": {
+    "open": "Personalizar países",
+    "title": "Elegir países",
+    "search": "Buscar países…",
+    "selectAll": "Seleccionar todo",
+    "clear": "Limpiar",
+    "all": "Todos",
+    "none": "Ninguno",
+    "done": "Listo",
+    "selectedOf": "{n} de {total} seleccionados",
+    "empty": "No hay países seleccionados. Añade al menos uno para ver el gráfico."
+  },
+  "metrics": {
+    "quality-of-life": "Calidad de vida",
+    "cost-of-living": "Costo de vida",
+    "take-home": "Poder adquisitivo real"
+  },
+  "chart": {
+    "salary": "Salario",
+    "advertisement": "PUBLICIDAD"
+  },
+  "stats": {
+    "highest": "Salario más alto",
+    "lowest": "Salario más bajo",
+    "average": "Salario promedio",
+    "bestValue": "Mejor valor real",
+    "perYear": "por año",
+    "adjustedHint": "ajustado al costo"
+  },
+  "table": {
+    "title": "Desglose completo por país",
+    "rank": "#",
+    "country": "País",
+    "gross": "Bruto / año",
+    "monthly": "Mensual",
+    "cost": "Costo de vida",
+    "quality": "Calidad de vida",
+    "adjusted": "Valor real*",
+    "note": "* Salario bruto ajustado al costo de vida local, por lo que un valor mayor significa más poder adquisitivo real. Los índices van de 0 a 100."
+  },
+  "categories": {
+    "Technology": "Tecnología",
+    "Healthcare": "Salud",
+    "Engineering": "Ingeniería",
+    "Business": "Negocios",
+    "Management": "Dirección",
+    "Finance": "Finanzas",
+    "Science": "Ciencia",
+    "Legal": "Jurídico",
+    "Education": "Educación",
+    "Creative": "Creativo",
+    "Trades": "Oficios",
+    "Transport": "Transporte",
+    "Hospitality": "Hostelería",
+    "Services": "Servicios",
+    "Public Service": "Servicio público"
+  },
+  "insight": {
+    "topBottom": "Como {occupation} se gana más en {topCountry} ({topSalary}) y menos en {bottomCountry} ({bottomSalary}), una diferencia de {spread}x entre estos {count} países. El promedio es {avg}.",
+    "balance": "Al equilibrar el salario con {metric}, {bestCountry} destaca como una opción general sólida."
+  },
+  "sources": {
+    "heading": "Fuentes y metodología",
+    "intro": "Cada cifra se basa en datos públicos con licencia comercial. Los salarios son brutos anuales en USD, y el costo de vida y la calidad de vida se muestran como índices de 0 a 100.",
+    "method": "Método: salario = salario medio de EE. UU. para el puesto (BLS OEWS) escalado por el nivel de ingreso nacional (Banco Mundial, INB per cápita, PPA). Costo de vida = nivel de precios relativo del Banco Mundial; calidad de vida = IDH del PNUD. Las cifras por país y profesión son estimaciones, no medidas individualmente.",
+    "updated": "Datos generados por última vez el {date}",
+    "items": {
+      "worldbank": { "name": "Banco Mundial (Indicadores del Desarrollo Mundial)", "use": "Ingreso nacional, precios y PPA", "license": "CC BY 4.0" },
+      "undp": { "name": "Informe sobre Desarrollo Humano del PNUD (IDH)", "use": "Calidad de vida (IDH)", "license": "CC BY 3.0 IGO" },
+      "bls": { "name": "Oficina de Estadísticas Laborales de EE. UU. (OEWS)", "use": "Salarios medianos por ocupación en EE. UU.", "license": "Dominio público" }
+    }
+  },
+  "footer": {
+    "note": "Estimado a partir de datos públicos: Banco Mundial, PNUD (IDH) y US BLS (OEWS)",
+    "updated": "Actualizado el {date}"
+  },
+  "seo": {
+    "homeTitle": "SalaryMap.ai: Visualizando los salarios del mundo",
+    "homeDescription": "Explora salarios por profesión y país mediante gráficos interactivos.",
+    "salaryTitle": "Salario de {occupation} en el mundo",
+    "salaryDescription": "¿Dónde gana más un {occupation} y dónde vale realmente la pena vivir?"
+  }
+}

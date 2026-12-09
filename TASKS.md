@@ -91,6 +91,16 @@ Everything else (auth, subscriptions, payments, recruitment, runtime chatbot) is
 **out of scope by product boundary** and will not be built.
 
 ## QA log
+- 2026-12-09 — Countries + country picker + languages (DE/FE/SEO).
+  **+24 countries → 131** (all with full real World Bank/UNDP data; 0 dropped).
+  New **country picker**: multi-select region chips (toggle whole regions),
+  a "Customize countries" modal (search, per-region All/None, global Select
+  all/Clear, individual add/remove), selection persisted to localStorage
+  (hydration-safe), with an empty-state when none selected. **Languages: 7**
+  — added real translations for de/es/fr and new ar (RTL) + pt locales
+  (country/occupation names stay English — PM-4). English-only a/an article.
+  Live-verified: Europe-only rescale, picker Clear→0 + persist, German hero,
+  Arabic full RTL mirror. Build clean (7 static routes).
 - 2026-12-09 — AI roles + SEO expansion (DE/FE/SEO). Added **AI Engineer**
   (SOC 15-1221), **Machine Learning Engineer** (15-1252), **Data Engineer**
   (15-1243) → 128 occupations, all real BLS medians, 0 dups, 0 null salaries

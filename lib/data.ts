@@ -36,28 +36,33 @@ const REGION_BY_CODE: Record<string, Region> = {
   HU: "europe", RO: "europe", BG: "europe", HR: "europe", CY: "europe",
   MT: "europe", RS: "europe", UA: "europe", AL: "europe", MK: "europe",
   BA: "europe", ME: "europe", GE: "europe", AM: "europe", AZ: "europe",
-  MD: "europe",
+  MD: "europe", RU: "europe", BY: "europe",
   // Americas
   US: "americas", CA: "americas", BR: "americas", MX: "americas",
   AR: "americas", CL: "americas", CO: "americas", PE: "americas",
   CR: "americas", UY: "americas", PA: "americas", DO: "americas",
   EC: "americas", GT: "americas", PY: "americas", BO: "americas",
-  JM: "americas", TT: "americas",
+  JM: "americas", TT: "americas", SV: "americas", HN: "americas",
+  NI: "americas",
   // Asia
   SG: "asia", JP: "asia", KR: "asia", IN: "asia", CN: "asia", ID: "asia",
   TH: "asia", VN: "asia", PH: "asia", HK: "asia", MY: "asia", KZ: "asia",
   LK: "asia", BD: "asia", PK: "asia", MN: "asia", NP: "asia", KH: "asia",
-  UZ: "asia", BN: "asia",
+  UZ: "asia", BN: "asia", LA: "asia", BT: "asia", MV: "asia", KG: "asia",
+  TJ: "asia",
   // Middle East
   IL: "middle-east", AE: "middle-east", SA: "middle-east", QA: "middle-east",
   KW: "middle-east", BH: "middle-east", OM: "middle-east", JO: "middle-east",
-  TR: "middle-east", IQ: "middle-east",
+  TR: "middle-east", IQ: "middle-east", IR: "middle-east", LB: "middle-east",
   // Africa
   ZA: "africa", EG: "africa", MA: "africa", KE: "africa", NG: "africa",
   GH: "africa", TN: "africa", ET: "africa", TZ: "africa", SN: "africa",
   UG: "africa", ZM: "africa", DZ: "africa", BW: "africa", NA: "africa",
+  RW: "africa", CI: "africa", CM: "africa", MU: "africa", MZ: "africa",
+  AO: "africa", MG: "africa", GA: "africa", ZW: "africa", BJ: "africa",
+  MW: "africa",
   // Oceania
-  AU: "oceania", NZ: "oceania", FJ: "oceania",
+  AU: "oceania", NZ: "oceania", FJ: "oceania", PG: "oceania",
 };
 
 export function regionOf(code: string): Region | undefined {

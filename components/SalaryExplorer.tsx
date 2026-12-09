@@ -9,6 +9,7 @@ import InsightSummary from "./InsightSummary";
 import StatCards from "./StatCards";
 import DataTable from "./DataTable";
 import AdSlot from "./AdSlot";
+import CountryPicker from "./CountryPicker";
 import { useI18n } from "./LocaleProvider";
 import {
   COUNTRIES,
@@ -18,7 +19,6 @@ import {
   buildPoints,
   buildRanking,
   buildTable,
-  countriesIn,
   flagUrl,
   formatUsd,
   indefiniteArticle,
@@ -33,12 +33,25 @@ import { guessCountryCode } from "@/lib/geo";
 
 type View = "map" | "ranking";
 
+const ALL_CODES: string[] = COUNTRIES.map((c) => c.code);
+const REGION_CODES: Record<Region, string[]> = REGIONS.reduce(
+  (acc, r) => {
+    acc[r] = COUNTRIES.filter((c) => c.region === r).map((c) => c.code);
+    return acc;
+  },
+  {} as Record<Region, string[]>,
+);
+const STORAGE_KEY = "salarymap.countries";
+
 export default function SalaryExplorer() {
   const { t, locale } = useI18n();
   const [occId, setOccId] = useState("software-engineer");
   const [metricId, setMetricId] = useState<MetricId>("quality-of-life");
   const [view, setView] = useState<View>("map");
-  const [region, setRegion] = useState<Region | null>(null);
+  // Which countries are shown. Deterministic default (all) → hydration-safe;
+  // the saved subset is restored on mount.
+  const [selected, setSelected] = useState<Set<string>>(() => new Set(ALL_CODES));
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [youCode, setYouCode] = useState<string | null>(null);
 
   // Guess the visitor's country (client-only; timezone then locale).
@@ -46,25 +59,59 @@ export default function SalaryExplorer() {
     setYouCode(guessCountryCode());
   }, []);
 
+  // Restore saved country selection (client-only; avoids hydration mismatch).
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const codes = (JSON.parse(raw) as string[]).filter((c) => ALL_CODES.includes(c));
+      if (codes.length) setSelected(new Set(codes));
+    } catch {
+      /* ignore malformed storage */
+    }
+  }, []);
+
+  const updateSelected = (next: Set<string>) => {
+    setSelected(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify([...next]));
+    } catch {
+      /* ignore */
+    }
+  };
+  const toggleRegion = (r: Region) => {
+    const codes = REGION_CODES[r];
+    const allOn = codes.every((c) => selected.has(c));
+    const next = new Set(selected);
+    codes.forEach((c) => (allOn ? next.delete(c) : next.add(c)));
+    updateSelected(next);
+  };
+
   const occ = OCCUPATIONS.find((o) => o.id === occId)!;
   const metric = METRICS.find((m) => m.id === metricId)!;
   const metricLabel = t(`metrics.${metric.id}`);
-  // English (incl. en-fallback locales) gets an "a"/"an" article; Hebrew has none.
-  const article = locale === "he" ? "" : indefiniteArticle(occ.label);
-  const countries = useMemo(() => countriesIn(region), [region]);
+  // Only English injects an "a"/"an" article; other locales phrase the title
+  // themselves (avoids gendered-article issues in de/es/fr/pt and RTL he/ar).
+  const article = locale === "en" ? indefiniteArticle(occ.label) : "";
+  const countries = useMemo(() => COUNTRIES.filter((c) => selected.has(c.code)), [selected]);
   const points = useMemo(() => buildPoints(occId, metric, countries), [occId, metric, countries]);
   const ranking = useMemo(() => buildRanking(occId, countries), [occId, countries]);
   const table = useMemo(() => buildTable(occId, countries), [occId, countries]);
   const stats = useMemo(() => keyStats(table), [table]);
 
-  const regionChips: { id: Region | null; label: string; count: number }[] = [
-    { id: null, label: t("regions.all"), count: countriesIn(null).length },
-    ...REGIONS.map((r) => ({
+  // Each region chip is a multi-select toggle: "on" (all in), "partial", or off.
+  const regionChips = REGIONS.map((r) => {
+    const codes = REGION_CODES[r];
+    const on = codes.filter((c) => selected.has(c)).length;
+    return {
       id: r,
       label: t(`regions.${r}`),
-      count: countriesIn(r).length,
-    })),
-  ];
+      total: codes.length,
+      on,
+      state: on === 0 ? "off" : on === codes.length ? "on" : "partial",
+    } as const;
+  });
+  const allOn = selected.size === ALL_CODES.length;
 
   const quickPicks = OCCUPATIONS.filter((o) => o.id !== occId).slice(0, 5);
 
@@ -132,43 +179,57 @@ export default function SalaryExplorer() {
         </div>
       </header>
 
-      {/* region filter: choose which countries to show */}
-      <div className="mb-4 -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {regionChips.map((c) => {
-          const active = region === c.id;
-          return (
-            <button
-              key={c.id ?? "all"}
-              onClick={() => setRegion(c.id)}
-              className={`relative shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
-                active
-                  ? "border-accent text-bg"
+      {/* country filter: toggle whole regions, then fine-tune individual countries */}
+      <div className="mb-4 -mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <button
+          onClick={() => updateSelected(new Set(allOn ? [] : ALL_CODES))}
+          className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+            allOn
+              ? "border-accent bg-accent text-bg"
+              : "border-border text-text-muted hover:border-accent/50 hover:text-text"
+          }`}
+        >
+          {t("regions.all")}
+          <span className={`ms-1.5 text-xs ${allOn ? "text-bg/70" : "text-text-muted/70"}`}>{selected.size}</span>
+        </button>
+        {regionChips.map((c) => (
+          <button
+            key={c.id}
+            onClick={() => toggleRegion(c.id)}
+            aria-pressed={c.state !== "off"}
+            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+              c.state === "on"
+                ? "border-accent bg-accent text-bg"
+                : c.state === "partial"
+                  ? "border-accent/70 bg-accent/12 text-text"
                   : "border-border text-text-muted hover:border-accent/50 hover:text-text"
-              }`}
-            >
-              {active && (
-                <motion.span
-                  layoutId="regionpill"
-                  className="absolute inset-0 rounded-full bg-accent"
-                  transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                />
-              )}
-              <span className="relative z-10">
-                {c.label}
-                <span className={`ms-1.5 text-xs ${active ? "text-bg/70" : "text-text-muted/70"}`}>
-                  {c.count}
-                </span>
-              </span>
-            </button>
-          );
-        })}
+            }`}
+          >
+            {c.label}
+            <span className={`ms-1.5 text-xs ${c.state === "on" ? "text-bg/70" : "text-text-muted/70"}`}>
+              {c.state === "partial" ? `${c.on}/${c.total}` : c.total}
+            </span>
+          </button>
+        ))}
+        <button
+          onClick={() => setPickerOpen(true)}
+          className="shrink-0 rounded-full border border-dashed border-accent/50 px-3.5 py-1.5 text-sm font-semibold text-accent transition-colors hover:bg-accent/10"
+        >
+          + {t("picker.open")}
+        </button>
       </div>
 
-      {/* guessed home country */}
+      {/* guessed home country — one tap adds your region to the selection */}
       {youCountry && (
         <button
           type="button"
-          onClick={() => setRegion(regionOf(youCountry.code) ?? null)}
+          onClick={() => {
+            const r = regionOf(youCountry.code);
+            const next = new Set(selected);
+            if (r) REGION_CODES[r].forEach((c) => next.add(c));
+            else next.add(youCountry.code);
+            updateSelected(next);
+          }}
           title={t("you.focus")}
           className="mb-4 flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-sm text-text transition-colors hover:border-accent"
         >
@@ -184,13 +245,24 @@ export default function SalaryExplorer() {
         </button>
       )}
 
-      {view === "map" ? (
+      {countries.length === 0 ? (
+        <div className="flex h-[300px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border text-center">
+          <span className="text-3xl" aria-hidden>🌍</span>
+          <p className="max-w-xs text-sm text-text-muted">{t("picker.empty")}</p>
+          <button
+            onClick={() => updateSelected(new Set(ALL_CODES))}
+            className="rounded-full border border-accent/60 px-4 py-1.5 text-sm font-semibold text-accent transition-colors hover:bg-accent/10"
+          >
+            {t("picker.selectAll")}
+          </button>
+        </div>
+      ) : view === "map" ? (
         <ScatterChart points={points} metric={metric} youCode={youCode} />
       ) : (
         <SalaryBars points={ranking} />
       )}
 
-      <StatCards stats={stats} />
+      {countries.length > 0 && <StatCards stats={stats} />}
 
       <InsightSummary occupation={occ.label} points={points} metricLabel={metricLabel} higherIsBetter={metric.higherIsBetter} article={article ? article[0].toUpperCase() + article.slice(1) : ""} />
 
@@ -235,6 +307,13 @@ export default function SalaryExplorer() {
           ))}
         </div>
       </div>
+
+      <CountryPicker
+        open={pickerOpen}
+        onClose={() => setPickerOpen(false)}
+        selected={selected}
+        onChange={updateSelected}
+      />
     </section>
   );
 }

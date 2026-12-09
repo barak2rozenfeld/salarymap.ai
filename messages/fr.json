@@ -1,0 +1,117 @@
+{
+  "nav": {
+    "brand": "SalaryMap",
+    "menu": "Menu"
+  },
+  "hero": {
+    "titleBefore": "Où vivre en tant que ",
+    "titleAfter": " ?",
+    "rankingAfter": " · salaire par pays",
+    "subtitle": "Salaire vs. {metric} · Estimé à partir de données publiques",
+    "subtitleRanking": "Salaire annuel brut (USD) · Estimé à partir de données publiques"
+  },
+  "views": {
+    "map": "Carte des salaires",
+    "ranking": "Salaire seul"
+  },
+  "you": {
+    "label": "Votre pays",
+    "focus": "Afficher votre région sur la carte"
+  },
+  "regions": {
+    "all": "Toutes les régions",
+    "europe": "Europe",
+    "americas": "Amériques",
+    "asia": "Asie",
+    "middle-east": "Moyen-Orient",
+    "africa": "Afrique",
+    "oceania": "Océanie"
+  },
+  "controls": {
+    "compareBy": "Comparer par",
+    "occupation": "Profession",
+    "explore": "Explorer d'autres professions"
+  },
+  "picker": {
+    "open": "Personnaliser les pays",
+    "title": "Choisir les pays",
+    "search": "Rechercher des pays…",
+    "selectAll": "Tout sélectionner",
+    "clear": "Effacer",
+    "all": "Tous",
+    "none": "Aucun",
+    "done": "Terminé",
+    "selectedOf": "{n} sur {total} sélectionnés",
+    "empty": "Aucun pays sélectionné. Ajoutez-en au moins un pour voir le graphique."
+  },
+  "metrics": {
+    "quality-of-life": "Qualité de vie",
+    "cost-of-living": "Coût de la vie",
+    "take-home": "Pouvoir d'achat réel"
+  },
+  "chart": {
+    "salary": "Salaire",
+    "advertisement": "PUBLICITÉ"
+  },
+  "stats": {
+    "highest": "Salaire le plus élevé",
+    "lowest": "Salaire le plus bas",
+    "average": "Salaire moyen",
+    "bestValue": "Meilleure valeur réelle",
+    "perYear": "par an",
+    "adjustedHint": "ajusté au coût"
+  },
+  "table": {
+    "title": "Détail complet par pays",
+    "rank": "#",
+    "country": "Pays",
+    "gross": "Brut / an",
+    "monthly": "Mensuel",
+    "cost": "Coût de la vie",
+    "quality": "Qualité de vie",
+    "adjusted": "Valeur réelle*",
+    "note": "* Salaire brut ajusté au coût de la vie local : une valeur plus élevée signifie un pouvoir d'achat réel plus fort. Les indices vont de 0 à 100."
+  },
+  "categories": {
+    "Technology": "Technologie",
+    "Healthcare": "Santé",
+    "Engineering": "Ingénierie",
+    "Business": "Affaires",
+    "Management": "Direction",
+    "Finance": "Finance",
+    "Science": "Science",
+    "Legal": "Juridique",
+    "Education": "Éducation",
+    "Creative": "Création",
+    "Trades": "Métiers",
+    "Transport": "Transport",
+    "Hospitality": "Hôtellerie",
+    "Services": "Services",
+    "Public Service": "Service public"
+  },
+  "insight": {
+    "topBottom": "En tant que {occupation}, on gagne le plus en {topCountry} ({topSalary}) et le moins en {bottomCountry} ({bottomSalary}), soit un écart de {spread}x sur {count} pays. La moyenne est de {avg}.",
+    "balance": "En conciliant salaire et {metric}, {bestCountry} se distingue comme un excellent choix global."
+  },
+  "sources": {
+    "heading": "Sources et méthodologie",
+    "intro": "Chaque chiffre repose sur des données publiques sous licence commerciale. Les salaires sont des montants annuels bruts en USD ; le coût de la vie et la qualité de vie sont présentés sous forme d'indices de 0 à 100.",
+    "method": "Méthode : salaire = salaire médian américain pour le poste (BLS OEWS) ajusté au niveau de revenu national (Banque mondiale, RNB par habitant, PPA). Coût de la vie = niveau de prix relatif de la Banque mondiale ; qualité de vie = IDH du PNUD. Les chiffres par pays et par métier sont des estimations, non mesurées individuellement.",
+    "updated": "Données générées le {date}",
+    "items": {
+      "worldbank": { "name": "Banque mondiale (Indicateurs du développement dans le monde)", "use": "Revenu national, prix et PPA", "license": "CC BY 4.0" },
+      "undp": { "name": "Rapport sur le développement humain du PNUD (IDH)", "use": "Qualité de vie (IDH)", "license": "CC BY 3.0 IGO" },
+      "bls": { "name": "Bureau américain des statistiques du travail (OEWS)", "use": "Salaires médians par profession aux États-Unis", "license": "Domaine public" }
+    }
+  },
+  "footer": {
+    "note": "Estimé à partir de données publiques : Banque mondiale, PNUD (IDH) et US BLS (OEWS)",
+    "updated": "Mis à jour le {date}"
+  },
+  "seo": {
+    "homeTitle": "SalaryMap.ai : les salaires du monde en images",
+    "homeDescription": "Explorez les salaires par profession et par pays grâce à des graphiques interactifs.",
+    "salaryTitle": "Salaire d'un {occupation} dans le monde",
+    "salaryDescription": "Où un {occupation} gagne-t-il le plus, et où vaut-il vraiment la peine de vivre ?"
+  }
+}

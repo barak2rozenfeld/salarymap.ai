@@ -1,17 +1,25 @@
 // Static message catalogs for the interim client-side language switcher.
-// en/he are fully translated; de/es/fr fall back to English until their
-// messages/<locale>.json files are added. The SEO-grade next-intl routing
-// (/en/, /he/ URLs) remains the planned i18n milestone.
+// Missing keys in any locale fall back to English (see LocaleProvider).
+// The SEO-grade next-intl routing (/en/, /he/ URLs) remains the planned
+// i18n milestone.
 import en from "@/messages/en.json";
 import he from "@/messages/he.json";
+import ar from "@/messages/ar.json";
+import de from "@/messages/de.json";
+import es from "@/messages/es.json";
+import fr from "@/messages/fr.json";
+import pt from "@/messages/pt.json";
 import type { Locale } from "./config";
 
 type Messages = typeof en;
 
+// Partial catalogs are allowed; LocaleProvider falls back to English per key.
 export const MESSAGES: Record<Locale, Messages> = {
   en: en as Messages,
   he: he as Messages,
-  de: en as Messages,
-  es: en as Messages,
-  fr: en as Messages,
+  ar: ar as Messages,
+  de: de as Messages,
+  es: es as Messages,
+  fr: fr as Messages,
+  pt: pt as Messages,
 };

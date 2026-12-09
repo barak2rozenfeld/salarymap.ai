@@ -1,0 +1,117 @@
+{
+  "nav": {
+    "brand": "SalaryMap",
+    "menu": "Menü"
+  },
+  "hero": {
+    "titleBefore": "Wo lebt man am besten als ",
+    "titleAfter": "?",
+    "rankingAfter": " – Gehalt nach Land",
+    "subtitle": "Gehalt vs. {metric} · Geschätzt aus öffentlichen Daten",
+    "subtitleRanking": "Brutto-Jahresgehalt (USD) · Geschätzt aus öffentlichen Daten"
+  },
+  "views": {
+    "map": "Gehaltskarte",
+    "ranking": "Nur Gehalt"
+  },
+  "you": {
+    "label": "Dein Land",
+    "focus": "Deine Region auf der Karte zeigen"
+  },
+  "regions": {
+    "all": "Alle Regionen",
+    "europe": "Europa",
+    "americas": "Amerika",
+    "asia": "Asien",
+    "middle-east": "Naher Osten",
+    "africa": "Afrika",
+    "oceania": "Ozeanien"
+  },
+  "controls": {
+    "compareBy": "Vergleichen nach",
+    "occupation": "Beruf",
+    "explore": "Weitere Berufe entdecken"
+  },
+  "picker": {
+    "open": "Länder anpassen",
+    "title": "Länder auswählen",
+    "search": "Länder suchen…",
+    "selectAll": "Alle auswählen",
+    "clear": "Leeren",
+    "all": "Alle",
+    "none": "Keine",
+    "done": "Fertig",
+    "selectedOf": "{n} von {total} ausgewählt",
+    "empty": "Keine Länder ausgewählt. Füge mindestens eines hinzu, um das Diagramm zu sehen."
+  },
+  "metrics": {
+    "quality-of-life": "Lebensqualität",
+    "cost-of-living": "Lebenshaltungskosten",
+    "take-home": "Reale Kaufkraft"
+  },
+  "chart": {
+    "salary": "Gehalt",
+    "advertisement": "WERBUNG"
+  },
+  "stats": {
+    "highest": "Höchstes Gehalt",
+    "lowest": "Niedrigstes Gehalt",
+    "average": "Durchschnittsgehalt",
+    "bestValue": "Bester realer Wert",
+    "perYear": "pro Jahr",
+    "adjustedHint": "kostenbereinigt"
+  },
+  "table": {
+    "title": "Vollständige Aufschlüsselung nach Land",
+    "rank": "#",
+    "country": "Land",
+    "gross": "Brutto / Jahr",
+    "monthly": "Monatlich",
+    "cost": "Lebenshaltungskosten",
+    "quality": "Lebensqualität",
+    "adjusted": "Realer Wert*",
+    "note": "* Bruttogehalt an die lokalen Lebenshaltungskosten angepasst – ein höherer Wert bedeutet mehr reale Kaufkraft. Indizes von 0 bis 100."
+  },
+  "categories": {
+    "Technology": "Technologie",
+    "Healthcare": "Gesundheitswesen",
+    "Engineering": "Ingenieurwesen",
+    "Business": "Wirtschaft",
+    "Management": "Management",
+    "Finance": "Finanzen",
+    "Science": "Wissenschaft",
+    "Legal": "Recht",
+    "Education": "Bildung",
+    "Creative": "Kreativ",
+    "Trades": "Handwerk",
+    "Transport": "Transport",
+    "Hospitality": "Gastgewerbe",
+    "Services": "Dienstleistungen",
+    "Public Service": "Öffentlicher Dienst"
+  },
+  "insight": {
+    "topBottom": "Als {occupation} verdient man am meisten in {topCountry} ({topSalary}) und am wenigsten in {bottomCountry} ({bottomSalary}) – ein Unterschied um das {spread}-Fache über {count} Länder. Der Durchschnitt liegt bei {avg}.",
+    "balance": "Beim Abwägen von Gehalt und {metric} sticht {bestCountry} als starke Gesamtwahl hervor."
+  },
+  "sources": {
+    "heading": "Quellen & Methodik",
+    "intro": "Jede Zahl basiert auf öffentlichen, kommerziell lizenzierten Daten. Gehälter sind Brutto-Jahreswerte in USD; Lebenshaltungskosten und Lebensqualität werden als Indizes von 0 bis 100 dargestellt.",
+    "method": "Methode: Gehalt = US-Medianlohn für den Beruf (BLS OEWS), skaliert mit dem nationalen Einkommensniveau (Weltbank, BNE pro Kopf, KKP). Lebenshaltungskosten = relatives Preisniveau der Weltbank; Lebensqualität = UNDP HDI. Werte je Land und Beruf sind Schätzungen, nicht einzeln gemessen.",
+    "updated": "Daten zuletzt erstellt am {date}",
+    "items": {
+      "worldbank": { "name": "Weltbank (World Development Indicators)", "use": "Nationales Einkommen, Preise & KKP", "license": "CC BY 4.0" },
+      "undp": { "name": "UNDP Bericht über menschliche Entwicklung (HDI)", "use": "Lebensqualität (HDI)", "license": "CC BY 3.0 IGO" },
+      "bls": { "name": "US-Arbeitsstatistikamt (OEWS)", "use": "US-Medianlöhne nach Beruf", "license": "Gemeinfrei" }
+    }
+  },
+  "footer": {
+    "note": "Geschätzt aus öffentlichen Daten: Weltbank, UNDP (HDI) und US BLS (OEWS)",
+    "updated": "Aktualisiert am {date}"
+  },
+  "seo": {
+    "homeTitle": "SalaryMap.ai: Die Gehälter der Welt visualisiert",
+    "homeDescription": "Gehälter nach Beruf und Land in interaktiven Diagrammen erkunden.",
+    "salaryTitle": "{occupation} – Gehalt weltweit",
+    "salaryDescription": "Wo verdient man als {occupation} am meisten und wo lohnt es sich wirklich zu leben?"
+  }
+}

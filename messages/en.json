@@ -32,6 +32,18 @@
     "occupation": "Occupation",
     "explore": "Explore other professions"
   },
+  "picker": {
+    "open": "Customize countries",
+    "title": "Choose countries",
+    "search": "Search countries…",
+    "selectAll": "Select all",
+    "clear": "Clear",
+    "all": "All",
+    "none": "None",
+    "done": "Done",
+    "selectedOf": "{n} of {total} selected",
+    "empty": "No countries selected. Add at least one to see the chart."
+  },
   "metrics": {
     "quality-of-life": "Quality of life",
     "cost-of-living": "Cost of living",
