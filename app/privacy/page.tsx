@@ -1,0 +1,181 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import ContentShell from "@/components/ContentShell";
+import { abs, breadcrumbLd } from "@/lib/seo";
+
+const UPDATED = "December 9, 2026";
+const EMAIL = "hello@salarymap.ai";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "How SalaryMap.ai handles data: cookies, analytics, advertising (Google AdSense), your choices and your rights under GDPR/CCPA.",
+  alternates: { canonical: "/privacy" },
+};
+
+export default function PrivacyPage() {
+  const crumbs = [
+    { href: "/", label: "Home" },
+    { href: "/privacy", label: "Privacy Policy" },
+  ];
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      breadcrumbLd(crumbs),
+      { "@type": "WebPage", url: abs("/privacy"), name: "Privacy Policy" },
+    ],
+  };
+
+  return (
+    <ContentShell crumbs={crumbs} jsonLd={jsonLd}>
+      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Privacy Policy</h1>
+      <p className="mt-2 text-xs text-text-muted">Last updated: {UPDATED}</p>
+
+      <div className="mt-5 space-y-4 text-sm leading-relaxed text-text-muted">
+        <p>
+          This Privacy Policy explains how <strong className="text-text">SalaryMap.ai</strong>{" "}
+          (&quot;we&quot;, &quot;us&quot;) handles information when you visit{" "}
+          <strong className="text-text">salarymap.ai</strong> (the &quot;Site&quot;). We keep
+          things minimal: we do not require an account and we do not sell your
+          personal information.
+        </p>
+
+        <h2 className="pt-2 text-lg font-bold text-text">Information we collect</h2>
+        <p>
+          We do not ask you to register or submit personal details to browse the
+          Site. We collect limited information automatically through cookies and
+          similar technologies:
+        </p>
+        <ul className="list-disc space-y-1 ps-5">
+          <li>
+            <strong className="text-text">Usage &amp; device data</strong> — pages
+            viewed, approximate location (country/region), browser and device type,
+            and referring links, via analytics.
+          </li>
+          <li>
+            <strong className="text-text">Advertising data</strong> — identifiers
+            and interaction data used by our advertising partner to show and measure
+            ads.
+          </li>
+          <li>
+            <strong className="text-text">Local preferences</strong> — settings such
+            as language and your consent choice, stored in your browser&apos;s local
+            storage on your device.
+          </li>
+        </ul>
+
+        <h2 className="pt-2 text-lg font-bold text-text">How we use information</h2>
+        <ul className="list-disc space-y-1 ps-5">
+          <li>To operate, maintain and improve the Site;</li>
+          <li>To understand aggregate usage and content performance;</li>
+          <li>To display advertising that keeps the Site free;</li>
+          <li>To remember your preferences and consent choices.</li>
+        </ul>
+
+        <h2 className="pt-2 text-lg font-bold text-text">Advertising &amp; Google AdSense</h2>
+        <p>
+          We use third-party advertising, including{" "}
+          <strong className="text-text">Google AdSense</strong>. Google and its
+          partners may use cookies and device identifiers to serve ads based on your
+          visits to this and other sites. Google&apos;s use of advertising cookies
+          enables it and its partners to serve ads to you. You can learn more and opt
+          out of personalised advertising in{" "}
+          <a
+            href="https://adssettings.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent hover:underline"
+          >
+            Google Ads Settings
+          </a>{" "}
+          and at{" "}
+          <a
+            href="https://www.aboutads.info"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent hover:underline"
+          >
+            aboutads.info
+          </a>
+          . See also{" "}
+          <a
+            href="https://policies.google.com/technologies/partner-sites"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent hover:underline"
+          >
+            how Google uses data from sites that use its services
+          </a>
+          .
+        </p>
+
+        <h2 className="pt-2 text-lg font-bold text-text">Analytics</h2>
+        <p>
+          We use Google Analytics to understand aggregate, anonymised usage. This
+          helps us improve content and performance. Analytics only runs when you
+          have accepted analytics cookies.
+        </p>
+
+        <h2 className="pt-2 text-lg font-bold text-text">Cookies &amp; your choices</h2>
+        <p>
+          You control cookies via our consent banner and your browser settings. In
+          the EEA, UK and other regions where required, non-essential cookies
+          (analytics and advertising) load only after you consent. For details see
+          our{" "}
+          <Link href="/cookies" className="text-accent hover:underline">
+            Cookie Policy
+          </Link>
+          .
+        </p>
+
+        <h2 className="pt-2 text-lg font-bold text-text">Your rights</h2>
+        <p>
+          Depending on where you live, you may have rights under the{" "}
+          <strong className="text-text">GDPR</strong> (EEA/UK) or{" "}
+          <strong className="text-text">CCPA/CPRA</strong> (California), including to
+          access, correct, delete, or restrict the processing of your personal data,
+          and to opt out of the &quot;sale&quot; or &quot;sharing&quot; of personal
+          information for targeted advertising. To exercise these rights, contact us
+          at{" "}
+          <a href={`mailto:${EMAIL}`} className="text-accent hover:underline">
+            {EMAIL}
+          </a>
+          .
+        </p>
+
+        <h2 className="pt-2 text-lg font-bold text-text">Children</h2>
+        <p>
+          The Site is not directed to children under 16, and we do not knowingly
+          collect their personal information.
+        </p>
+
+        <h2 className="pt-2 text-lg font-bold text-text">Data retention &amp; security</h2>
+        <p>
+          We retain only what we need, for as long as needed for the purposes above.
+          Analytics and advertising data are retained according to our providers&apos;
+          policies. No method of transmission or storage is 100% secure, but we take
+          reasonable measures to protect information.
+        </p>
+
+        <h2 className="pt-2 text-lg font-bold text-text">Changes to this policy</h2>
+        <p>
+          We may update this policy from time to time. We will revise the &quot;Last
+          updated&quot; date above when we do.
+        </p>
+
+        <h2 className="pt-2 text-lg font-bold text-text">Contact</h2>
+        <p>
+          Questions about this policy? Email{" "}
+          <a href={`mailto:${EMAIL}`} className="text-accent hover:underline">
+            {EMAIL}
+          </a>{" "}
+          or visit our{" "}
+          <Link href="/contact" className="text-accent hover:underline">
+            Contact page
+          </Link>
+          .
+        </p>
+      </div>
+    </ContentShell>
+  );
+}

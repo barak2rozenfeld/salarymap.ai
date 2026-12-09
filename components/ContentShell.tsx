@@ -72,6 +72,21 @@ export default function ContentShell({
           <Link href="/countries" className="transition-colors hover:text-text">
             All countries
           </Link>
+          <Link href="/about" className="transition-colors hover:text-text">
+            About
+          </Link>
+          <Link href="/contact" className="transition-colors hover:text-text">
+            Contact
+          </Link>
+          <Link href="/privacy" className="transition-colors hover:text-text">
+            Privacy
+          </Link>
+          <Link href="/cookies" className="transition-colors hover:text-text">
+            Cookies
+          </Link>
+          <Link href="/terms" className="transition-colors hover:text-text">
+            Terms
+          </Link>
         </nav>
         <p className="mt-4 leading-relaxed text-text-muted/70">
           Salary figures are modelled estimates built from public World Bank, UNDP and

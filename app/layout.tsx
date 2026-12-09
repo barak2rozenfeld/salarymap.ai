@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { LocaleProvider } from "@/components/LocaleProvider";
+import ConsentBanner from "@/components/ConsentBanner";
 import { COUNTRIES, OCCUPATIONS } from "@/lib/data";
 
 const inter = Inter({
@@ -81,6 +82,7 @@ export default function RootLayout({
         </div>
         <div className="grid-overlay" aria-hidden />
         <LocaleProvider>{children}</LocaleProvider>
+        <ConsentBanner />
       </body>
     </html>
   );

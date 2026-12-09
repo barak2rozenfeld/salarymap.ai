@@ -1,7 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { DATASET_META } from "@/lib/data";
 import { useI18n } from "./LocaleProvider";
+
+const LINKS = [
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/cookies", label: "Cookies" },
+  { href: "/terms", label: "Terms" },
+];
 
 export default function SiteFooter() {
   const { t, locale } = useI18n();
@@ -12,6 +21,13 @@ export default function SiteFooter() {
   );
   return (
     <footer className="mt-8 px-1 text-center text-xs text-text-muted">
+      <nav className="mb-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
+        {LINKS.map((l) => (
+          <Link key={l.href} href={l.href} className="transition-colors hover:text-text">
+            {l.label}
+          </Link>
+        ))}
+      </nav>
       {t("footer.note")} ·{" "}
       <span className="text-text-muted/70">{t("footer.updated", { date: updated })}</span>
     </footer>
