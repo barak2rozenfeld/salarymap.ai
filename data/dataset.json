@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-08T23:55:43Z",
+    "generatedAt": "2026-12-09T00:04:04Z",
     "currency": "USD",
     "measure": "gross annual; US medians (BLS) scaled by national income level",
     "methodology": "salary(occupation, country) = US median annual wage (BLS OEWS 2023) × income_factor(country), where income_factor = GNI per capita PPP (World Bank) relative to the US. Cost of living = relative price level (World Bank PPP ÷ exchange rate, US baseline 60). Quality of life = UNDP HDI × 100. Per-country-per-occupation values are ESTIMATES, not directly measured.",
@@ -1066,6 +1066,357 @@
       "qualityOfLife": 53,
       "gniPppUsd": 4130,
       "hdi": 0.532,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "AL",
+      "name": "Albania",
+      "incomeFactor": 0.3108,
+      "costOfLiving": 26,
+      "qualityOfLife": 79,
+      "gniPppUsd": 26500,
+      "hdi": 0.789,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "MK",
+      "name": "North Macedonia",
+      "incomeFactor": 0.3005,
+      "costOfLiving": 21,
+      "qualityOfLife": 76,
+      "gniPppUsd": 25620,
+      "hdi": 0.765,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BA",
+      "name": "Bosnia and Herzegovina",
+      "incomeFactor": 0.2944,
+      "costOfLiving": 22,
+      "qualityOfLife": 78,
+      "gniPppUsd": 25100,
+      "hdi": 0.779,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "ME",
+      "name": "Montenegro",
+      "incomeFactor": 0.3984,
+      "costOfLiving": 23,
+      "qualityOfLife": 84,
+      "gniPppUsd": 33970,
+      "hdi": 0.844,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "GE",
+      "name": "Georgia",
+      "incomeFactor": 0.2986,
+      "costOfLiving": 20,
+      "qualityOfLife": 81,
+      "gniPppUsd": 25460,
+      "hdi": 0.814,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "AM",
+      "name": "Armenia",
+      "incomeFactor": 0.2586,
+      "costOfLiving": 22,
+      "qualityOfLife": 79,
+      "gniPppUsd": 22050,
+      "hdi": 0.786,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "AZ",
+      "name": "Azerbaijan",
+      "incomeFactor": 0.2847,
+      "costOfLiving": 17,
+      "qualityOfLife": 76,
+      "gniPppUsd": 24280,
+      "hdi": 0.76,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "MD",
+      "name": "Moldova",
+      "incomeFactor": 0.22,
+      "costOfLiving": 24,
+      "qualityOfLife": 76,
+      "gniPppUsd": 18760,
+      "hdi": 0.763,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "EC",
+      "name": "Ecuador",
+      "incomeFactor": 0.1808,
+      "costOfLiving": 26,
+      "qualityOfLife": 76,
+      "gniPppUsd": 15420,
+      "hdi": 0.765,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "GT",
+      "name": "Guatemala",
+      "incomeFactor": 0.1664,
+      "costOfLiving": 26,
+      "qualityOfLife": 63,
+      "gniPppUsd": 14190,
+      "hdi": 0.629,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "PY",
+      "name": "Paraguay",
+      "incomeFactor": 0.2099,
+      "costOfLiving": 21,
+      "qualityOfLife": 73,
+      "gniPppUsd": 17900,
+      "hdi": 0.731,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BO",
+      "name": "Bolivia",
+      "incomeFactor": 0.1481,
+      "costOfLiving": 21,
+      "qualityOfLife": 70,
+      "gniPppUsd": 12630,
+      "hdi": 0.698,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "JM",
+      "name": "Jamaica",
+      "incomeFactor": 0.1487,
+      "costOfLiving": 36,
+      "qualityOfLife": 71,
+      "gniPppUsd": 12680,
+      "hdi": 0.706,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "TT",
+      "name": "Trinidad and Tobago",
+      "incomeFactor": 0.4198,
+      "costOfLiving": 31,
+      "qualityOfLife": 81,
+      "gniPppUsd": 35800,
+      "hdi": 0.814,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "MN",
+      "name": "Mongolia",
+      "incomeFactor": 0.1996,
+      "costOfLiving": 21,
+      "qualityOfLife": 74,
+      "gniPppUsd": 17020,
+      "hdi": 0.741,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "incomeFactor": 0.0685,
+      "costOfLiving": 15,
+      "qualityOfLife": 60,
+      "gniPppUsd": 5840,
+      "hdi": 0.601,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "KH",
+      "name": "Cambodia",
+      "incomeFactor": 0.0929,
+      "costOfLiving": 20,
+      "qualityOfLife": 60,
+      "gniPppUsd": 7920,
+      "hdi": 0.6,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "UZ",
+      "name": "Uzbekistan",
+      "incomeFactor": 0.1482,
+      "costOfLiving": 16,
+      "qualityOfLife": 73,
+      "gniPppUsd": 12640,
+      "hdi": 0.727,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BN",
+      "name": "Brunei",
+      "incomeFactor": 1.0894,
+      "costOfLiving": 22,
+      "qualityOfLife": 82,
+      "gniPppUsd": 92890,
+      "hdi": 0.823,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "IQ",
+      "name": "Iraq",
+      "incomeFactor": 0.1706,
+      "costOfLiving": 25,
+      "qualityOfLife": 67,
+      "gniPppUsd": 14550,
+      "hdi": 0.673,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "SN",
+      "name": "Senegal",
+      "incomeFactor": 0.0564,
+      "costOfLiving": 20,
+      "qualityOfLife": 52,
+      "gniPppUsd": 4810,
+      "hdi": 0.517,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "UG",
+      "name": "Uganda",
+      "incomeFactor": 0.0374,
+      "costOfLiving": 20,
+      "qualityOfLife": 55,
+      "gniPppUsd": 3190,
+      "hdi": 0.55,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "ZM",
+      "name": "Zambia",
+      "incomeFactor": 0.0441,
+      "costOfLiving": 17,
+      "qualityOfLife": 57,
+      "gniPppUsd": 3760,
+      "hdi": 0.569,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "DZ",
+      "name": "Algeria",
+      "incomeFactor": 0.203,
+      "costOfLiving": 20,
+      "qualityOfLife": 74,
+      "gniPppUsd": 17310,
+      "hdi": 0.745,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BW",
+      "name": "Botswana",
+      "incomeFactor": 0.2376,
+      "costOfLiving": 22,
+      "qualityOfLife": 71,
+      "gniPppUsd": 20260,
+      "hdi": 0.708,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "NA",
+      "name": "Namibia",
+      "incomeFactor": 0.1329,
+      "costOfLiving": 23,
+      "qualityOfLife": 61,
+      "gniPppUsd": 11330,
+      "hdi": 0.61,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "FJ",
+      "name": "Fiji",
+      "incomeFactor": 0.1702,
+      "costOfLiving": 25,
+      "qualityOfLife": 73,
+      "gniPppUsd": 14510,
+      "hdi": 0.729,
       "years": {
         "gni": 2024,
         "hdi": 2022
