@@ -1,6 +1,6 @@
 {
   "nav": {
-    "brand": "SalaryMap",
+    "brand": "SalaryCompare",
     "menu": "Меню"
   },
   "hero": {
@@ -135,7 +135,7 @@
     "updated": "Обновлено {date}"
   },
   "seo": {
-    "homeTitle": "SalaryMap.ai: зарплаты мира на карте",
+    "homeTitle": "SalaryCompare.ai: зарплаты мира на карте",
     "homeDescription": "Исследуйте зарплаты по профессиям и странам с помощью интерактивных графиков.",
     "salaryTitle": "Зарплата: {occupation} по всему миру",
     "salaryDescription": "Где {occupation} зарабатывает больше всего и где действительно стоит жить?"

@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "SalaryMap.ai",
-    short_name: "SalaryMap",
+    name: "SalaryCompare.ai",
+    short_name: "SalaryCompare",
     description: "Visualizing the world's salaries by profession and country.",
     start_url: "/",
     display: "standalone",

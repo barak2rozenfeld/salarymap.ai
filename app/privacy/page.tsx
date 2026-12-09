@@ -4,12 +4,12 @@ import ContentShell from "@/components/ContentShell";
 import { abs, breadcrumbLd } from "@/lib/seo";
 
 const UPDATED = "December 9, 2026";
-const EMAIL = "hello@salarymap.ai";
+const EMAIL = "hello@salarycompare.ai";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How SalaryMap.ai handles data: cookies, analytics, advertising (Google AdSense), your choices and your rights under GDPR/CCPA.",
+    "How SalaryCompare.ai handles data: cookies, analytics, advertising (Google AdSense), your choices and your rights under GDPR/CCPA.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -33,9 +33,9 @@ export default function PrivacyPage() {
 
       <div className="mt-5 space-y-4 text-sm leading-relaxed text-text-muted">
         <p>
-          This Privacy Policy explains how <strong className="text-text">SalaryMap.ai</strong>{" "}
+          This Privacy Policy explains how <strong className="text-text">SalaryCompare.ai</strong>{" "}
           (&quot;we&quot;, &quot;us&quot;) handles information when you visit{" "}
-          <strong className="text-text">salarymap.ai</strong> (the &quot;Site&quot;). We keep
+          <strong className="text-text">salarycompare.ai</strong> (the &quot;Site&quot;). We keep
           things minimal: we do not require an account and we do not sell your
           personal information.
         </p>

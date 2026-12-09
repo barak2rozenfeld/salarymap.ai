@@ -1,4 +1,4 @@
-# PRD — SalaryMap.ai
+# PRD — SalaryCompare.ai
 
 ## 1. Summary
 A free, global, ad-supported information site that visualizes and compares salary

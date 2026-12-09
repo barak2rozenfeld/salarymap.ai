@@ -1,4 +1,4 @@
-# Shared Data Schema — SalaryMap.ai
+# Shared Data Schema — SalaryCompare.ai
 
 Single source of truth for data shape. Both the Python pipeline (producer) and the
 frontend (consumer) conform to this. All monetary values are **annual gross USD**

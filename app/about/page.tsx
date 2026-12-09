@@ -5,9 +5,9 @@ import { COUNTRIES, OCCUPATIONS, DATASET_META } from "@/lib/data";
 import { abs, breadcrumbLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "About SalaryMap.ai",
+  title: "About SalaryCompare.ai",
   description:
-    "What SalaryMap.ai is, how the salary estimates are built from public World Bank, UNDP and US BLS data, and how to read them.",
+    "What SalaryCompare.ai is, how the salary estimates are built from public World Bank, UNDP and US BLS data, and how to read them.",
   alternates: { canonical: "/about" },
 };
 
@@ -20,19 +20,19 @@ export default function AboutPage() {
     "@context": "https://schema.org",
     "@graph": [
       breadcrumbLd(crumbs),
-      { "@type": "AboutPage", url: abs("/about"), name: "About SalaryMap.ai" },
+      { "@type": "AboutPage", url: abs("/about"), name: "About SalaryCompare.ai" },
     ],
   };
 
   return (
     <ContentShell crumbs={crumbs} jsonLd={jsonLd}>
       <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-        About SalaryMap.ai
+        About SalaryCompare.ai
       </h1>
 
       <div className="mt-4 space-y-4 text-sm leading-relaxed text-text-muted">
         <p>
-          <strong className="text-text">SalaryMap.ai</strong> is a free, global
+          <strong className="text-text">SalaryCompare.ai</strong> is a free, global
           tool that visualises and compares salaries across{" "}
           {OCCUPATIONS.length} professions and {COUNTRIES.length} countries — in
           the context of cost of living and quality of life. Our goal is to make
@@ -77,7 +77,7 @@ export default function AboutPage() {
 
         <h2 className="pt-2 text-lg font-bold text-text">How we stay free</h2>
         <p>
-          SalaryMap.ai is supported by advertising. We don&apos;t sell your data,
+          SalaryCompare.ai is supported by advertising. We don&apos;t sell your data,
           require an account, or hide data behind a paywall. See our{" "}
           <Link href="/privacy" className="text-accent hover:underline">
             Privacy Policy

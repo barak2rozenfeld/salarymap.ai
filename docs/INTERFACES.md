@@ -1,4 +1,4 @@
-# Component & Module Interfaces — SalaryMap.ai
+# Component & Module Interfaces — SalaryCompare.ai
 
 Contracts between agents. Keep stable; changes need Architect sign-off.
 

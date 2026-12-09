@@ -1,4 +1,4 @@
-# AGENTS.md — SalaryMap.ai
+# AGENTS.md — SalaryCompare.ai
 
 Charter for AI agents working in this repo. Read this first.
 

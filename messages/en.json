@@ -1,6 +1,6 @@
 {
   "nav": {
-    "brand": "SalaryMap",
+    "brand": "SalaryCompare",
     "menu": "Menu"
   },
   "hero": {
@@ -135,7 +135,7 @@
     "updated": "Updated {date}"
   },
   "seo": {
-    "homeTitle": "SalaryMap.ai: Visualizing the World's Salaries",
+    "homeTitle": "SalaryCompare.ai: Visualizing the World's Salaries",
     "homeDescription": "Explore salaries by profession and country through interactive charts.",
     "salaryTitle": "{occupation} Salary Around the World",
     "salaryDescription": "Where does a {occupation} earn the most, and where is it actually worth living?"

@@ -1,6 +1,6 @@
 {
   "nav": {
-    "brand": "SalaryMap",
+    "brand": "SalaryCompare",
     "menu": "Menu"
   },
   "hero": {
@@ -135,7 +135,7 @@
     "updated": "Bijgewerkt op {date}"
   },
   "seo": {
-    "homeTitle": "SalaryMap.ai: de salarissen van de wereld in beeld",
+    "homeTitle": "SalaryCompare.ai: de salarissen van de wereld in beeld",
     "homeDescription": "Ontdek salarissen per beroep en land met interactieve grafieken.",
     "salaryTitle": "Salaris van {occupation} wereldwijd",
     "salaryDescription": "Waar verdient een {occupation} het meest, en waar is het echt de moeite waard om te wonen?"

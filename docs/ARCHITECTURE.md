@@ -1,4 +1,4 @@
-# System Architecture — SalaryMap.ai
+# System Architecture — SalaryCompare.ai
 
 ## Principles
 Static-first (SSG/ISR), lightweight, deterministic data pipeline, zero servers to

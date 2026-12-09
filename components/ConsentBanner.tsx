@@ -47,7 +47,7 @@ export default function ConsentBanner() {
     >
       <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs leading-relaxed text-text-muted">
-          We use cookies for analytics and advertising to keep SalaryMap.ai free.
+          We use cookies for analytics and advertising to keep SalaryCompare.ai free.
           See our{" "}
           <Link href="/cookies" className="text-accent hover:underline">
             Cookie Policy

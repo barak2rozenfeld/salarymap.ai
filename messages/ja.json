@@ -1,6 +1,6 @@
 {
   "nav": {
-    "brand": "SalaryMap",
+    "brand": "SalaryCompare",
     "menu": "メニュー"
   },
   "hero": {
@@ -135,7 +135,7 @@
     "updated": "更新日 {date}"
   },
   "seo": {
-    "homeTitle": "SalaryMap.ai：世界の給与を可視化",
+    "homeTitle": "SalaryCompare.ai：世界の給与を可視化",
     "homeDescription": "インタラクティブなグラフで、職業別・国別の給与を探索しましょう。",
     "salaryTitle": "{occupation}の世界の給与",
     "salaryDescription": "{occupation}はどこで最も稼げ、どこが本当に住む価値があるのか？"

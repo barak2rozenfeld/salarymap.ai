@@ -1,4 +1,4 @@
-# TASKS — SalaryMap.ai
+# TASKS — SalaryCompare.ai
 
 Status: ✅ done · 🔄 in progress · ⬜ todo · 🔒 blocked
 Owners: ARCH, RES(Research), DE(Data Eng), FE(Frontend), SEO, MON, DEVOPS, QA

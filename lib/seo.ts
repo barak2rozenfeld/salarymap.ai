@@ -1,5 +1,5 @@
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://salarymap.ai";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://salarycompare.ai";
 
 /** Absolute URL for canonical/OG/JSON-LD. `path` must start with "/". */
 export function abs(path: string): string {

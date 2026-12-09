@@ -15,8 +15,8 @@ const inter = Inter({
 const N_COUNTRIES = COUNTRIES.length;
 const N_JOBS = OCCUPATIONS.length;
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://salarymap.ai";
-const TITLE = "SalaryMap.ai: Visualizing the World's Salaries";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://salarycompare.ai";
+const TITLE = "SalaryCompare.ai: Visualizing the World's Salaries";
 const DESCRIPTION =
   `Compare salaries for ${N_JOBS}+ professions across ${N_COUNTRIES} countries through interactive charts. See where a software engineer, AI engineer or nurse earns the most, and where it's actually worth living, built from World Bank, UNDP and US BLS data.`;
 
@@ -24,10 +24,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: TITLE,
-    template: "%s · SalaryMap.ai",
+    template: "%s · SalaryCompare.ai",
   },
   description: DESCRIPTION,
-  applicationName: "SalaryMap.ai",
+  applicationName: "SalaryCompare.ai",
   keywords: [
     "salary comparison",
     "salary by country",
@@ -40,13 +40,13 @@ export const metadata: Metadata = {
     "global salaries",
     "salary map",
   ],
-  authors: [{ name: "SalaryMap.ai" }],
+  authors: [{ name: "SalaryCompare.ai" }],
   alternates: { canonical: "/" },
   openGraph: {
     title: TITLE,
     description: `Salary vs. quality of life, visualized across ${N_COUNTRIES} countries and ${N_JOBS}+ professions. Explore where each job is worth the most.`,
     url: "/",
-    siteName: "SalaryMap.ai",
+    siteName: "SalaryCompare.ai",
     locale: "en_US",
     type: "website",
   },

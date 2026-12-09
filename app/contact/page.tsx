@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import ContentShell from "@/components/ContentShell";
 import { abs, breadcrumbLd } from "@/lib/seo";
 
-const EMAIL = "hello@salarymap.ai";
+const EMAIL = "hello@salarycompare.ai";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with SalaryMap.ai — questions, data corrections, partnership and advertising enquiries.",
+    "Get in touch with SalaryCompare.ai — questions, data corrections, partnership and advertising enquiries.",
   alternates: { canonical: "/contact" },
 };
 
@@ -23,7 +23,7 @@ export default function ContactPage() {
       {
         "@type": "ContactPage",
         url: abs("/contact"),
-        name: "Contact SalaryMap.ai",
+        name: "Contact SalaryCompare.ai",
         email: EMAIL,
       },
     ],

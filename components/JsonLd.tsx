@@ -1,6 +1,6 @@
 import { COUNTRIES, DATASET_META, OCCUPATIONS } from "@/lib/data";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://salarymap.ai";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://salarycompare.ai";
 
 // Server component: emits WebSite + Dataset structured data for rich results.
 export default function JsonLd() {
@@ -9,7 +9,7 @@ export default function JsonLd() {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: "SalaryMap.ai",
+      name: "SalaryCompare.ai",
       description:
         "Interactive salary comparison by profession and country, in the context of cost of living and quality of life.",
       inLanguage: "en",
@@ -21,7 +21,7 @@ export default function JsonLd() {
       description: DATASET_META.methodology,
       url: SITE_URL,
       isAccessibleForFree: true,
-      creator: { "@type": "Organization", name: "SalaryMap.ai", url: SITE_URL },
+      creator: { "@type": "Organization", name: "SalaryCompare.ai", url: SITE_URL },
       keywords: [
         "salary comparison",
         "salary by country",

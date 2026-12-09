@@ -4,12 +4,12 @@ import ContentShell from "@/components/ContentShell";
 import { abs, breadcrumbLd } from "@/lib/seo";
 
 const UPDATED = "December 9, 2026";
-const EMAIL = "hello@salarymap.ai";
+const EMAIL = "hello@salarycompare.ai";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
   description:
-    "The terms governing your use of SalaryMap.ai, including the important disclaimer that all salary figures are modelled estimates.",
+    "The terms governing your use of SalaryCompare.ai, including the important disclaimer that all salary figures are modelled estimates.",
   alternates: { canonical: "/terms" },
 };
 
@@ -33,7 +33,7 @@ export default function TermsPage() {
 
       <div className="mt-5 space-y-4 text-sm leading-relaxed text-text-muted">
         <p>
-          By accessing <strong className="text-text">salarymap.ai</strong> (the
+          By accessing <strong className="text-text">salarycompare.ai</strong> (the
           &quot;Site&quot;) you agree to these Terms of Use. If you do not agree,
           please do not use the Site.
         </p>
@@ -58,14 +58,14 @@ export default function TermsPage() {
 
         <h2 className="pt-2 text-lg font-bold text-text">Limitation of liability</h2>
         <p>
-          To the fullest extent permitted by law, SalaryMap.ai is not liable for any
+          To the fullest extent permitted by law, SalaryCompare.ai is not liable for any
           damages arising from your use of, or reliance on, the Site or its content.
         </p>
 
         <h2 className="pt-2 text-lg font-bold text-text">Intellectual property</h2>
         <p>
           The Site&apos;s design, text and original compilations are owned by
-          SalaryMap.ai. Underlying public data remains subject to the licenses of its
+          SalaryCompare.ai. Underlying public data remains subject to the licenses of its
           respective sources (see{" "}
           <Link href="/about" className="text-accent hover:underline">
             About

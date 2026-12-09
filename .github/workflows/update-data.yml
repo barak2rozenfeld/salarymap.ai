@@ -34,7 +34,7 @@ jobs:
         run: |
           if [[ -n "$(git status --porcelain data/dataset.json)" ]]; then
             git config user.name "salarymap-bot"
-            git config user.email "bot@salarymap.ai"
+            git config user.email "bot@salarycompare.ai"
             git add data/dataset.json
             git commit -m "chore(data): refresh dataset from public sources"
             git push

@@ -1,6 +1,6 @@
 {
   "nav": {
-    "brand": "SalaryMap",
+    "brand": "SalaryCompare",
     "menu": "תפריט"
   },
   "hero": {
@@ -135,7 +135,7 @@
     "updated": "עודכן {date}"
   },
   "seo": {
-    "homeTitle": "SalaryMap.ai: ויזואליזציה של שכר בעולם",
+    "homeTitle": "SalaryCompare.ai: ויזואליזציה של שכר בעולם",
     "homeDescription": "חקרו שכר לפי מקצוע ומדינה באמצעות גרפים אינטראקטיביים.",
     "salaryTitle": "שכר {occupation} ברחבי העולם",
     "salaryDescription": "היכן {occupation} מרוויח הכי הרבה, ואיפה באמת כדאי לחיות?"

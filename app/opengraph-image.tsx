@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "SalaryMap.ai: Visualizing the World's Salaries";
+export const alt = "SalaryCompare.ai: Visualizing the World's Salaries";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -40,7 +40,7 @@ export default function OpengraphImage() {
             ↗
           </div>
           <div style={{ display: "flex", fontSize: 34, fontWeight: 700 }}>
-            SalaryMap<span style={{ color: "#34e3b0" }}>.ai</span>
+            SalaryCompare<span style={{ color: "#34e3b0" }}>.ai</span>
           </div>
         </div>
 

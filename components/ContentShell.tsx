@@ -28,7 +28,7 @@ export default function ContentShell({
 
       <header className="mb-5 flex items-center justify-between px-1">
         <Link href="/" className="text-lg font-bold tracking-tight">
-          SalaryMap<span className="text-accent">.ai</span>
+          SalaryCompare<span className="text-accent">.ai</span>
         </Link>
         <nav className="flex items-center gap-4 text-sm text-text-muted">
           <Link href="/professions" className="transition-colors hover:text-text">

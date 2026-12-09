@@ -4,12 +4,12 @@ import ContentShell from "@/components/ContentShell";
 import { abs, breadcrumbLd } from "@/lib/seo";
 
 const UPDATED = "December 9, 2026";
-const EMAIL = "hello@salarymap.ai";
+const EMAIL = "hello@salarycompare.ai";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
-    "What cookies SalaryMap.ai uses (essential, analytics, advertising), why, and how to control or withdraw your consent.",
+    "What cookies SalaryCompare.ai uses (essential, analytics, advertising), why, and how to control or withdraw your consent.",
   alternates: { canonical: "/cookies" },
 };
 
@@ -17,7 +17,7 @@ const ROWS = [
   {
     type: "Essential",
     purpose: "Remember your language and consent choice. Always on — the Site can't work without them.",
-    who: "SalaryMap.ai (local storage)",
+    who: "SalaryCompare.ai (local storage)",
   },
   {
     type: "Analytics",

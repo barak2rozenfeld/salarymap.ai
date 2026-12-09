@@ -1,6 +1,6 @@
 {
   "nav": {
-    "brand": "SalaryMap",
+    "brand": "SalaryCompare",
     "menu": "القائمة"
   },
   "hero": {
@@ -135,7 +135,7 @@
     "updated": "آخر تحديث في {date}"
   },
   "seo": {
-    "homeTitle": "SalaryMap.ai: تصوّر رواتب العالم",
+    "homeTitle": "SalaryCompare.ai: تصوّر رواتب العالم",
     "homeDescription": "استكشف الرواتب حسب المهنة والدولة عبر مخططات تفاعلية.",
     "salaryTitle": "راتب {occupation} حول العالم",
     "salaryDescription": "أين يكسب {occupation} الأكثر، وأين يستحق العيش فعلًا؟"

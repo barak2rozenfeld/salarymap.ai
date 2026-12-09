@@ -1,6 +1,6 @@
 {
   "nav": {
-    "brand": "SalaryMap",
+    "brand": "SalaryCompare",
     "menu": "菜单"
   },
   "hero": {
@@ -135,7 +135,7 @@
     "updated": "更新于 {date}"
   },
   "seo": {
-    "homeTitle": "SalaryMap.ai：全球薪资可视化",
+    "homeTitle": "SalaryCompare.ai：全球薪资可视化",
     "homeDescription": "通过交互式图表探索各职业、各国家的薪资。",
     "salaryTitle": "{occupation}在全球的薪资",
     "salaryDescription": "{occupation}在哪里收入最高？哪里才真正值得生活？"

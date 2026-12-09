@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SalaryMap.ai — real data builder (deterministic, idempotent).
+SalaryCompare.ai — real data builder (deterministic, idempotent).
 
 Pulls ONLY real, commercially/AdSense-compatible public sources and writes
 data/dataset.json with full provenance meta. No fabricated numbers; where a
@@ -25,7 +25,7 @@ import urllib.request
 import zipfile
 from datetime import datetime, timezone
 
-UA = {"User-Agent": "Mozilla/5.0 SalaryMapBot (+https://salarymap.ai)"}
+UA = {"User-Agent": "Mozilla/5.0 SalaryCompareBot (+https://salarycompare.ai)"}
 CTX = ssl.create_default_context()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "dataset.json")
