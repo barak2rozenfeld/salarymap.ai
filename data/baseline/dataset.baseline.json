@@ -1,0 +1,3092 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-09T07:52:56Z",
+    "currency": "USD",
+    "measure": "gross annual; US medians (BLS) scaled by national income level",
+    "methodology": "salary(occupation, country) = US median annual wage (BLS OEWS 2023) × income_factor(country), where income_factor = GNI per capita PPP (World Bank) relative to the US. Cost of living = relative price level (World Bank PPP ÷ exchange rate, US baseline 60). Quality of life = UNDP HDI × 100. Per-country-per-occupation values are ESTIMATES, not directly measured.",
+    "sources": [
+      {
+        "id": "worldbank",
+        "name": "World Bank (World Development Indicators)",
+        "indicators": [
+          "NY.GNP.PCAP.PP.CD",
+          "PA.NUS.PPP",
+          "PA.NUS.FCRF"
+        ],
+        "license": "CC BY 4.0",
+        "url": "https://data.worldbank.org/"
+      },
+      {
+        "id": "undp",
+        "name": "UNDP Human Development Report (HDI)",
+        "license": "CC BY 3.0 IGO",
+        "url": "https://hdr.undp.org/"
+      },
+      {
+        "id": "bls",
+        "name": "US BLS Occupational Employment and Wage Statistics (OEWS) May 2023",
+        "license": "Public domain",
+        "url": "https://www.bls.gov/oes/"
+      }
+    ]
+  },
+  "countries": [
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "incomeFactor": 1.1074,
+      "costOfLiving": 66,
+      "qualityOfLife": 97,
+      "gniPppUsd": 94430,
+      "hdi": 0.967,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "incomeFactor": 1.0,
+      "costOfLiving": 60,
+      "qualityOfLife": 93,
+      "gniPppUsd": 85270,
+      "hdi": 0.927,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "DK",
+      "name": "Denmark",
+      "incomeFactor": 0.9796,
+      "costOfLiving": 53,
+      "qualityOfLife": 95,
+      "gniPppUsd": 83530,
+      "hdi": 0.952,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "incomeFactor": 0.8162,
+      "costOfLiving": 54,
+      "qualityOfLife": 95,
+      "gniPppUsd": 69600,
+      "hdi": 0.946,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "incomeFactor": 0.8972,
+      "costOfLiving": 46,
+      "qualityOfLife": 95,
+      "gniPppUsd": 76500,
+      "hdi": 0.95,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "incomeFactor": 0.9905,
+      "costOfLiving": 48,
+      "qualityOfLife": 95,
+      "gniPppUsd": 84460,
+      "hdi": 0.946,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "incomeFactor": 0.756,
+      "costOfLiving": 50,
+      "qualityOfLife": 94,
+      "gniPppUsd": 64460,
+      "hdi": 0.935,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "incomeFactor": 0.7297,
+      "costOfLiving": 51,
+      "qualityOfLife": 94,
+      "gniPppUsd": 62220,
+      "hdi": 0.94,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "incomeFactor": 0.8756,
+      "costOfLiving": 48,
+      "qualityOfLife": 95,
+      "gniPppUsd": 74660,
+      "hdi": 0.952,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "FI",
+      "name": "Finland",
+      "incomeFactor": 0.7633,
+      "costOfLiving": 49,
+      "qualityOfLife": 94,
+      "gniPppUsd": 65090,
+      "hdi": 0.942,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "incomeFactor": 1.2404,
+      "costOfLiving": 48,
+      "qualityOfLife": 95,
+      "gniPppUsd": 105770,
+      "hdi": 0.95,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "incomeFactor": 1.485,
+      "costOfLiving": 37,
+      "qualityOfLife": 95,
+      "gniPppUsd": 126630,
+      "hdi": 0.949,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "IL",
+      "name": "Israel",
+      "incomeFactor": 0.668,
+      "costOfLiving": 57,
+      "qualityOfLife": 92,
+      "gniPppUsd": 56960,
+      "hdi": 0.915,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "incomeFactor": 0.6737,
+      "costOfLiving": 37,
+      "qualityOfLife": 92,
+      "gniPppUsd": 57450,
+      "hdi": 0.92,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "incomeFactor": 0.6793,
+      "costOfLiving": 37,
+      "qualityOfLife": 91,
+      "gniPppUsd": 57920,
+      "hdi": 0.911,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "PT",
+      "name": "Portugal",
+      "incomeFactor": 0.6044,
+      "costOfLiving": 34,
+      "qualityOfLife": 87,
+      "gniPppUsd": 51540,
+      "hdi": 0.874,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "incomeFactor": 0.7474,
+      "costOfLiving": 44,
+      "qualityOfLife": 91,
+      "gniPppUsd": 63730,
+      "hdi": 0.91,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "incomeFactor": 0.729,
+      "costOfLiving": 39,
+      "qualityOfLife": 91,
+      "gniPppUsd": 62160,
+      "hdi": 0.906,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "NO",
+      "name": "Norway",
+      "incomeFactor": 1.2777,
+      "costOfLiving": 51,
+      "qualityOfLife": 97,
+      "gniPppUsd": 108950,
+      "hdi": 0.966,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "AT",
+      "name": "Austria",
+      "incomeFactor": 0.8869,
+      "costOfLiving": 46,
+      "qualityOfLife": 93,
+      "gniPppUsd": 75630,
+      "hdi": 0.926,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BE",
+      "name": "Belgium",
+      "incomeFactor": 0.8852,
+      "costOfLiving": 46,
+      "qualityOfLife": 94,
+      "gniPppUsd": 75480,
+      "hdi": 0.942,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "LU",
+      "name": "Luxembourg",
+      "incomeFactor": 1.1971,
+      "costOfLiving": 53,
+      "qualityOfLife": 93,
+      "gniPppUsd": 102080,
+      "hdi": 0.927,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "incomeFactor": 0.6364,
+      "costOfLiving": 53,
+      "qualityOfLife": 94,
+      "gniPppUsd": 54270,
+      "hdi": 0.939,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "incomeFactor": 0.7263,
+      "costOfLiving": 36,
+      "qualityOfLife": 93,
+      "gniPppUsd": 61930,
+      "hdi": 0.929,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "PL",
+      "name": "Poland",
+      "incomeFactor": 0.581,
+      "costOfLiving": 29,
+      "qualityOfLife": 88,
+      "gniPppUsd": 49540,
+      "hdi": 0.881,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "CZ",
+      "name": "Czechia",
+      "incomeFactor": 0.654,
+      "costOfLiving": 33,
+      "qualityOfLife": 90,
+      "gniPppUsd": 55770,
+      "hdi": 0.895,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "GR",
+      "name": "Greece",
+      "incomeFactor": 0.5032,
+      "costOfLiving": 33,
+      "qualityOfLife": 89,
+      "gniPppUsd": 42910,
+      "hdi": 0.893,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "incomeFactor": 0.9574,
+      "costOfLiving": 38,
+      "qualityOfLife": 94,
+      "gniPppUsd": 81640,
+      "hdi": 0.937,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "incomeFactor": 0.8495,
+      "costOfLiving": 30,
+      "qualityOfLife": 88,
+      "gniPppUsd": 72440,
+      "hdi": 0.875,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "incomeFactor": 0.1241,
+      "costOfLiving": 15,
+      "qualityOfLife": 64,
+      "gniPppUsd": 10580,
+      "hdi": 0.644,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "incomeFactor": 0.3161,
+      "costOfLiving": 29,
+      "qualityOfLife": 79,
+      "gniPppUsd": 26950,
+      "hdi": 0.788,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "incomeFactor": 0.2535,
+      "costOfLiving": 28,
+      "qualityOfLife": 76,
+      "gniPppUsd": 21620,
+      "hdi": 0.76,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "incomeFactor": 0.2944,
+      "costOfLiving": 33,
+      "qualityOfLife": 78,
+      "gniPppUsd": 25100,
+      "hdi": 0.781,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "incomeFactor": 0.1779,
+      "costOfLiving": 24,
+      "qualityOfLife": 72,
+      "gniPppUsd": 15170,
+      "hdi": 0.717,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "TR",
+      "name": "Türkiye",
+      "incomeFactor": 0.522,
+      "costOfLiving": 21,
+      "qualityOfLife": 86,
+      "gniPppUsd": 44510,
+      "hdi": 0.855,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "incomeFactor": 0.3501,
+      "costOfLiving": 28,
+      "qualityOfLife": 85,
+      "gniPppUsd": 29850,
+      "hdi": 0.849,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "incomeFactor": 0.1882,
+      "costOfLiving": 18,
+      "qualityOfLife": 71,
+      "gniPppUsd": 16050,
+      "hdi": 0.713,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "incomeFactor": 0.2827,
+      "costOfLiving": 18,
+      "qualityOfLife": 80,
+      "gniPppUsd": 24110,
+      "hdi": 0.803,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "incomeFactor": 0.1859,
+      "costOfLiving": 17,
+      "qualityOfLife": 73,
+      "gniPppUsd": 15850,
+      "hdi": 0.726,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "incomeFactor": 0.1566,
+      "costOfLiving": 20,
+      "qualityOfLife": 71,
+      "gniPppUsd": 13350,
+      "hdi": 0.71,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "IS",
+      "name": "Iceland",
+      "incomeFactor": 0.9713,
+      "costOfLiving": 62,
+      "qualityOfLife": 96,
+      "gniPppUsd": 82820,
+      "hdi": 0.959,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "EE",
+      "name": "Estonia",
+      "incomeFactor": 0.5791,
+      "costOfLiving": 37,
+      "qualityOfLife": 90,
+      "gniPppUsd": 49380,
+      "hdi": 0.899,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "LT",
+      "name": "Lithuania",
+      "incomeFactor": 0.6372,
+      "costOfLiving": 32,
+      "qualityOfLife": 88,
+      "gniPppUsd": 54330,
+      "hdi": 0.879,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "LV",
+      "name": "Latvia",
+      "incomeFactor": 0.5002,
+      "costOfLiving": 32,
+      "qualityOfLife": 88,
+      "gniPppUsd": 42650,
+      "hdi": 0.879,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "SI",
+      "name": "Slovenia",
+      "incomeFactor": 0.668,
+      "costOfLiving": 36,
+      "qualityOfLife": 93,
+      "gniPppUsd": 56960,
+      "hdi": 0.926,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "SK",
+      "name": "Slovakia",
+      "incomeFactor": 0.5429,
+      "costOfLiving": 33,
+      "qualityOfLife": 86,
+      "gniPppUsd": 46290,
+      "hdi": 0.855,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "HU",
+      "name": "Hungary",
+      "incomeFactor": 0.5582,
+      "costOfLiving": 29,
+      "qualityOfLife": 85,
+      "gniPppUsd": 47600,
+      "hdi": 0.851,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "RO",
+      "name": "Romania",
+      "incomeFactor": 0.562,
+      "costOfLiving": 25,
+      "qualityOfLife": 83,
+      "gniPppUsd": 47920,
+      "hdi": 0.827,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BG",
+      "name": "Bulgaria",
+      "incomeFactor": 0.4673,
+      "costOfLiving": 13,
+      "qualityOfLife": 80,
+      "gniPppUsd": 39850,
+      "hdi": 0.799,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "HR",
+      "name": "Croatia",
+      "incomeFactor": 0.5829,
+      "costOfLiving": 29,
+      "qualityOfLife": 88,
+      "gniPppUsd": 49700,
+      "hdi": 0.878,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "HK",
+      "name": "Hong Kong SAR",
+      "incomeFactor": 0.9715,
+      "costOfLiving": 43,
+      "qualityOfLife": 96,
+      "gniPppUsd": 82840,
+      "hdi": 0.956,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
+      "incomeFactor": 1.4349,
+      "costOfLiving": 36,
+      "qualityOfLife": 88,
+      "gniPppUsd": 122350,
+      "hdi": 0.875,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "KW",
+      "name": "Kuwait",
+      "incomeFactor": 0.751,
+      "costOfLiving": 37,
+      "qualityOfLife": 85,
+      "gniPppUsd": 64040,
+      "hdi": 0.847,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
+      "incomeFactor": 0.4399,
+      "costOfLiving": 18,
+      "qualityOfLife": 81,
+      "gniPppUsd": 37510,
+      "hdi": 0.807,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "CL",
+      "name": "Chile",
+      "incomeFactor": 0.4033,
+      "costOfLiving": 28,
+      "qualityOfLife": 86,
+      "gniPppUsd": 34390,
+      "hdi": 0.86,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "incomeFactor": 0.2592,
+      "costOfLiving": 21,
+      "qualityOfLife": 76,
+      "gniPppUsd": 22100,
+      "hdi": 0.758,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "PE",
+      "name": "Peru",
+      "incomeFactor": 0.1975,
+      "costOfLiving": 29,
+      "qualityOfLife": 76,
+      "gniPppUsd": 16840,
+      "hdi": 0.762,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "EG",
+      "name": "Egypt",
+      "incomeFactor": 0.2141,
+      "costOfLiving": 8,
+      "qualityOfLife": 73,
+      "gniPppUsd": 18260,
+      "hdi": 0.728,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "MA",
+      "name": "Morocco",
+      "incomeFactor": 0.1206,
+      "costOfLiving": 24,
+      "qualityOfLife": 70,
+      "gniPppUsd": 10280,
+      "hdi": 0.698,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "KE",
+      "name": "Kenya",
+      "incomeFactor": 0.0762,
+      "costOfLiving": 19,
+      "qualityOfLife": 60,
+      "gniPppUsd": 6500,
+      "hdi": 0.601,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "incomeFactor": 0.1044,
+      "costOfLiving": 7,
+      "qualityOfLife": 55,
+      "gniPppUsd": 8900,
+      "hdi": 0.548,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "incomeFactor": 0.0717,
+      "costOfLiving": 14,
+      "qualityOfLife": 54,
+      "gniPppUsd": 6110,
+      "hdi": 0.54,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "incomeFactor": 0.1182,
+      "costOfLiving": 15,
+      "qualityOfLife": 67,
+      "gniPppUsd": 10080,
+      "hdi": 0.67,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "UA",
+      "name": "Ukraine",
+      "incomeFactor": 0.2192,
+      "costOfLiving": 17,
+      "qualityOfLife": 73,
+      "gniPppUsd": 18690,
+      "hdi": 0.734,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "CY",
+      "name": "Cyprus",
+      "incomeFactor": 0.6591,
+      "costOfLiving": 37,
+      "qualityOfLife": 91,
+      "gniPppUsd": 56200,
+      "hdi": 0.907,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "MT",
+      "name": "Malta",
+      "incomeFactor": 0.7194,
+      "costOfLiving": 38,
+      "qualityOfLife": 92,
+      "gniPppUsd": 61340,
+      "hdi": 0.915,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "RS",
+      "name": "Serbia",
+      "incomeFactor": 0.3609,
+      "costOfLiving": 25,
+      "qualityOfLife": 80,
+      "gniPppUsd": 30770,
+      "hdi": 0.805,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "CR",
+      "name": "Costa Rica",
+      "incomeFactor": 0.3399,
+      "costOfLiving": 36,
+      "qualityOfLife": 81,
+      "gniPppUsd": 28980,
+      "hdi": 0.806,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "UY",
+      "name": "Uruguay",
+      "incomeFactor": 0.4031,
+      "costOfLiving": 40,
+      "qualityOfLife": 83,
+      "gniPppUsd": 34370,
+      "hdi": 0.83,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "PA",
+      "name": "Panama",
+      "incomeFactor": 0.4598,
+      "costOfLiving": 28,
+      "qualityOfLife": 82,
+      "gniPppUsd": 39210,
+      "hdi": 0.82,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "DO",
+      "name": "Dominican Republic",
+      "incomeFactor": 0.3068,
+      "costOfLiving": 24,
+      "qualityOfLife": 77,
+      "gniPppUsd": 26160,
+      "hdi": 0.766,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BH",
+      "name": "Bahrain",
+      "incomeFactor": 0.7331,
+      "costOfLiving": 27,
+      "qualityOfLife": 89,
+      "gniPppUsd": 62510,
+      "hdi": 0.888,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "OM",
+      "name": "Oman",
+      "incomeFactor": 0.4619,
+      "costOfLiving": 29,
+      "qualityOfLife": 82,
+      "gniPppUsd": 39390,
+      "hdi": 0.819,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "JO",
+      "name": "Jordan",
+      "incomeFactor": 0.1369,
+      "costOfLiving": 26,
+      "qualityOfLife": 74,
+      "gniPppUsd": 11670,
+      "hdi": 0.736,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "KZ",
+      "name": "Kazakhstan",
+      "incomeFactor": 0.4418,
+      "costOfLiving": 21,
+      "qualityOfLife": 80,
+      "gniPppUsd": 37670,
+      "hdi": 0.802,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "incomeFactor": 0.1793,
+      "costOfLiving": 17,
+      "qualityOfLife": 78,
+      "gniPppUsd": 15290,
+      "hdi": 0.78,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "GH",
+      "name": "Ghana",
+      "incomeFactor": 0.0884,
+      "costOfLiving": 18,
+      "qualityOfLife": 60,
+      "gniPppUsd": 7540,
+      "hdi": 0.602,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "TN",
+      "name": "Tunisia",
+      "incomeFactor": 0.1672,
+      "costOfLiving": 17,
+      "qualityOfLife": 73,
+      "gniPppUsd": 14260,
+      "hdi": 0.732,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "ET",
+      "name": "Ethiopia",
+      "incomeFactor": 0.0386,
+      "costOfLiving": 20,
+      "qualityOfLife": 49,
+      "gniPppUsd": 3290,
+      "hdi": 0.492,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "TZ",
+      "name": "Tanzania",
+      "incomeFactor": 0.0484,
+      "costOfLiving": 17,
+      "qualityOfLife": 53,
+      "gniPppUsd": 4130,
+      "hdi": 0.532,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "AL",
+      "name": "Albania",
+      "incomeFactor": 0.3108,
+      "costOfLiving": 26,
+      "qualityOfLife": 79,
+      "gniPppUsd": 26500,
+      "hdi": 0.789,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "MK",
+      "name": "North Macedonia",
+      "incomeFactor": 0.3005,
+      "costOfLiving": 21,
+      "qualityOfLife": 76,
+      "gniPppUsd": 25620,
+      "hdi": 0.765,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BA",
+      "name": "Bosnia and Herzegovina",
+      "incomeFactor": 0.2944,
+      "costOfLiving": 22,
+      "qualityOfLife": 78,
+      "gniPppUsd": 25100,
+      "hdi": 0.779,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "ME",
+      "name": "Montenegro",
+      "incomeFactor": 0.3984,
+      "costOfLiving": 23,
+      "qualityOfLife": 84,
+      "gniPppUsd": 33970,
+      "hdi": 0.844,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "GE",
+      "name": "Georgia",
+      "incomeFactor": 0.2986,
+      "costOfLiving": 20,
+      "qualityOfLife": 81,
+      "gniPppUsd": 25460,
+      "hdi": 0.814,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "AM",
+      "name": "Armenia",
+      "incomeFactor": 0.2586,
+      "costOfLiving": 22,
+      "qualityOfLife": 79,
+      "gniPppUsd": 22050,
+      "hdi": 0.786,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "AZ",
+      "name": "Azerbaijan",
+      "incomeFactor": 0.2847,
+      "costOfLiving": 17,
+      "qualityOfLife": 76,
+      "gniPppUsd": 24280,
+      "hdi": 0.76,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "MD",
+      "name": "Moldova",
+      "incomeFactor": 0.22,
+      "costOfLiving": 24,
+      "qualityOfLife": 76,
+      "gniPppUsd": 18760,
+      "hdi": 0.763,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "EC",
+      "name": "Ecuador",
+      "incomeFactor": 0.1808,
+      "costOfLiving": 26,
+      "qualityOfLife": 76,
+      "gniPppUsd": 15420,
+      "hdi": 0.765,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "GT",
+      "name": "Guatemala",
+      "incomeFactor": 0.1664,
+      "costOfLiving": 26,
+      "qualityOfLife": 63,
+      "gniPppUsd": 14190,
+      "hdi": 0.629,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "PY",
+      "name": "Paraguay",
+      "incomeFactor": 0.2099,
+      "costOfLiving": 21,
+      "qualityOfLife": 73,
+      "gniPppUsd": 17900,
+      "hdi": 0.731,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BO",
+      "name": "Bolivia",
+      "incomeFactor": 0.1481,
+      "costOfLiving": 21,
+      "qualityOfLife": 70,
+      "gniPppUsd": 12630,
+      "hdi": 0.698,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "JM",
+      "name": "Jamaica",
+      "incomeFactor": 0.1487,
+      "costOfLiving": 36,
+      "qualityOfLife": 71,
+      "gniPppUsd": 12680,
+      "hdi": 0.706,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "TT",
+      "name": "Trinidad and Tobago",
+      "incomeFactor": 0.4198,
+      "costOfLiving": 31,
+      "qualityOfLife": 81,
+      "gniPppUsd": 35800,
+      "hdi": 0.814,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "MN",
+      "name": "Mongolia",
+      "incomeFactor": 0.1996,
+      "costOfLiving": 21,
+      "qualityOfLife": 74,
+      "gniPppUsd": 17020,
+      "hdi": 0.741,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "incomeFactor": 0.0685,
+      "costOfLiving": 15,
+      "qualityOfLife": 60,
+      "gniPppUsd": 5840,
+      "hdi": 0.601,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "KH",
+      "name": "Cambodia",
+      "incomeFactor": 0.0929,
+      "costOfLiving": 20,
+      "qualityOfLife": 60,
+      "gniPppUsd": 7920,
+      "hdi": 0.6,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "UZ",
+      "name": "Uzbekistan",
+      "incomeFactor": 0.1482,
+      "costOfLiving": 16,
+      "qualityOfLife": 73,
+      "gniPppUsd": 12640,
+      "hdi": 0.727,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BN",
+      "name": "Brunei",
+      "incomeFactor": 1.0894,
+      "costOfLiving": 22,
+      "qualityOfLife": 82,
+      "gniPppUsd": 92890,
+      "hdi": 0.823,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "IQ",
+      "name": "Iraq",
+      "incomeFactor": 0.1706,
+      "costOfLiving": 25,
+      "qualityOfLife": 67,
+      "gniPppUsd": 14550,
+      "hdi": 0.673,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "SN",
+      "name": "Senegal",
+      "incomeFactor": 0.0564,
+      "costOfLiving": 20,
+      "qualityOfLife": 52,
+      "gniPppUsd": 4810,
+      "hdi": 0.517,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "UG",
+      "name": "Uganda",
+      "incomeFactor": 0.0374,
+      "costOfLiving": 20,
+      "qualityOfLife": 55,
+      "gniPppUsd": 3190,
+      "hdi": 0.55,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "ZM",
+      "name": "Zambia",
+      "incomeFactor": 0.0441,
+      "costOfLiving": 17,
+      "qualityOfLife": 57,
+      "gniPppUsd": 3760,
+      "hdi": 0.569,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "DZ",
+      "name": "Algeria",
+      "incomeFactor": 0.203,
+      "costOfLiving": 20,
+      "qualityOfLife": 74,
+      "gniPppUsd": 17310,
+      "hdi": 0.745,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BW",
+      "name": "Botswana",
+      "incomeFactor": 0.2376,
+      "costOfLiving": 22,
+      "qualityOfLife": 71,
+      "gniPppUsd": 20260,
+      "hdi": 0.708,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "NA",
+      "name": "Namibia",
+      "incomeFactor": 0.1329,
+      "costOfLiving": 23,
+      "qualityOfLife": 61,
+      "gniPppUsd": 11330,
+      "hdi": 0.61,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "FJ",
+      "name": "Fiji",
+      "incomeFactor": 0.1702,
+      "costOfLiving": 25,
+      "qualityOfLife": 73,
+      "gniPppUsd": 14510,
+      "hdi": 0.729,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "RU",
+      "name": "Russia",
+      "incomeFactor": 0.5522,
+      "costOfLiving": 19,
+      "qualityOfLife": 82,
+      "gniPppUsd": 47090,
+      "hdi": 0.821,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BY",
+      "name": "Belarus",
+      "incomeFactor": 0.3809,
+      "costOfLiving": 16,
+      "qualityOfLife": 80,
+      "gniPppUsd": 32480,
+      "hdi": 0.801,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "SV",
+      "name": "El Salvador",
+      "incomeFactor": 0.1454,
+      "costOfLiving": 25,
+      "qualityOfLife": 67,
+      "gniPppUsd": 12400,
+      "hdi": 0.674,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "HN",
+      "name": "Honduras",
+      "incomeFactor": 0.0813,
+      "costOfLiving": 27,
+      "qualityOfLife": 62,
+      "gniPppUsd": 6930,
+      "hdi": 0.624,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "NI",
+      "name": "Nicaragua",
+      "incomeFactor": 0.0971,
+      "costOfLiving": 20,
+      "qualityOfLife": 67,
+      "gniPppUsd": 8280,
+      "hdi": 0.669,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "IR",
+      "name": "Iran",
+      "incomeFactor": 0.2328,
+      "costOfLiving": 100,
+      "qualityOfLife": 78,
+      "gniPppUsd": 19850,
+      "hdi": 0.78,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "LB",
+      "name": "Lebanon",
+      "incomeFactor": 0.1383,
+      "costOfLiving": 23,
+      "qualityOfLife": 72,
+      "gniPppUsd": 11790,
+      "hdi": 0.723,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "LA",
+      "name": "Laos",
+      "incomeFactor": 0.1075,
+      "costOfLiving": 13,
+      "qualityOfLife": 62,
+      "gniPppUsd": 9170,
+      "hdi": 0.62,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BT",
+      "name": "Bhutan",
+      "incomeFactor": 0.1964,
+      "costOfLiving": 14,
+      "qualityOfLife": 68,
+      "gniPppUsd": 16750,
+      "hdi": 0.681,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "MV",
+      "name": "Maldives",
+      "incomeFactor": 0.2724,
+      "costOfLiving": 31,
+      "qualityOfLife": 76,
+      "gniPppUsd": 23230,
+      "hdi": 0.762,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "KG",
+      "name": "Kyrgyzstan",
+      "incomeFactor": 0.095,
+      "costOfLiving": 18,
+      "qualityOfLife": 70,
+      "gniPppUsd": 8100,
+      "hdi": 0.701,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "TJ",
+      "name": "Tajikistan",
+      "incomeFactor": 0.083,
+      "costOfLiving": 15,
+      "qualityOfLife": 68,
+      "gniPppUsd": 7080,
+      "hdi": 0.679,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "RW",
+      "name": "Rwanda",
+      "incomeFactor": 0.0434,
+      "costOfLiving": 17,
+      "qualityOfLife": 55,
+      "gniPppUsd": 3700,
+      "hdi": 0.548,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "CI",
+      "name": "Côte d'Ivoire",
+      "incomeFactor": 0.0861,
+      "costOfLiving": 21,
+      "qualityOfLife": 53,
+      "gniPppUsd": 7340,
+      "hdi": 0.534,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "CM",
+      "name": "Cameroon",
+      "incomeFactor": 0.0643,
+      "costOfLiving": 20,
+      "qualityOfLife": 59,
+      "gniPppUsd": 5480,
+      "hdi": 0.587,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "MU",
+      "name": "Mauritius",
+      "incomeFactor": 0.4098,
+      "costOfLiving": 23,
+      "qualityOfLife": 80,
+      "gniPppUsd": 34940,
+      "hdi": 0.796,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "MZ",
+      "name": "Mozambique",
+      "incomeFactor": 0.0178,
+      "costOfLiving": 23,
+      "qualityOfLife": 46,
+      "gniPppUsd": 1520,
+      "hdi": 0.461,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "AO",
+      "name": "Angola",
+      "incomeFactor": 0.1094,
+      "costOfLiving": 19,
+      "qualityOfLife": 59,
+      "gniPppUsd": 9330,
+      "hdi": 0.591,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "MG",
+      "name": "Madagascar",
+      "incomeFactor": 0.0216,
+      "costOfLiving": 17,
+      "qualityOfLife": 49,
+      "gniPppUsd": 1840,
+      "hdi": 0.487,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "GA",
+      "name": "Gabon",
+      "incomeFactor": 0.2419,
+      "costOfLiving": 23,
+      "qualityOfLife": 69,
+      "gniPppUsd": 20630,
+      "hdi": 0.693,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "ZW",
+      "name": "Zimbabwe",
+      "incomeFactor": 0.0688,
+      "costOfLiving": 5,
+      "qualityOfLife": 55,
+      "gniPppUsd": 5870,
+      "hdi": 0.55,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "BJ",
+      "name": "Benin",
+      "incomeFactor": 0.0516,
+      "costOfLiving": 20,
+      "qualityOfLife": 50,
+      "gniPppUsd": 4400,
+      "hdi": 0.504,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "MW",
+      "name": "Malawi",
+      "incomeFactor": 0.0215,
+      "costOfLiving": 25,
+      "qualityOfLife": 51,
+      "gniPppUsd": 1830,
+      "hdi": 0.508,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    },
+    {
+      "code": "PG",
+      "name": "Papua New Guinea",
+      "incomeFactor": 0.0537,
+      "costOfLiving": 36,
+      "qualityOfLife": 57,
+      "gniPppUsd": 4580,
+      "hdi": 0.568,
+      "years": {
+        "gni": 2024,
+        "hdi": 2022
+      }
+    }
+  ],
+  "occupations": [
+    {
+      "id": "software-engineer",
+      "label": "Software Engineer",
+      "category": "Technology",
+      "soc": "15-1252",
+      "socTitle": "Software Developers",
+      "usMedianUsd": 132270
+    },
+    {
+      "id": "data-scientist",
+      "label": "Data Scientist",
+      "category": "Technology",
+      "soc": "15-2051",
+      "socTitle": "Data Scientists",
+      "usMedianUsd": 108020
+    },
+    {
+      "id": "ai-engineer",
+      "label": "AI Engineer",
+      "category": "Technology",
+      "soc": "15-1221",
+      "socTitle": "Computer and Information Research Scientists",
+      "usMedianUsd": 145080
+    },
+    {
+      "id": "machine-learning-engineer",
+      "label": "Machine Learning Engineer",
+      "category": "Technology",
+      "soc": "15-1252",
+      "socTitle": "Software Developers",
+      "usMedianUsd": 132270
+    },
+    {
+      "id": "data-engineer",
+      "label": "Data Engineer",
+      "category": "Technology",
+      "soc": "15-1243",
+      "socTitle": "Database Architects",
+      "usMedianUsd": 134700
+    },
+    {
+      "id": "web-developer",
+      "label": "Web Developer",
+      "category": "Technology",
+      "soc": "15-1254",
+      "socTitle": "Web Developers",
+      "usMedianUsd": 84960
+    },
+    {
+      "id": "devops-engineer",
+      "label": "DevOps Engineer",
+      "category": "Technology",
+      "soc": "15-1244",
+      "socTitle": "Network and Computer Systems Administrators",
+      "usMedianUsd": 95360
+    },
+    {
+      "id": "cybersecurity-analyst",
+      "label": "Cybersecurity Analyst",
+      "category": "Technology",
+      "soc": "15-1212",
+      "socTitle": "Information Security Analysts",
+      "usMedianUsd": 120360
+    },
+    {
+      "id": "ux-designer",
+      "label": "UX Designer",
+      "category": "Technology",
+      "soc": "15-1255",
+      "socTitle": "Web and Digital Interface Designers",
+      "usMedianUsd": 98540
+    },
+    {
+      "id": "qa-engineer",
+      "label": "QA Engineer",
+      "category": "Technology",
+      "soc": "15-1253",
+      "socTitle": "Software Quality Assurance Analysts and Testers",
+      "usMedianUsd": 101800
+    },
+    {
+      "id": "it-support",
+      "label": "IT Support Specialist",
+      "category": "Technology",
+      "soc": "15-1232",
+      "socTitle": "Computer User Support Specialists",
+      "usMedianUsd": 59240
+    },
+    {
+      "id": "doctor",
+      "label": "Doctor",
+      "category": "Healthcare",
+      "soc": "29-1215",
+      "socTitle": "Family Medicine Physicians",
+      "usMedianUsd": 224640
+    },
+    {
+      "id": "surgeon",
+      "label": "Surgeon",
+      "category": "Healthcare",
+      "soc": "29-1248",
+      "socTitle": "Surgeons",
+      "usMedianUsd": 239200
+    },
+    {
+      "id": "nurse",
+      "label": "Nurse",
+      "category": "Healthcare",
+      "soc": "29-1141",
+      "socTitle": "Registered Nurses",
+      "usMedianUsd": 86070
+    },
+    {
+      "id": "dentist",
+      "label": "Dentist",
+      "category": "Healthcare",
+      "soc": "29-1021",
+      "socTitle": "Dentists, General",
+      "usMedianUsd": 166300
+    },
+    {
+      "id": "pharmacist",
+      "label": "Pharmacist",
+      "category": "Healthcare",
+      "soc": "29-1051",
+      "socTitle": "Pharmacists",
+      "usMedianUsd": 136030
+    },
+    {
+      "id": "veterinarian",
+      "label": "Veterinarian",
+      "category": "Healthcare",
+      "soc": "29-1131",
+      "socTitle": "Veterinarians",
+      "usMedianUsd": 119100
+    },
+    {
+      "id": "physiotherapist",
+      "label": "Physiotherapist",
+      "category": "Healthcare",
+      "soc": "29-1123",
+      "socTitle": "Physical Therapists",
+      "usMedianUsd": 99710
+    },
+    {
+      "id": "psychologist",
+      "label": "Psychologist",
+      "category": "Healthcare",
+      "soc": "19-3033",
+      "socTitle": "Clinical and Counseling Psychologists",
+      "usMedianUsd": 96100
+    },
+    {
+      "id": "mechanical-engineer",
+      "label": "Mechanical Engineer",
+      "category": "Engineering",
+      "soc": "17-2141",
+      "socTitle": "Mechanical Engineers",
+      "usMedianUsd": 99510
+    },
+    {
+      "id": "civil-engineer",
+      "label": "Civil Engineer",
+      "category": "Engineering",
+      "soc": "17-2051",
+      "socTitle": "Civil Engineers",
+      "usMedianUsd": 95890
+    },
+    {
+      "id": "electrical-engineer",
+      "label": "Electrical Engineer",
+      "category": "Engineering",
+      "soc": "17-2071",
+      "socTitle": "Electrical Engineers",
+      "usMedianUsd": 106950
+    },
+    {
+      "id": "architect",
+      "label": "Architect",
+      "category": "Engineering",
+      "soc": "17-1011",
+      "socTitle": "Architects, Except Landscape and Naval",
+      "usMedianUsd": 93310
+    },
+    {
+      "id": "aerospace-engineer",
+      "label": "Aerospace Engineer",
+      "category": "Engineering",
+      "soc": "17-2011",
+      "socTitle": "Aerospace Engineers",
+      "usMedianUsd": 130720
+    },
+    {
+      "id": "chemical-engineer",
+      "label": "Chemical Engineer",
+      "category": "Engineering",
+      "soc": "17-2041",
+      "socTitle": "Chemical Engineers",
+      "usMedianUsd": 112100
+    },
+    {
+      "id": "product-manager",
+      "label": "Product Manager",
+      "category": "Business",
+      "soc": "11-3021",
+      "socTitle": "Computer and Information Systems Managers",
+      "usMedianUsd": 169510
+    },
+    {
+      "id": "marketing-manager",
+      "label": "Marketing Manager",
+      "category": "Business",
+      "soc": "11-2021",
+      "socTitle": "Marketing Managers",
+      "usMedianUsd": 157620
+    },
+    {
+      "id": "sales-manager",
+      "label": "Sales Manager",
+      "category": "Business",
+      "soc": "11-2022",
+      "socTitle": "Sales Managers",
+      "usMedianUsd": 135160
+    },
+    {
+      "id": "hr-manager",
+      "label": "HR Manager",
+      "category": "Business",
+      "soc": "11-3121",
+      "socTitle": "Human Resources Managers",
+      "usMedianUsd": 136350
+    },
+    {
+      "id": "business-analyst",
+      "label": "Business Analyst",
+      "category": "Business",
+      "soc": "13-1111",
+      "socTitle": "Management Analysts",
+      "usMedianUsd": 99410
+    },
+    {
+      "id": "management-consultant",
+      "label": "Management Consultant",
+      "category": "Business",
+      "soc": "13-1111",
+      "socTitle": "Management Analysts",
+      "usMedianUsd": 99410
+    },
+    {
+      "id": "accountant",
+      "label": "Accountant",
+      "category": "Finance",
+      "soc": "13-2011",
+      "socTitle": "Accountants and Auditors",
+      "usMedianUsd": 79880
+    },
+    {
+      "id": "financial-analyst",
+      "label": "Financial Analyst",
+      "category": "Finance",
+      "soc": "13-2051",
+      "socTitle": "Financial and Investment Analysts",
+      "usMedianUsd": 99010
+    },
+    {
+      "id": "investment-banker",
+      "label": "Investment Banker",
+      "category": "Finance",
+      "soc": "13-2052",
+      "socTitle": "Personal Financial Advisors",
+      "usMedianUsd": 99580
+    },
+    {
+      "id": "actuary",
+      "label": "Actuary",
+      "category": "Finance",
+      "soc": "15-2011",
+      "socTitle": "Actuaries",
+      "usMedianUsd": 120000
+    },
+    {
+      "id": "economist",
+      "label": "Economist",
+      "category": "Finance",
+      "soc": "19-3011",
+      "socTitle": "Economists",
+      "usMedianUsd": 115730
+    },
+    {
+      "id": "research-scientist",
+      "label": "Research Scientist",
+      "category": "Science",
+      "soc": "19-1042",
+      "socTitle": "Medical Scientists, Except Epidemiologists",
+      "usMedianUsd": 100890
+    },
+    {
+      "id": "biologist",
+      "label": "Biologist",
+      "category": "Science",
+      "soc": "19-1029",
+      "socTitle": "Biological Scientists, All Other",
+      "usMedianUsd": 91100
+    },
+    {
+      "id": "chemist",
+      "label": "Chemist",
+      "category": "Science",
+      "soc": "19-2031",
+      "socTitle": "Chemists",
+      "usMedianUsd": 84680
+    },
+    {
+      "id": "lawyer",
+      "label": "Lawyer",
+      "category": "Legal",
+      "soc": "23-1011",
+      "socTitle": "Lawyers",
+      "usMedianUsd": 145760
+    },
+    {
+      "id": "paralegal",
+      "label": "Paralegal",
+      "category": "Legal",
+      "soc": "23-2011",
+      "socTitle": "Paralegals and Legal Assistants",
+      "usMedianUsd": 60970
+    },
+    {
+      "id": "teacher",
+      "label": "Teacher",
+      "category": "Education",
+      "soc": "25-2031",
+      "socTitle": "Secondary School Teachers, Except Special and Career/Technical Education",
+      "usMedianUsd": 65220
+    },
+    {
+      "id": "professor",
+      "label": "University Professor",
+      "category": "Education",
+      "soc": "25-1199",
+      "socTitle": "Postsecondary Teachers, All Other",
+      "usMedianUsd": 79870
+    },
+    {
+      "id": "graphic-designer",
+      "label": "Graphic Designer",
+      "category": "Creative",
+      "soc": "27-1024",
+      "socTitle": "Graphic Designers",
+      "usMedianUsd": 58910
+    },
+    {
+      "id": "photographer",
+      "label": "Photographer",
+      "category": "Creative",
+      "soc": "27-4021",
+      "socTitle": "Photographers",
+      "usMedianUsd": 40760
+    },
+    {
+      "id": "journalist",
+      "label": "Journalist",
+      "category": "Creative",
+      "soc": "27-3023",
+      "socTitle": "News Analysts, Reporters, and Journalists",
+      "usMedianUsd": 57500
+    },
+    {
+      "id": "electrician",
+      "label": "Electrician",
+      "category": "Trades",
+      "soc": "47-2111",
+      "socTitle": "Electricians",
+      "usMedianUsd": 61590
+    },
+    {
+      "id": "plumber",
+      "label": "Plumber",
+      "category": "Trades",
+      "soc": "47-2152",
+      "socTitle": "Plumbers, Pipefitters, and Steamfitters",
+      "usMedianUsd": 61550
+    },
+    {
+      "id": "carpenter",
+      "label": "Carpenter",
+      "category": "Trades",
+      "soc": "47-2031",
+      "socTitle": "Carpenters",
+      "usMedianUsd": 56350
+    },
+    {
+      "id": "welder",
+      "label": "Welder",
+      "category": "Trades",
+      "soc": "51-4121",
+      "socTitle": "Welders, Cutters, Solderers, and Brazers",
+      "usMedianUsd": 48940
+    },
+    {
+      "id": "pilot",
+      "label": "Airline Pilot",
+      "category": "Transport",
+      "soc": "53-2011",
+      "socTitle": "Airline Pilots, Copilots, and Flight Engineers",
+      "usMedianUsd": 219140
+    },
+    {
+      "id": "truck-driver",
+      "label": "Truck Driver",
+      "category": "Transport",
+      "soc": "53-3032",
+      "socTitle": "Heavy and Tractor-Trailer Truck Drivers",
+      "usMedianUsd": 54320
+    },
+    {
+      "id": "flight-attendant",
+      "label": "Flight Attendant",
+      "category": "Transport",
+      "soc": "53-2031",
+      "socTitle": "Flight Attendants",
+      "usMedianUsd": 68370
+    },
+    {
+      "id": "chef",
+      "label": "Chef",
+      "category": "Hospitality",
+      "soc": "35-1011",
+      "socTitle": "Chefs and Head Cooks",
+      "usMedianUsd": 58920
+    },
+    {
+      "id": "hotel-manager",
+      "label": "Hotel Manager",
+      "category": "Hospitality",
+      "soc": "11-9081",
+      "socTitle": "Lodging Managers",
+      "usMedianUsd": 65360
+    },
+    {
+      "id": "police-officer",
+      "label": "Police Officer",
+      "category": "Public Service",
+      "soc": "33-3051",
+      "socTitle": "Police and Sheriff's Patrol Officers",
+      "usMedianUsd": 72280
+    },
+    {
+      "id": "firefighter",
+      "label": "Firefighter",
+      "category": "Public Service",
+      "soc": "33-2011",
+      "socTitle": "Firefighters",
+      "usMedianUsd": 57120
+    },
+    {
+      "id": "social-worker",
+      "label": "Social Worker",
+      "category": "Public Service",
+      "soc": "21-1029",
+      "socTitle": "Social Workers, All Other",
+      "usMedianUsd": 63770
+    },
+    {
+      "id": "database-administrator",
+      "label": "Database Administrator",
+      "category": "Technology",
+      "soc": "15-1242",
+      "socTitle": "Database Administrators",
+      "usMedianUsd": 101510
+    },
+    {
+      "id": "network-engineer",
+      "label": "Network Engineer",
+      "category": "Technology",
+      "soc": "15-1241",
+      "socTitle": "Computer Network Architects",
+      "usMedianUsd": 129840
+    },
+    {
+      "id": "systems-analyst",
+      "label": "Systems Analyst",
+      "category": "Technology",
+      "soc": "15-1211",
+      "socTitle": "Computer Systems Analysts",
+      "usMedianUsd": 103800
+    },
+    {
+      "id": "anesthesiologist",
+      "label": "Anesthesiologist",
+      "category": "Healthcare",
+      "soc": "29-1211",
+      "socTitle": "Anesthesiologists",
+      "usMedianUsd": 239200
+    },
+    {
+      "id": "psychiatrist",
+      "label": "Psychiatrist",
+      "category": "Healthcare",
+      "soc": "29-1223",
+      "socTitle": "Psychiatrists",
+      "usMedianUsd": 239200
+    },
+    {
+      "id": "pediatrician",
+      "label": "Pediatrician",
+      "category": "Healthcare",
+      "soc": "29-1221",
+      "socTitle": "Pediatricians, General",
+      "usMedianUsd": 198690
+    },
+    {
+      "id": "nurse-practitioner",
+      "label": "Nurse Practitioner",
+      "category": "Healthcare",
+      "soc": "29-1171",
+      "socTitle": "Nurse Practitioners",
+      "usMedianUsd": 126260
+    },
+    {
+      "id": "optometrist",
+      "label": "Optometrist",
+      "category": "Healthcare",
+      "soc": "29-1041",
+      "socTitle": "Optometrists",
+      "usMedianUsd": 131860
+    },
+    {
+      "id": "dental-hygienist",
+      "label": "Dental Hygienist",
+      "category": "Healthcare",
+      "soc": "29-1292",
+      "socTitle": "Dental Hygienists",
+      "usMedianUsd": 87530
+    },
+    {
+      "id": "paramedic",
+      "label": "Paramedic",
+      "category": "Healthcare",
+      "soc": "29-2043",
+      "socTitle": "Paramedics",
+      "usMedianUsd": 53180
+    },
+    {
+      "id": "occupational-therapist",
+      "label": "Occupational Therapist",
+      "category": "Healthcare",
+      "soc": "29-1122",
+      "socTitle": "Occupational Therapists",
+      "usMedianUsd": 96370
+    },
+    {
+      "id": "physicist",
+      "label": "Physicist",
+      "category": "Science",
+      "soc": "19-2012",
+      "socTitle": "Physicists",
+      "usMedianUsd": 155680
+    },
+    {
+      "id": "statistician",
+      "label": "Statistician",
+      "category": "Science",
+      "soc": "15-2041",
+      "socTitle": "Statisticians",
+      "usMedianUsd": 104110
+    },
+    {
+      "id": "environmental-scientist",
+      "label": "Environmental Scientist",
+      "category": "Science",
+      "soc": "19-2041",
+      "socTitle": "Environmental Scientists and Specialists, Including Health",
+      "usMedianUsd": 78980
+    },
+    {
+      "id": "ceo",
+      "label": "Chief Executive (CEO)",
+      "category": "Management",
+      "soc": "11-1011",
+      "socTitle": "Chief Executives",
+      "usMedianUsd": 206680
+    },
+    {
+      "id": "operations-manager",
+      "label": "Operations Manager",
+      "category": "Management",
+      "soc": "11-1021",
+      "socTitle": "General and Operations Managers",
+      "usMedianUsd": 101280
+    },
+    {
+      "id": "project-manager",
+      "label": "Project Manager",
+      "category": "Management",
+      "soc": "13-1082",
+      "socTitle": "Project Management Specialists",
+      "usMedianUsd": 98580
+    },
+    {
+      "id": "financial-manager",
+      "label": "Financial Manager",
+      "category": "Management",
+      "soc": "11-3031",
+      "socTitle": "Financial Managers",
+      "usMedianUsd": 156100
+    },
+    {
+      "id": "construction-manager",
+      "label": "Construction Manager",
+      "category": "Management",
+      "soc": "11-9021",
+      "socTitle": "Construction Managers",
+      "usMedianUsd": 104900
+    },
+    {
+      "id": "loan-officer",
+      "label": "Loan Officer",
+      "category": "Finance",
+      "soc": "13-2072",
+      "socTitle": "Loan Officers",
+      "usMedianUsd": 69990
+    },
+    {
+      "id": "interior-designer",
+      "label": "Interior Designer",
+      "category": "Creative",
+      "soc": "27-1025",
+      "socTitle": "Interior Designers",
+      "usMedianUsd": 62510
+    },
+    {
+      "id": "translator",
+      "label": "Translator & Interpreter",
+      "category": "Creative",
+      "soc": "27-3091",
+      "socTitle": "Interpreters and Translators",
+      "usMedianUsd": 57090
+    },
+    {
+      "id": "librarian",
+      "label": "Librarian",
+      "category": "Education",
+      "soc": "25-4022",
+      "socTitle": "Librarians and Media Collections Specialists",
+      "usMedianUsd": 64370
+    },
+    {
+      "id": "real-estate-agent",
+      "label": "Real Estate Agent",
+      "category": "Services",
+      "soc": "41-9022",
+      "socTitle": "Real Estate Sales Agents",
+      "usMedianUsd": 54300
+    },
+    {
+      "id": "fitness-trainer",
+      "label": "Fitness Trainer",
+      "category": "Services",
+      "soc": "39-9031",
+      "socTitle": "Exercise Trainers and Group Fitness Instructors",
+      "usMedianUsd": 46480
+    },
+    {
+      "id": "hairdresser",
+      "label": "Hairdresser",
+      "category": "Services",
+      "soc": "39-5012",
+      "socTitle": "Hairdressers, Hairstylists, and Cosmetologists",
+      "usMedianUsd": 34970
+    },
+    {
+      "id": "massage-therapist",
+      "label": "Massage Therapist",
+      "category": "Services",
+      "soc": "31-9011",
+      "socTitle": "Massage Therapists",
+      "usMedianUsd": 55310
+    },
+    {
+      "id": "barber",
+      "label": "Barber",
+      "category": "Services",
+      "soc": "39-5011",
+      "socTitle": "Barbers",
+      "usMedianUsd": 36150
+    },
+    {
+      "id": "security-guard",
+      "label": "Security Guard",
+      "category": "Services",
+      "soc": "33-9032",
+      "socTitle": "Security Guards",
+      "usMedianUsd": 37070
+    },
+    {
+      "id": "computer-programmer",
+      "label": "Computer Programmer",
+      "category": "Technology",
+      "soc": "15-1251",
+      "socTitle": "Computer Programmers",
+      "usMedianUsd": 99700
+    },
+    {
+      "id": "radiologic-technologist",
+      "label": "Radiologic Technologist",
+      "category": "Healthcare",
+      "soc": "29-2034",
+      "socTitle": "Radiologic Technologists and Technicians",
+      "usMedianUsd": 73410
+    },
+    {
+      "id": "respiratory-therapist",
+      "label": "Respiratory Therapist",
+      "category": "Healthcare",
+      "soc": "29-1126",
+      "socTitle": "Respiratory Therapists",
+      "usMedianUsd": 77960
+    },
+    {
+      "id": "chiropractor",
+      "label": "Chiropractor",
+      "category": "Healthcare",
+      "soc": "29-1011",
+      "socTitle": "Chiropractors",
+      "usMedianUsd": 76530
+    },
+    {
+      "id": "podiatrist",
+      "label": "Podiatrist",
+      "category": "Healthcare",
+      "soc": "29-1081",
+      "socTitle": "Podiatrists",
+      "usMedianUsd": 141650
+    },
+    {
+      "id": "medical-assistant",
+      "label": "Medical Assistant",
+      "category": "Healthcare",
+      "soc": "31-9092",
+      "socTitle": "Medical Assistants",
+      "usMedianUsd": 42000
+    },
+    {
+      "id": "biomedical-engineer",
+      "label": "Biomedical Engineer",
+      "category": "Engineering",
+      "soc": "17-2031",
+      "socTitle": "Bioengineers and Biomedical Engineers",
+      "usMedianUsd": 100730
+    },
+    {
+      "id": "industrial-engineer",
+      "label": "Industrial Engineer",
+      "category": "Engineering",
+      "soc": "17-2112",
+      "socTitle": "Industrial Engineers",
+      "usMedianUsd": 99380
+    },
+    {
+      "id": "petroleum-engineer",
+      "label": "Petroleum Engineer",
+      "category": "Engineering",
+      "soc": "17-2171",
+      "socTitle": "Petroleum Engineers",
+      "usMedianUsd": 135690
+    },
+    {
+      "id": "microbiologist",
+      "label": "Microbiologist",
+      "category": "Science",
+      "soc": "19-1022",
+      "socTitle": "Microbiologists",
+      "usMedianUsd": 85470
+    },
+    {
+      "id": "astronomer",
+      "label": "Astronomer",
+      "category": "Science",
+      "soc": "19-2011",
+      "socTitle": "Astronomers",
+      "usMedianUsd": 127930
+    },
+    {
+      "id": "judge",
+      "label": "Judge",
+      "category": "Legal",
+      "soc": "23-1023",
+      "socTitle": "Judges, Magistrate Judges, and Magistrates",
+      "usMedianUsd": 148910
+    },
+    {
+      "id": "kindergarten-teacher",
+      "label": "Kindergarten Teacher",
+      "category": "Education",
+      "soc": "25-2012",
+      "socTitle": "Kindergarten Teachers, Except Special Education",
+      "usMedianUsd": 62690
+    },
+    {
+      "id": "hr-specialist",
+      "label": "HR Specialist",
+      "category": "Business",
+      "soc": "13-1071",
+      "socTitle": "Human Resources Specialists",
+      "usMedianUsd": 67650
+    },
+    {
+      "id": "market-research-analyst",
+      "label": "Market Research Analyst",
+      "category": "Business",
+      "soc": "13-1161",
+      "socTitle": "Market Research Analysts and Marketing Specialists",
+      "usMedianUsd": 74680
+    },
+    {
+      "id": "writer",
+      "label": "Writer & Author",
+      "category": "Creative",
+      "soc": "27-3043",
+      "socTitle": "Writers and Authors",
+      "usMedianUsd": 73690
+    },
+    {
+      "id": "automotive-mechanic",
+      "label": "Automotive Mechanic",
+      "category": "Trades",
+      "soc": "49-3023",
+      "socTitle": "Automotive Service Technicians and Mechanics",
+      "usMedianUsd": 47770
+    },
+    {
+      "id": "hvac-technician",
+      "label": "HVAC Technician",
+      "category": "Trades",
+      "soc": "49-9021",
+      "socTitle": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+      "usMedianUsd": 57300
+    },
+    {
+      "id": "carpenter-2",
+      "label": "Cabinetmaker",
+      "category": "Trades",
+      "soc": "51-7011",
+      "socTitle": "Cabinetmakers and Bench Carpenters",
+      "usMedianUsd": 43260
+    },
+    {
+      "id": "heavy-equipment-operator",
+      "label": "Heavy Equipment Operator",
+      "category": "Trades",
+      "soc": "47-2073",
+      "socTitle": "Operating Engineers and Other Construction Equipment Operators",
+      "usMedianUsd": 56160
+    },
+    {
+      "id": "mason",
+      "label": "Mason & Bricklayer",
+      "category": "Trades",
+      "soc": "47-2021",
+      "socTitle": "Brickmasons and Blockmasons",
+      "usMedianUsd": 59640
+    },
+    {
+      "id": "computer-hardware-engineer",
+      "label": "Computer Hardware Engineer",
+      "category": "Technology",
+      "soc": "17-2061",
+      "socTitle": "Computer Hardware Engineers",
+      "usMedianUsd": 138080
+    },
+    {
+      "id": "optician",
+      "label": "Optician",
+      "category": "Healthcare",
+      "soc": "29-2081",
+      "socTitle": "Opticians, Dispensing",
+      "usMedianUsd": 44170
+    },
+    {
+      "id": "dietitian",
+      "label": "Dietitian",
+      "category": "Healthcare",
+      "soc": "29-1031",
+      "socTitle": "Dietitians and Nutritionists",
+      "usMedianUsd": 69680
+    },
+    {
+      "id": "speech-language-pathologist",
+      "label": "Speech-Language Pathologist",
+      "category": "Healthcare",
+      "soc": "29-1127",
+      "socTitle": "Speech-Language Pathologists",
+      "usMedianUsd": 89290
+    },
+    {
+      "id": "surgical-technologist",
+      "label": "Surgical Technologist",
+      "category": "Healthcare",
+      "soc": "29-2055",
+      "socTitle": "Surgical Technologists",
+      "usMedianUsd": 60610
+    },
+    {
+      "id": "home-health-aide",
+      "label": "Home Health Aide",
+      "category": "Healthcare",
+      "soc": "31-1121",
+      "socTitle": "Home Health and Personal Care Aides",
+      "usMedianUsd": 33530
+    },
+    {
+      "id": "environmental-engineer",
+      "label": "Environmental Engineer",
+      "category": "Engineering",
+      "soc": "17-2081",
+      "socTitle": "Environmental Engineers",
+      "usMedianUsd": 100090
+    },
+    {
+      "id": "marine-engineer",
+      "label": "Marine Engineer",
+      "category": "Engineering",
+      "soc": "17-2121",
+      "socTitle": "Marine Engineers and Naval Architects",
+      "usMedianUsd": 100270
+    },
+    {
+      "id": "sociologist",
+      "label": "Sociologist",
+      "category": "Science",
+      "soc": "19-3041",
+      "socTitle": "Sociologists",
+      "usMedianUsd": 101770
+    },
+    {
+      "id": "political-scientist",
+      "label": "Political Scientist",
+      "category": "Science",
+      "soc": "19-3094",
+      "socTitle": "Political Scientists",
+      "usMedianUsd": 132350
+    },
+    {
+      "id": "budget-analyst",
+      "label": "Budget Analyst",
+      "category": "Business",
+      "soc": "13-2031",
+      "socTitle": "Budget Analysts",
+      "usMedianUsd": 84940
+    },
+    {
+      "id": "logistician",
+      "label": "Logistician",
+      "category": "Business",
+      "soc": "13-1081",
+      "socTitle": "Logisticians",
+      "usMedianUsd": 79400
+    },
+    {
+      "id": "fashion-designer",
+      "label": "Fashion Designer",
+      "category": "Creative",
+      "soc": "27-1022",
+      "socTitle": "Fashion Designers",
+      "usMedianUsd": 79290
+    },
+    {
+      "id": "film-director",
+      "label": "Film & TV Director",
+      "category": "Creative",
+      "soc": "27-2012",
+      "socTitle": "Producers and Directors",
+      "usMedianUsd": 82510
+    },
+    {
+      "id": "sound-engineer",
+      "label": "Sound Engineer",
+      "category": "Creative",
+      "soc": "27-4014",
+      "socTitle": "Sound Engineering Technicians",
+      "usMedianUsd": 59430
+    },
+    {
+      "id": "bus-driver",
+      "label": "Bus Driver",
+      "category": "Transport",
+      "soc": "53-3052",
+      "socTitle": "Bus Drivers, Transit and Intercity",
+      "usMedianUsd": 60170
+    },
+    {
+      "id": "bartender",
+      "label": "Bartender",
+      "category": "Hospitality",
+      "soc": "35-3011",
+      "socTitle": "Bartenders",
+      "usMedianUsd": 31510
+    },
+    {
+      "id": "waiter",
+      "label": "Waiter",
+      "category": "Hospitality",
+      "soc": "35-3031",
+      "socTitle": "Waiters and Waitresses",
+      "usMedianUsd": 31940
+    },
+    {
+      "id": "correctional-officer",
+      "label": "Correctional Officer",
+      "category": "Public Service",
+      "soc": "33-3012",
+      "socTitle": "Correctional Officers and Jailers",
+      "usMedianUsd": 53300
+    },
+    {
+      "id": "postal-worker",
+      "label": "Postal Worker",
+      "category": "Public Service",
+      "soc": "43-5052",
+      "socTitle": "Postal Service Mail Carriers",
+      "usMedianUsd": 56330
+    },
+    {
+      "id": "cardiologist",
+      "label": "Cardiologist",
+      "category": "Healthcare",
+      "soc": "29-1212",
+      "socTitle": "Cardiologists",
+      "usMedianUsd": 239200
+    },
+    {
+      "id": "ophthalmologist",
+      "label": "Ophthalmologist",
+      "category": "Healthcare",
+      "soc": "29-1241",
+      "socTitle": "Ophthalmologists, Except Pediatric",
+      "usMedianUsd": 239200
+    },
+    {
+      "id": "physician-assistant",
+      "label": "Physician Assistant",
+      "category": "Healthcare",
+      "soc": "29-1071",
+      "socTitle": "Physician Assistants",
+      "usMedianUsd": 130020
+    },
+    {
+      "id": "nurse-anesthetist",
+      "label": "Nurse Anesthetist",
+      "category": "Healthcare",
+      "soc": "29-1151",
+      "socTitle": "Nurse Anesthetists",
+      "usMedianUsd": 212650
+    },
+    {
+      "id": "urban-planner",
+      "label": "Urban Planner",
+      "category": "Public Service",
+      "soc": "19-3051",
+      "socTitle": "Urban and Regional Planners",
+      "usMedianUsd": 81800
+    },
+    {
+      "id": "meteorologist",
+      "label": "Meteorologist",
+      "category": "Science",
+      "soc": "19-2021",
+      "socTitle": "Atmospheric and Space Scientists",
+      "usMedianUsd": 92860
+    },
+    {
+      "id": "technical-writer",
+      "label": "Technical Writer",
+      "category": "Creative",
+      "soc": "27-3042",
+      "socTitle": "Technical Writers",
+      "usMedianUsd": 80050
+    },
+    {
+      "id": "animator",
+      "label": "Animator",
+      "category": "Creative",
+      "soc": "27-1014",
+      "socTitle": "Special Effects Artists and Animators",
+      "usMedianUsd": 99060
+    },
+    {
+      "id": "insurance-agent",
+      "label": "Insurance Agent",
+      "category": "Business",
+      "soc": "41-3021",
+      "socTitle": "Insurance Sales Agents",
+      "usMedianUsd": 59080
+    },
+    {
+      "id": "stockbroker",
+      "label": "Stockbroker",
+      "category": "Finance",
+      "soc": "41-3031",
+      "socTitle": "Securities, Commodities, and Financial Services Sales Agents",
+      "usMedianUsd": 76900
+    },
+    {
+      "id": "tax-preparer",
+      "label": "Tax Preparer",
+      "category": "Finance",
+      "soc": "13-2082",
+      "socTitle": "Tax Preparers",
+      "usMedianUsd": 49010
+    },
+    {
+      "id": "machinist",
+      "label": "Machinist",
+      "category": "Trades",
+      "soc": "51-4041",
+      "socTitle": "Machinists",
+      "usMedianUsd": 50840
+    },
+    {
+      "id": "aircraft-mechanic",
+      "label": "Aircraft Mechanic",
+      "category": "Trades",
+      "soc": "49-3011",
+      "socTitle": "Aircraft Mechanics and Service Technicians",
+      "usMedianUsd": 75020
+    },
+    {
+      "id": "detective",
+      "label": "Detective",
+      "category": "Public Service",
+      "soc": "33-3021",
+      "socTitle": "Detectives and Criminal Investigators",
+      "usMedianUsd": 91100
+    },
+    {
+      "id": "school-counselor",
+      "label": "School Counselor",
+      "category": "Education",
+      "soc": "21-1012",
+      "socTitle": "Educational, Guidance, and Career Counselors and Advisors",
+      "usMedianUsd": 61710
+    },
+    {
+      "id": "elementary-teacher",
+      "label": "Elementary School Teacher",
+      "category": "Education",
+      "soc": "25-2021",
+      "socTitle": "Elementary School Teachers, Except Special Education",
+      "usMedianUsd": 63680
+    },
+    {
+      "id": "dance-instructor",
+      "label": "Dance Instructor",
+      "category": "Creative",
+      "soc": "25-3021",
+      "socTitle": "Self-Enrichment Teachers",
+      "usMedianUsd": 45330
+    },
+    {
+      "id": "choreographer",
+      "label": "Choreographer",
+      "category": "Creative",
+      "soc": "27-2032",
+      "socTitle": "Choreographers",
+      "usMedianUsd": 52000
+    },
+    {
+      "id": "systems-engineer",
+      "label": "Systems Engineer",
+      "category": "Engineering",
+      "soc": "17-2199",
+      "socTitle": "Engineers, All Other",
+      "usMedianUsd": 111970
+    },
+    {
+      "id": "actor",
+      "label": "Actor",
+      "category": "Creative",
+      "soc": "27-2011",
+      "socTitle": "Actors, Producers, and Directors",
+      "usMedianUsd": 76000
+    },
+    {
+      "id": "dancer",
+      "label": "Dancer",
+      "category": "Creative",
+      "soc": "27-2031",
+      "socTitle": "Dancers and Choreographers",
+      "usMedianUsd": 51900
+    },
+    {
+      "id": "music-director",
+      "label": "Music Director & Composer",
+      "category": "Creative",
+      "soc": "27-2041",
+      "socTitle": "Music Directors and Composers",
+      "usMedianUsd": 62590
+    },
+    {
+      "id": "tour-guide",
+      "label": "Tour Guide",
+      "category": "Hospitality",
+      "soc": "39-7011",
+      "socTitle": "Tour and Travel Guides",
+      "usMedianUsd": 36060
+    },
+    {
+      "id": "air-traffic-controller",
+      "label": "Air Traffic Controller",
+      "category": "Transport",
+      "soc": "53-2021",
+      "socTitle": "Air Traffic Controllers",
+      "usMedianUsd": 137380
+    },
+    {
+      "id": "ship-captain",
+      "label": "Ship Captain",
+      "category": "Transport",
+      "soc": "53-5021",
+      "socTitle": "Captains, Mates, and Pilots of Water Vessels",
+      "usMedianUsd": 88730
+    },
+    {
+      "id": "farmer",
+      "label": "Farmer & Ranch Manager",
+      "category": "Management",
+      "soc": "11-9013",
+      "socTitle": "Farmers, Ranchers, and Other Agricultural Managers",
+      "usMedianUsd": 83770
+    },
+    {
+      "id": "forester",
+      "label": "Forester",
+      "category": "Science",
+      "soc": "19-1032",
+      "socTitle": "Foresters",
+      "usMedianUsd": 67330
+    },
+    {
+      "id": "geoscientist",
+      "label": "Geoscientist",
+      "category": "Science",
+      "soc": "19-2042",
+      "socTitle": "Geoscientists, Except Hydrologists and Geographers",
+      "usMedianUsd": 92580
+    },
+    {
+      "id": "surveyor",
+      "label": "Surveyor",
+      "category": "Engineering",
+      "soc": "17-1022",
+      "socTitle": "Surveyors",
+      "usMedianUsd": 68540
+    },
+    {
+      "id": "nuclear-engineer",
+      "label": "Nuclear Engineer",
+      "category": "Engineering",
+      "soc": "17-2161",
+      "socTitle": "Nuclear Engineers",
+      "usMedianUsd": 125460
+    },
+    {
+      "id": "materials-engineer",
+      "label": "Materials Engineer",
+      "category": "Engineering",
+      "soc": "17-2131",
+      "socTitle": "Materials Engineers",
+      "usMedianUsd": 104100
+    },
+    {
+      "id": "epidemiologist",
+      "label": "Epidemiologist",
+      "category": "Healthcare",
+      "soc": "19-1041",
+      "socTitle": "Epidemiologists",
+      "usMedianUsd": 81390
+    },
+    {
+      "id": "athletic-trainer",
+      "label": "Athletic Trainer",
+      "category": "Healthcare",
+      "soc": "29-9091",
+      "socTitle": "Athletic Trainers",
+      "usMedianUsd": 57930
+    },
+    {
+      "id": "funeral-director",
+      "label": "Funeral Director",
+      "category": "Services",
+      "soc": "11-9171",
+      "socTitle": "Funeral Home Managers",
+      "usMedianUsd": 75660
+    },
+    {
+      "id": "baker",
+      "label": "Baker",
+      "category": "Trades",
+      "soc": "51-3011",
+      "socTitle": "Bakers",
+      "usMedianUsd": 34950
+    },
+    {
+      "id": "jeweler",
+      "label": "Jeweler",
+      "category": "Creative",
+      "soc": "51-9071",
+      "socTitle": "Jewelers and Precious Stone and Metal Workers",
+      "usMedianUsd": 47450
+    },
+    {
+      "id": "tailor",
+      "label": "Tailor & Dressmaker",
+      "category": "Creative",
+      "soc": "51-6052",
+      "socTitle": "Tailors, Dressmakers, and Custom Sewers",
+      "usMedianUsd": 36650
+    },
+    {
+      "id": "florist",
+      "label": "Florist",
+      "category": "Creative",
+      "soc": "27-1023",
+      "socTitle": "Floral Designers",
+      "usMedianUsd": 34690
+    },
+    {
+      "id": "makeup-artist",
+      "label": "Makeup Artist",
+      "category": "Creative",
+      "soc": "39-5091",
+      "socTitle": "Makeup Artists, Theatrical and Performance",
+      "usMedianUsd": 47390
+    },
+    {
+      "id": "curator",
+      "label": "Museum Curator",
+      "category": "Education",
+      "soc": "25-4012",
+      "socTitle": "Curators",
+      "usMedianUsd": 61750
+    },
+    {
+      "id": "zoologist",
+      "label": "Zoologist & Wildlife Biologist",
+      "category": "Science",
+      "soc": "19-1023",
+      "socTitle": "Zoologists and Wildlife Biologists",
+      "usMedianUsd": 70600
+    }
+  ]
+}

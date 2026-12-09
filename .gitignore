@@ -10,5 +10,8 @@ npm-debug.log*
 .vercel
 *.tsbuildinfo
 next-env.d.ts
+
+# ETL HTTP cache (source-specific, reproducible — not source of truth)
+/data/.cache/
 dev-server.log
 *.log
