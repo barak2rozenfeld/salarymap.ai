@@ -1,7 +1,7 @@
 # Third-Party Software Notices
 
 Date: 2026-12-09. Generated from `package-lock.json` via `scripts/gen_sbom.mjs`.
-Full machine-readable inventory: `data/sbom.json` (131 components incl. transitive).
+Full machine-readable inventory: `data/sbom.json` (132 components incl. transitive).
 
 License strings are taken from each package's own manifest as captured in the
 lockfile. This file satisfies notice/attribution obligations for bundled and
@@ -28,8 +28,8 @@ build-time dependencies.
   charge, … THE SOFTWARE IS PROVIDED "AS IS".* Full text:
   https://github.com/lipis/flag-icons/blob/main/LICENSE
 
-## License distribution (all 131 components, incl. transitive)
-- MIT: 73
+## License distribution (all 132 components, incl. transitive)
+- MIT: 74
 - Apache-2.0: 17
 - MPL-2.0: 12  *(see note — build/dev only)*
 - LGPL-3.0-or-later: 10 (+3 combined, +1 combined)  *(see note — native image lib)*

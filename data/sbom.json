@@ -769,6 +769,14 @@
     },
     {
       "type": "library",
+      "name": "flag-icons",
+      "version": "7.7.0",
+      "license": "MIT",
+      "dev": true,
+      "bom-ref": "flag-icons@7.7.0"
+    },
+    {
+      "type": "library",
       "name": "framer-motion",
       "version": "11.18.2",
       "license": "MIT",
