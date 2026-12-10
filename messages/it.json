@@ -139,7 +139,8 @@
         "use": "Struttura retributiva per professione (modificato: rapporti retributivi interni a ogni paese calcolati da SalaryCompare.ai)",
         "license": "CC BY 4.0"
       }
-    }
+    },
+    "methodUpdated": "Metodologia aggiornata il {date}"
   },
   "footer": {
     "note": "Stimato da dati pubblici: Banca Mondiale, UNDP (ISU), US BLS (OEWS) e ILOSTAT",

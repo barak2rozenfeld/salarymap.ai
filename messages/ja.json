@@ -139,7 +139,8 @@
         "use": "職業別の賃金構造（加工：各国内の賃金比率はSalaryCompare.aiが算出）",
         "license": "CC BY 4.0"
       }
-    }
+    },
+    "methodUpdated": "手法の更新日：{date}"
   },
   "footer": {
     "note": "公開データに基づく推計：世界銀行、UNDP（HDI）、米国BLS（OEWS）、ILOSTAT",

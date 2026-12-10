@@ -34,7 +34,7 @@ conditions` and attributed.
 - Condition: **must not state or imply BLS/government endorsement.** Citation
   requested. Attribution: "Source: U.S. Bureau of Labor Statistics, OEWS."
 
-### ILOSTAT — median monthly earnings by occupation (PENDING, branch `feat/ilo-anchored-model`)
+### ILOSTAT — median monthly earnings by occupation (in production since 2026-12-10)
 - Dataflow `DF_EAR_EMTM_SEX_OCU_CUR_NB` (ISCO-08 major groups, US$), fetched by
   `scripts/build_ilo.py` → `data/ilo_earnings.json`.
 - License: **CC BY 4.0** (ILO open access policy for data published from 3 May

@@ -139,7 +139,8 @@
         "use": "Estructura salarial por ocupación (modificado: ratios salariales dentro de cada país calculados por SalaryCompare.ai)",
         "license": "CC BY 4.0"
       }
-    }
+    },
+    "methodUpdated": "Metodología actualizada el {date}"
   },
   "footer": {
     "note": "Estimado a partir de datos públicos: Banco Mundial, PNUD (IDH), US BLS (OEWS) e ILOSTAT",

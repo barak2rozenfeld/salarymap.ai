@@ -126,10 +126,10 @@
       "derivedData": "yes",
       "attributionText": "Source: International Labour Organization, ILOSTAT (CC BY 4.0). Modified: within-country occupation-group pay ratios computed by SalaryCompare.ai.",
       "apiRestrictions": "Public SDMX REST API at sdmx.ilo.org; fetched once per build by scripts/build_ilo.py.",
-      "usedInProduction": false,
+      "usedInProduction": true,
       "licenseVerifiedByAgent": true,
-      "restrictions": "Branch feat/ilo-anchored-model only (pending owner approval). Used solely as a derived within-country pay-structure ratio (group / all occupations, relative to the US); no ILOSTAT values are published directly. Attribution + 'modified' notice shown in Sources. No ILO endorsement may be implied; ILO name/logo not used as branding.",
-      "approvalStatus": "pending-review",
+      "restrictions": "In production since 2026-12-10 (owner-approved). Used solely as a derived within-country pay-structure ratio (group / all occupations, relative to the US); no ILOSTAT values are published directly. Attribution + 'modified' notice shown in Sources. No ILO endorsement may be implied; ILO name/logo not used as branding.",
+      "approvalStatus": "approved-with-conditions",
       "lastVerified": "2026-12-09"
     },
     {

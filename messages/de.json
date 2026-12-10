@@ -139,7 +139,8 @@
         "use": "Lohnstruktur nach Berufen (bearbeitet: Lohnrelationen innerhalb der Länder berechnet von SalaryCompare.ai)",
         "license": "CC BY 4.0"
       }
-    }
+    },
+    "methodUpdated": "Methodik aktualisiert am {date}"
   },
   "footer": {
     "note": "Geschätzt aus öffentlichen Daten: Weltbank, UNDP (HDI), US BLS (OEWS) und ILOSTAT",

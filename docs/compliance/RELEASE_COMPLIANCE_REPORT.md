@@ -86,7 +86,8 @@ basis for Vercel server logs; adequacy of the "modelled estimates" disclaimer gi
 identical cross-occupation rankings.
 
 ## Branch review — ILOSTAT occupation-structure model (`feat/ilo-anchored-model`, 2026-12-10)
-Verdict **PASS WITH CONDITIONS** (not merged; owner approval pending).
+Verdict **PASS WITH CONDITIONS**; findings 1–5 re-verified resolved; owner approved
+merge 2026-12-10. Registry → `usedInProduction:true`; "Methodology updated" date shown in Sources.
 - ILO rights page re-fetched by the reviewer: datasets CC BY 4.0 from 3 May 2023.
 - HIGH: user-visible "modified" notice required → added to `sources.items.ilostat.use`
   (12 locales) + "Not prepared, reviewed or endorsed by the ILO" in `sources.method`.

@@ -11,6 +11,8 @@ const LINKS: Record<string, string> = {
   ilostat: "https://ilostat.ilo.org/",
 };
 const ORDER = ["worldbank", "undp", "bls", "ilostat"];
+/** Bump whenever the salary model changes (published figures move). */
+const METHODOLOGY_UPDATED = "2026-12-10";
 const LICENSE_LINKS: Record<string, string> = {
   worldbank: "https://creativecommons.org/licenses/by/4.0/",
   undp: "https://creativecommons.org/licenses/by/3.0/igo/",
@@ -19,10 +21,11 @@ const LICENSE_LINKS: Record<string, string> = {
 
 export default function Sources() {
   const { t, locale } = useI18n();
-  const updated = new Date(DATASET_META.generatedAt).toLocaleDateString(
+  const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(
     locale === "he" ? "he-IL" : "en-US",
     { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" },
   );
+  const updated = fmtDate(DATASET_META.generatedAt);
 
   return (
     <section className="mt-6 rounded-2xl border border-border bg-surface/40 p-5">
@@ -57,7 +60,8 @@ export default function Sources() {
         {t("sources.method")}
       </p>
       <p className="mt-2 px-1 text-xs text-text-muted/70">
-        {t("sources.updated", { date: updated })}
+        {t("sources.updated", { date: updated })} ·{" "}
+        {t("sources.methodUpdated", { date: fmtDate(METHODOLOGY_UPDATED) })}
       </p>
     </section>
   );

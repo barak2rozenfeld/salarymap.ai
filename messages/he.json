@@ -139,7 +139,8 @@
         "use": "מבנה השכר לפי משלחי יד (בעיבוד: יחסי שכר בתוך כל מדינה חושבו על ידי SalaryCompare.ai)",
         "license": "CC BY 4.0"
       }
-    }
+    },
+    "methodUpdated": "המתודולוגיה עודכנה ב-{date}"
   },
   "footer": {
     "note": "הערכה מנתונים ציבוריים: הבנק העולמי, UNDP ‏(HDI), US BLS ‏(OEWS) ו-ILOSTAT",

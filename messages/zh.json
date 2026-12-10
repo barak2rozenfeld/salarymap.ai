@@ -139,7 +139,8 @@
         "use": "按职业的薪酬结构（已修改：各国内部薪酬比率由 SalaryCompare.ai 计算）",
         "license": "CC BY 4.0"
       }
-    }
+    },
+    "methodUpdated": "方法更新于 {date}"
   },
   "footer": {
     "note": "基于公开数据估算：世界银行、UNDP（HDI）、美国 BLS（OEWS）和 ILOSTAT",

@@ -139,7 +139,8 @@
         "use": "Loonstructuur per beroep (bewerkt: loonverhoudingen binnen elk land berekend door SalaryCompare.ai)",
         "license": "CC BY 4.0"
       }
-    }
+    },
+    "methodUpdated": "Methodologie bijgewerkt op {date}"
   },
   "footer": {
     "note": "Geschat op basis van openbare data: Wereldbank, UNDP (HDI), US BLS (OEWS) en ILOSTAT",

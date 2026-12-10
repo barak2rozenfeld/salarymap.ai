@@ -139,7 +139,8 @@
         "use": "Structure des salaires par profession (modifié : rapports de salaires par pays calculés par SalaryCompare.ai)",
         "license": "CC BY 4.0"
       }
-    }
+    },
+    "methodUpdated": "Méthodologie mise à jour le {date}"
   },
   "footer": {
     "note": "Estimé à partir de données publiques : Banque mondiale, PNUD (IDH), US BLS (OEWS) et ILOSTAT",

@@ -144,7 +144,8 @@
         "use": "Occupational pay structure (modified: within-country pay ratios computed by SalaryCompare.ai)",
         "license": "CC BY 4.0"
       }
-    }
+    },
+    "methodUpdated": "Methodology updated {date}"
   },
   "footer": {
     "note": "Estimated from public data: World Bank, UNDP (HDI), US BLS (OEWS) and ILOSTAT",
