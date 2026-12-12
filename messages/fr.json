@@ -126,7 +126,7 @@
       },
       "undp": {
         "name": "Rapport sur le développement humain du PNUD (IDH)",
-        "use": "Qualité de vie (IDH)",
+        "use": "Qualité de vie (IDH, remis à l'échelle sur un indice de 0 à 100 par SalaryCompare.ai ; non approuvé par le PNUD)",
         "license": "CC BY 3.0 IGO"
       },
       "bls": {

@@ -126,7 +126,7 @@
       },
       "undp": {
         "name": "Rapporto sullo sviluppo umano UNDP (ISU)",
-        "use": "Qualità della vita (ISU)",
+        "use": "Qualità della vita (ISU, riscalato su un indice 0–100 da SalaryCompare.ai; non approvato dall'UNDP)",
         "license": "CC BY 3.0 IGO"
       },
       "bls": {

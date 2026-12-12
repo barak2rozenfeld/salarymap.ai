@@ -131,7 +131,7 @@
       },
       "undp": {
         "name": "UNDP Human Development Report (HDI)",
-        "use": "Quality of life (HDI)",
+        "use": "Quality of life (HDI, rescaled to a 0–100 index by SalaryCompare.ai; not endorsed by UNDP)",
         "license": "CC BY 3.0 IGO"
       },
       "bls": {

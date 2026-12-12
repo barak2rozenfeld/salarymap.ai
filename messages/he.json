@@ -126,7 +126,7 @@
       },
       "undp": {
         "name": "דוח הפיתוח האנושי של UNDP (HDI)",
-        "use": "איכות חיים (HDI)",
+        "use": "איכות חיים (HDI, הומר לסולם 0–100 על ידי SalaryCompare.ai; אינו מאושר על ידי UNDP)",
         "license": "CC BY 3.0 IGO"
       },
       "bls": {

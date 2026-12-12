@@ -79,10 +79,14 @@ export default function AboutPage() {
           Any summary &quot;average&quot; shown is an{" "}
           <strong className="text-text">unweighted mean</strong> across the countries
           currently in view — each country counts equally, regardless of population —
-          and is rounded, so treat it as indicative rather than exact. Because the
-          model scales a single US wage by each country&apos;s economics, the country
-          ranking is similar across professions; profession-specific local pay
-          structures are not yet modelled.
+          and is rounded, so treat it as indicative rather than exact. The model
+          starts from the US median wage for each role (US BLS OEWS), scales it by
+          each country&apos;s economics (World Bank GNI per capita, PPP), and then
+          adjusts the gap between occupation groups within each country using
+          ILOSTAT median earnings by occupation (ISCO-08). Where available, we also
+          show an estimated pay range (10th–90th percentile) whose shape is derived
+          from US BLS occupational percentiles and scaled to the local median —
+          illustrative of typical within-role variation, not locally measured.
         </p>
 
         <h2 className="pt-2 text-lg font-bold text-text">How we stay free</h2>

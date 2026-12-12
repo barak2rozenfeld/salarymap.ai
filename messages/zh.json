@@ -126,7 +126,7 @@
       },
       "undp": {
         "name": "联合国开发计划署《人类发展报告》（HDI）",
-        "use": "生活质量（HDI）",
+        "use": "生活质量（HDI，由 SalaryCompare.ai 重新换算为 0–100 指数；未经 UNDP 认可）",
         "license": "CC BY 3.0 IGO"
       },
       "bls": {

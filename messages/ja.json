@@ -126,7 +126,7 @@
       },
       "undp": {
         "name": "UNDP 人間開発報告書（HDI）",
-        "use": "生活の質（HDI）",
+        "use": "生活の質（HDI、SalaryCompare.aiが0〜100の指数に変換。UNDPによる承認ではありません）",
         "license": "CC BY 3.0 IGO"
       },
       "bls": {
