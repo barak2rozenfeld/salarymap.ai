@@ -30,6 +30,9 @@ jobs:
       - name: Build dataset
         run: python scripts/build_data.py
 
+      - name: Enrich with BLS occupational wage spread (percentiles)
+        run: python scripts/build_bls_percentiles.py
+
       # Validate-before-publish: if either gate fails the job stops here and the
       # freshly built dataset is never committed/pushed, preserving the last
       # valid published data.

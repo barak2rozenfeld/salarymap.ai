@@ -84,12 +84,17 @@ export type Country = {
   incomeFactor: number;
 };
 
+/** Wage-distribution shape as ratios to the median (p50 = 1.0). US BLS OEWS. */
+export type Spread = { p10: number; p25: number; p50: number; p75: number; p90: number };
+
 export type Occupation = {
   id: string;
   label: string;
   category: string;
   /** US median gross annual wage (BLS OEWS) — scaled per country by incomeFactor */
   usMedianUsd: number;
+  /** US BLS percentile shape (ratios to median); null when BLS has no percentiles. */
+  spread: Spread | null;
 };
 
 export type DatasetMeta = {
@@ -128,6 +133,7 @@ export const OCCUPATIONS: Occupation[] = (dataset.occupations as RawOccupation[]
     label: o.label,
     category: o.category,
     usMedianUsd: o.usMedianUsd as number,
+    spread: o.spread ?? null,
   }));
 
 type RawCountry = {
@@ -142,6 +148,7 @@ type RawOccupation = {
   label: string;
   category: string;
   usMedianUsd: number | null;
+  spread?: Spread | null;
 };
 
 /** Display order for category groups in the picker (popular groups first). */
@@ -225,6 +232,26 @@ export function realSalaryFor(occupationId: string, country: Country): number {
   const occ = OCC_BY_ID.get(occupationId);
   if (!occ) return 0;
   return roundSalary(pppSalaryRaw(occ, country));
+}
+
+/**
+ * ILLUSTRATIVE pay distribution for a role in a country: the real US BLS
+ * percentile shape scaled to the country's modelled median (nominal gross USD).
+ * The shape is US-derived (not measured locally) and must be labelled as such.
+ * Returns null when the occupation has no BLS percentiles — never fabricated.
+ */
+export function salaryDistribution(occupationId: string, country: Country): Spread | null {
+  const occ = OCC_BY_ID.get(occupationId);
+  if (!occ || !occ.spread) return null;
+  const base = nominalSalaryRaw(occ, country);
+  const s = occ.spread;
+  return {
+    p10: roundSalary(base * s.p10),
+    p25: roundSalary(base * s.p25),
+    p50: roundSalary(base * s.p50),
+    p75: roundSalary(base * s.p75),
+    p90: roundSalary(base * s.p90),
+  };
 }
 
 // Self-hosted under public/flags (see scripts/gen_flags.mjs), so no visitor IP

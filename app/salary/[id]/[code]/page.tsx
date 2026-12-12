@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Money from "@/components/Money";
 import ContentShell from "@/components/ContentShell";
+import SalaryDistribution from "@/components/SalaryDistribution";
 import { Flag, StatCards } from "@/components/ContentPieces";
 import {
   OCCUPATIONS,
@@ -10,6 +11,7 @@ import {
   buildTable,
   keyStats,
   salaryFor,
+  salaryDistribution,
   lowerLabel,
   indefiniteArticle,
   type Country,
@@ -88,6 +90,7 @@ export default async function SalaryPage({
     .slice(0, 6);
 
   const vsAvg = Math.round(((row.gross - stats.average) / stats.average) * 100);
+  const dist = salaryDistribution(id, c);
 
   const crumbs = [
     { href: "/", label: "Home" },
@@ -116,6 +119,24 @@ export default async function SalaryPage({
         ],
       },
       { "@type": "WebPage", url: abs(`/salary/${id}/${slug}`), name: `${occ.label} salary in ${c.name}` },
+      ...(dist
+        ? [
+            {
+              "@type": "Occupation",
+              name: occ.label,
+              occupationLocation: { "@type": "Country", name: c.name },
+              estimatedSalary: {
+                "@type": "MonetaryAmountDistribution",
+                name: `${occ.label} gross annual salary in ${c.name} (estimated)`,
+                currency: "USD",
+                duration: "P1Y",
+                percentile10: dist.p10,
+                median: dist.p50,
+                percentile90: dist.p90,
+              },
+            },
+          ]
+        : []),
     ],
   };
 
@@ -151,6 +172,12 @@ export default async function SalaryPage({
           ]}
         />
       </div>
+
+      {dist && (
+        <div className="mt-8">
+          <SalaryDistribution dist={dist} caption={`${occ.label} · ${c.name}`} />
+        </div>
+      )}
 
       <h2 className="mt-10 mb-3 text-lg font-bold tracking-tight">
         {c.name} vs. the world

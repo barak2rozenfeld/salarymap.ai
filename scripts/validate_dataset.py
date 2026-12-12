@@ -70,6 +70,13 @@ def main():
         v = o.get("usMedianUsd")
         if v is not None and (not isinstance(v, (int, float)) or v <= 0):
             errs.append(f"occupation {o['id']} usMedianUsd = {v} (must be null or > 0)")
+        sp = o.get("spread")
+        if sp is not None:
+            seq = [sp.get(k) for k in ("p10", "p25", "p50", "p75", "p90")]
+            if any(not isinstance(x, (int, float)) or x <= 0 for x in seq):
+                errs.append(f"occupation {o['id']} spread has a non-positive/missing percentile")
+            elif any(seq[i] > seq[i + 1] for i in range(4)):
+                errs.append(f"occupation {o['id']} spread percentiles not monotone: {seq}")
 
     null_sal = sum(1 for o in occ if o.get("usMedianUsd") is None)
     if null_sal:
