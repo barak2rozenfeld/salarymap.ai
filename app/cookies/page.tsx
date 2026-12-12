@@ -3,7 +3,7 @@ import Link from "next/link";
 import ContentShell from "@/components/ContentShell";
 import { abs, breadcrumbLd } from "@/lib/seo";
 
-const UPDATED = "December 9, 2026";
+const UPDATED = "December 12, 2026";
 const EMAIL = "hello@salarycompare.ai";
 
 export const metadata: Metadata = {
@@ -25,9 +25,9 @@ const ROWS = [
     who: "Not currently set",
   },
   {
-    type: "Advertising (planned — not active)",
-    purpose: "Would show and measure ads that keep the Site free. Not currently used; if enabled, loads only after you accept.",
-    who: "Not currently set",
+    type: "Advertising",
+    purpose: "Show and measure ads that keep the Site free. Loads only after you accept where consent is required (EEA/UK/Switzerland).",
+    who: "Google AdSense",
   },
 ];
 
@@ -52,10 +52,9 @@ export default function CookiePage() {
       <div className="mt-5 space-y-4 text-sm leading-relaxed text-text-muted">
         <p>
           Cookies are small files (and similar technologies such as local storage)
-          stored on your device. Today we use only essential local storage to run the
-          Site; we do <strong className="text-text">not</strong> currently use analytics
-          or advertising cookies. This policy explains what we use and how to control
-          it if that changes.
+          stored on your device. We use essential local storage to run the Site, and —
+          through Google AdSense — advertising cookies that load only after you consent
+          where required. This policy explains what we use and how to control it.
         </p>
 
         <h2 className="pt-2 text-lg font-bold text-text">Cookies we use</h2>
@@ -82,8 +81,8 @@ export default function CookiePage() {
 
         <h2 className="pt-2 text-lg font-bold text-text">Managing your consent</h2>
         <p>
-          When required (e.g. in the EEA, UK and Switzerland), any analytics and
-          advertising cookies would load{" "}
+          When required (e.g. in the EEA, UK and Switzerland), advertising and
+          analytics cookies load{" "}
           <strong className="text-text">only after you accept</strong> them via our
           consent banner. You can change or withdraw your choice at any time using the{" "}
           <strong className="text-text">Cookie settings</strong> link in the footer —

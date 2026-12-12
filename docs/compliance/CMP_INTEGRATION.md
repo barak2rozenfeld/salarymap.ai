@@ -1,7 +1,15 @@
-# CMP Integration Plan (prepared — NOT activated)
+# CMP Integration Plan
 
-Date: 2026-12-09. For when the owner decides to enable AdSense. Nothing here is
-live; no ad/analytics/CMP code ships until the owner explicitly approves.
+> **STATUS: ACTIVATED 2026-12-12.** AdSense is enabled
+> (`NEXT_PUBLIC_ADSENSE_ENABLED=true` in Vercel), and Google's certified CMP is
+> live (Privacy & messaging → GDPR + CCPA messages, both "1 active"). The old
+> self-built placeholder `components/ConsentBanner.tsx` has been **removed**;
+> Google's CMP is now the single consent UI, and the footer "Cookie settings"
+> control reopens it via `googlefc.showRevocationMessage()`
+> (`components/CookieSettingsButton.tsx`). Privacy & Cookie pages updated to
+> describe advertising as active. The plan below is retained for reference.
+
+Date: 2026-12-09. For when the owner decides to enable AdSense.
 
 ## Why a certified CMP is required
 For personalized advertising to users in the **EEA, UK and Switzerland**, Google

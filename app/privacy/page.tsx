@@ -73,26 +73,24 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p>
-          We do <strong className="text-text">not</strong> currently use analytics or
-          advertising cookies, and we do not serve ads on the Site at this time. The
-          sections below describe what would apply <em>if</em> we enable these in
-          future — in which case non-essential cookies would load only after you
-          consent.
+          We display advertising through <strong className="text-text">Google AdSense</strong>{" "}
+          (see below), which — together with its partners — may set advertising cookies
+          and process device identifiers. In the EEA, UK, Switzerland and other regions
+          where required, these non-essential advertising cookies load only after you
+          consent via our consent banner. We do not run a separate analytics product.
         </p>
 
         <h2 className="pt-2 text-lg font-bold text-text">How we use information</h2>
         <ul className="list-disc space-y-1 ps-5">
           <li>To operate, maintain and improve the Site;</li>
           <li>To remember your preferences and consent choices;</li>
-          <li>If enabled in future (with your consent): to understand aggregate usage, and to display advertising that keeps the Site free.</li>
+          <li>With your consent (where required): to display advertising via Google AdSense, which keeps the Site free.</li>
         </ul>
 
         <h2 className="pt-2 text-lg font-bold text-text">Advertising &amp; Google AdSense</h2>
         <p>
-          <strong className="text-text">We do not currently serve ads.</strong> If we
-          introduce advertising in future, we plan to use{" "}
-          <strong className="text-text">Google AdSense</strong>, and this section will
-          apply. Google and its
+          <strong className="text-text">We use Google AdSense</strong> to display
+          advertising, which keeps the Site free. Google and its
           partners may use cookies and device identifiers to serve ads based on your
           visits to this and other sites. Google&apos;s use of advertising cookies
           enables it and its partners to serve ads to you. You can learn more and opt
