@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContentShell from "@/components/ContentShell";
 import { COUNTRIES, OCCUPATIONS, DATASET_META } from "@/lib/data";
-import { abs, breadcrumbLd } from "@/lib/seo";
+import { abs, breadcrumbLd, OPERATOR } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "About SalaryCompare.ai",
@@ -36,7 +36,8 @@ export default function AboutPage() {
           tool that visualises and compares salaries across{" "}
           {OCCUPATIONS.length} professions and {COUNTRIES.length} countries — in
           the context of cost of living and quality of life. Our goal is to make
-          global pay easy to understand at a glance, for anyone, anywhere.
+          global pay easy to understand at a glance, for anyone, anywhere. The Site is
+          operated by <strong className="text-text">{OPERATOR.name}</strong> ({OPERATOR.country}).
         </p>
 
         <h2 className="pt-2 text-lg font-bold text-text">How the numbers are built</h2>

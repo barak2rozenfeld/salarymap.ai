@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import CookieSettingsButton from "./CookieSettingsButton";
 import CurrencySwitcher from "./CurrencySwitcher";
 import FxNote from "./FxNote";
+import { OPERATOR } from "@/lib/seo";
 
 export type Crumb = { href: string; label: string };
 
@@ -101,7 +102,7 @@ export default function ContentShell({
           Salary figures are modelled estimates built from public World Bank, UNDP and
           US BLS data — not individual offers. See each page for methodology.
         </p>
-        <p className="mt-2 text-text-muted/60">© {new Date().getFullYear()} SalaryCompare.ai</p>
+        <p className="mt-2 text-text-muted/60">© {new Date().getFullYear()} {OPERATOR.name} · SalaryCompare.ai</p>
       </footer>
     </main>
   );

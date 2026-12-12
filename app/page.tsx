@@ -20,7 +20,7 @@ export default function Home() {
   );
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-3xl px-4 py-5 sm:py-8">
+    <main className="mx-auto min-h-dvh w-full max-w-3xl px-4 py-5 sm:py-8 lg:max-w-6xl">
       <JsonLd />
       {/* top bar */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2 px-1">

@@ -1,6 +1,17 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://salarycompare.ai";
 
+/**
+ * Site operator / GDPR data controller. A named individual is an acceptable
+ * controller identity; this is the single source of truth used across the
+ * legal pages and footers. Update here to change it everywhere.
+ */
+export const OPERATOR = {
+  name: "Barak Rozenfeld",
+  country: "Israel",
+  email: "hello@salarycompare.ai",
+} as const;
+
 /** Absolute URL for canonical/OG/JSON-LD. `path` must start with "/". */
 export function abs(path: string): string {
   return `${SITE_URL}${path}`;

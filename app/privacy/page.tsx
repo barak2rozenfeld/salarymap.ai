@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContentShell from "@/components/ContentShell";
-import { abs, breadcrumbLd } from "@/lib/seo";
+import { abs, breadcrumbLd, OPERATOR } from "@/lib/seo";
 
-const UPDATED = "December 9, 2026";
-const EMAIL = "hello@salarycompare.ai";
+const UPDATED = "December 12, 2026";
+const EMAIL = OPERATOR.email;
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -38,6 +38,18 @@ export default function PrivacyPage() {
           <strong className="text-text">salarycompare.ai</strong> (the &quot;Site&quot;). We keep
           things minimal: we do not require an account and we do not sell your
           personal information.
+        </p>
+
+        <h2 className="pt-2 text-lg font-bold text-text">Who is responsible (data controller)</h2>
+        <p>
+          The Site is operated by{" "}
+          <strong className="text-text">{OPERATOR.name}</strong> ({OPERATOR.country}),
+          who is the data controller responsible for personal data processed through
+          the Site. You can contact the controller at{" "}
+          <a href={`mailto:${EMAIL}`} className="text-accent hover:underline">
+            {EMAIL}
+          </a>
+          .
         </p>
 
         <h2 className="pt-2 text-lg font-bold text-text">Information we collect</h2>

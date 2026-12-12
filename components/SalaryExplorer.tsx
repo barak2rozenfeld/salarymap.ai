@@ -307,8 +307,8 @@ export default function SalaryExplorer({
         </div>
       </header>
 
-      {/* field/domain filter — pick a whole field, not just one role */}
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      {/* field/domain filter — one compact, horizontally-scrollable row */}
+      <div className="mb-4 flex items-center gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <button
           onClick={() => pickField(null)}
           aria-pressed={field === null}
@@ -336,135 +336,142 @@ export default function SalaryExplorer({
         ))}
       </div>
 
-      {/* primary controls — occupation (+ compare-by) at the top for quick access */}
-      <div className={`mb-5 grid grid-cols-1 gap-3 ${view === "map" ? "sm:grid-cols-2" : ""}`}>
-        <Dropdown
-          caption={t("controls.occupation")}
-          value={occId}
-          options={occOptions}
-          onChange={setOccId}
-          searchable
-          searchPlaceholder={t("controls.search")}
-        />
-        {view === "map" && (
-          <Dropdown
-            caption={t("controls.compareBy")}
-            value={metricId}
-            options={METRICS.map((m) => ({ id: m.id, label: t(`metrics.${m.id}`) }))}
-            onChange={(id) => setMetricId(id as MetricId)}
-          />
-        )}
-      </div>
-
-      {/* country filter: toggle whole regions, then fine-tune individual countries */}
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <button
-          onClick={() => updateSelected(new Set(allOn ? [] : ALL_CODES))}
-          className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
-            allOn
-              ? "border-accent bg-accent text-bg"
-              : "border-border text-text-muted hover:border-accent/50 hover:text-text"
-          }`}
-        >
-          {t("regions.all")}
-          <span className={`ms-1.5 text-xs ${allOn ? "text-bg/70" : "text-text-muted/70"}`}>{selected.size}</span>
-        </button>
-        {regionChips.map((c) => (
-          <button
-            key={c.id}
-            onClick={() => toggleRegion(c.id)}
-            aria-pressed={c.state !== "off"}
-            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
-              c.state === "on"
-                ? "border-accent bg-accent text-bg"
-                : c.state === "partial"
-                  ? "border-accent/70 bg-accent/12 text-text"
-                  : "border-border text-text-muted hover:border-accent/50 hover:text-text"
-            }`}
-          >
-            {c.label}
-            <span className={`ms-1.5 text-xs ${c.state === "on" ? "text-bg/70" : "text-text-muted/70"}`}>
-              {c.state === "partial" ? `${c.on}/${c.total}` : c.total}
-            </span>
-          </button>
-        ))}
-        <button
-          onClick={() => setPickerOpen(true)}
-          className="shrink-0 rounded-full border border-dashed border-accent/50 px-3.5 py-1.5 text-sm font-semibold text-accent transition-colors hover:bg-accent/10"
-        >
-          + {t("picker.open")}
-        </button>
-      </div>
-
-      {/* your country — pick any country; shows its salary & global rank */}
-      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="w-full sm:max-w-xs">
-          <Dropdown
-            caption={t("you.label")}
-            value={youCode ?? ""}
-            placeholder={t("you.choose")}
-            options={countryOptions}
-            onChange={setYou}
-            searchable
-            searchPlaceholder={t("controls.search")}
-          />
-        </div>
-        {youCountry && (
-          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-accent/40 bg-accent/10 px-3 py-2 text-sm text-text">
-            <span aria-hidden>📍</span>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={flagUrl(youCountry.code)} alt="" width={20} height={14} className="flag-chip h-3.5 w-5" />
-            <span className="font-medium">{country(youCountry.code, youCountry.name)}</span>
-            {youRank > 0 && (
-              <span className="rounded-full bg-accent/20 px-2 py-0.5 text-xs font-semibold text-accent">
-                #{youRank} / {youTotal}
-              </span>
+      {/* desktop: controls sidebar + large viz · mobile/tablet: clean stack */}
+      <div className="lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-7">
+        {/* controls */}
+        <div className="flex flex-col gap-4 lg:sticky lg:top-4 lg:rounded-2xl lg:border lg:border-border/60 lg:bg-bg/20 lg:p-4">
+          {/* primary controls — occupation (+ compare-by) */}
+          <div className="flex flex-col gap-3">
+            <Dropdown
+              caption={t("controls.occupation")}
+              value={occId}
+              options={occOptions}
+              onChange={setOccId}
+              searchable
+              searchPlaceholder={t("controls.search")}
+            />
+            {view === "map" && (
+              <Dropdown
+                caption={t("controls.compareBy")}
+                value={metricId}
+                options={METRICS.map((m) => ({ id: m.id, label: t(`metrics.${m.id}`) }))}
+                onChange={(id) => setMetricId(id as MetricId)}
+              />
             )}
-            {youSalary != null && <span className="text-text-muted">{fmt(youSalary)}</span>}
+          </div>
+
+          {/* your country — pick any country; shows its salary & global rank */}
+          <div className="flex flex-col gap-2">
+            <Dropdown
+              caption={t("you.label")}
+              value={youCode ?? ""}
+              placeholder={t("you.choose")}
+              options={countryOptions}
+              onChange={setYou}
+              searchable
+              searchPlaceholder={t("controls.search")}
+            />
+            {youCountry && (
+              <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-accent/40 bg-accent/10 px-3 py-2 text-sm text-text">
+                <span aria-hidden>📍</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={flagUrl(youCountry.code)} alt="" width={20} height={14} className="flag-chip h-3.5 w-5" />
+                <span className="font-medium">{country(youCountry.code, youCountry.name)}</span>
+                {youRank > 0 && (
+                  <span className="rounded-full bg-accent/20 px-2 py-0.5 text-xs font-semibold text-accent">
+                    #{youRank} / {youTotal}
+                  </span>
+                )}
+                {youSalary != null && <span className="text-text-muted">{fmt(youSalary)}</span>}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const r = regionOf(youCountry.code);
+                    const next = new Set(selected);
+                    if (r) REGION_CODES[r].forEach((c) => next.add(c));
+                    else next.add(youCountry.code);
+                    updateSelected(next);
+                  }}
+                  title={t("you.focus")}
+                  className="ms-1 rounded-full border border-accent/50 px-2.5 py-0.5 text-xs font-semibold text-accent transition-colors hover:bg-accent/20"
+                >
+                  {t("you.addRegion")}
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* country filter: toggle whole regions, then fine-tune individuals */}
+          <div className="flex flex-wrap items-center gap-2">
             <button
-              type="button"
-              onClick={() => {
-                const r = regionOf(youCountry.code);
-                const next = new Set(selected);
-                if (r) REGION_CODES[r].forEach((c) => next.add(c));
-                else next.add(youCountry.code);
-                updateSelected(next);
-              }}
-              title={t("you.focus")}
-              className="ms-1 rounded-full border border-accent/50 px-2.5 py-0.5 text-xs font-semibold text-accent transition-colors hover:bg-accent/20"
+              onClick={() => updateSelected(new Set(allOn ? [] : ALL_CODES))}
+              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                allOn
+                  ? "border-accent bg-accent text-bg"
+                  : "border-border text-text-muted hover:border-accent/50 hover:text-text"
+              }`}
             >
-              {t("you.addRegion")}
+              {t("regions.all")}
+              <span className={`ms-1.5 text-xs ${allOn ? "text-bg/70" : "text-text-muted/70"}`}>{selected.size}</span>
+            </button>
+            {regionChips.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => toggleRegion(c.id)}
+                aria-pressed={c.state !== "off"}
+                className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                  c.state === "on"
+                    ? "border-accent bg-accent text-bg"
+                    : c.state === "partial"
+                      ? "border-accent/70 bg-accent/12 text-text"
+                      : "border-border text-text-muted hover:border-accent/50 hover:text-text"
+                }`}
+              >
+                {c.label}
+                <span className={`ms-1.5 text-xs ${c.state === "on" ? "text-bg/70" : "text-text-muted/70"}`}>
+                  {c.state === "partial" ? `${c.on}/${c.total}` : c.total}
+                </span>
+              </button>
+            ))}
+            <button
+              onClick={() => setPickerOpen(true)}
+              className="shrink-0 rounded-full border border-dashed border-accent/50 px-3.5 py-1.5 text-sm font-semibold text-accent transition-colors hover:bg-accent/10"
+            >
+              + {t("picker.open")}
             </button>
           </div>
-        )}
-      </div>
-
-      {countries.length === 0 ? (
-        <div className="flex h-[300px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border text-center">
-          <span className="text-3xl" aria-hidden>🌍</span>
-          <p className="max-w-xs text-sm text-text-muted">{t("picker.empty")}</p>
-          <button
-            onClick={() => updateSelected(new Set(ALL_CODES))}
-            className="rounded-full border border-accent/60 px-4 py-1.5 text-sm font-semibold text-accent transition-colors hover:bg-accent/10"
-          >
-            {t("picker.selectAll")}
-          </button>
         </div>
-      ) : view === "map" ? (
-        <ScatterChart points={points} metric={metric} youCode={youCode} />
-      ) : view === "ranking" ? (
-        <SalaryBars points={ranking} />
-      ) : (
-        <ValueBars rows={table} />
-      )}
 
-      {countries.length > 0 && <StatCards stats={stats} />}
+        {/* visualization + readouts */}
+        <div className="mt-5 min-w-0 lg:mt-0">
+          {countries.length === 0 ? (
+            <div className="flex h-[300px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border text-center">
+              <span className="text-3xl" aria-hidden>🌍</span>
+              <p className="max-w-xs text-sm text-text-muted">{t("picker.empty")}</p>
+              <button
+                onClick={() => updateSelected(new Set(ALL_CODES))}
+                className="rounded-full border border-accent/60 px-4 py-1.5 text-sm font-semibold text-accent transition-colors hover:bg-accent/10"
+              >
+                {t("picker.selectAll")}
+              </button>
+            </div>
+          ) : view === "map" ? (
+            <ScatterChart points={points} metric={metric} youCode={youCode} />
+          ) : view === "ranking" ? (
+            <SalaryBars points={ranking} />
+          ) : (
+            <ValueBars rows={table} />
+          )}
 
-      <InsightSummary occupation={occLabel} points={points} metricLabel={metricLabel} higherIsBetter={metric.higherIsBetter} article={article ? article[0].toUpperCase() + article.slice(1) : ""} />
+          {countries.length > 0 && <StatCards stats={stats} />}
 
-      <DataTable rows={table} />
+          <InsightSummary occupation={occLabel} points={points} metricLabel={metricLabel} higherIsBetter={metric.higherIsBetter} article={article ? article[0].toUpperCase() + article.slice(1) : ""} />
 
-      <FxNote className="mt-2" />
+          <DataTable rows={table} />
+
+          <FxNote className="mt-2" />
+        </div>
+      </div>
 
       {!embedded && <AdSlot className="mt-6" />}
 
