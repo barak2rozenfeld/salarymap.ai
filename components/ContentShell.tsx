@@ -4,6 +4,7 @@ import CookieSettingsButton from "./CookieSettingsButton";
 import CurrencySwitcher from "./CurrencySwitcher";
 import FxNote from "./FxNote";
 import { OPERATOR } from "@/lib/seo";
+import { APP_VERSION, APP_RELEASE_DATE } from "@/lib/version";
 
 export type Crumb = { href: string; label: string };
 
@@ -119,6 +120,7 @@ export default function ContentShell({
           for details.
         </p>
         <p className="mt-2 text-text-muted/60">© {new Date().getFullYear()} {OPERATOR.name} · SalaryCompare.ai</p>
+        <p className="mt-1 text-text-muted/50">Version {APP_VERSION} · Released {APP_RELEASE_DATE}</p>
       </footer>
     </main>
   );

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { DATASET_META } from "@/lib/data";
 import { OPERATOR } from "@/lib/seo";
+import { APP_VERSION, APP_RELEASE_DATE } from "@/lib/version";
 import { useI18n } from "./LocaleProvider";
 import CookieSettingsButton from "./CookieSettingsButton";
 
@@ -36,6 +37,7 @@ export default function SiteFooter() {
       {t("footer.note")} ·{" "}
       <span className="text-text-muted/70">{t("footer.updated", { date: updated })}</span>
       <p className="mt-2 text-text-muted/60">© {new Date().getFullYear()} {OPERATOR.name} · SalaryCompare.ai</p>
+      <p className="mt-1 text-text-muted/50">Version {APP_VERSION} · Released {APP_RELEASE_DATE}</p>
     </footer>
   );
 }
