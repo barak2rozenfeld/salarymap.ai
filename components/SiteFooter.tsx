@@ -7,6 +7,8 @@ import { useI18n } from "./LocaleProvider";
 import CookieSettingsButton from "./CookieSettingsButton";
 
 const LINKS = [
+  { href: "/guides", label: "Guides" },
+  { href: "/methodology", label: "Methodology" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },

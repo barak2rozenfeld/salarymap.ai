@@ -35,12 +35,18 @@ export default function ContentShell({
           SalaryCompare<span className="text-accent">.ai</span>
         </Link>
         <div className="flex items-center gap-3">
-          <nav className="flex items-center gap-4 text-sm text-text-muted">
+          <nav className="flex flex-wrap items-center gap-4 text-sm text-text-muted">
             <Link href="/professions" className="transition-colors hover:text-text">
               Professions
             </Link>
             <Link href="/countries" className="transition-colors hover:text-text">
               Countries
+            </Link>
+            <Link href="/guides" className="transition-colors hover:text-text">
+              Guides
+            </Link>
+            <Link href="/methodology" className="transition-colors hover:text-text">
+              Methodology
             </Link>
           </nav>
           <CurrencySwitcher />
@@ -81,6 +87,12 @@ export default function ContentShell({
           <Link href="/countries" className="transition-colors hover:text-text">
             All countries
           </Link>
+          <Link href="/guides" className="transition-colors hover:text-text">
+            Guides
+          </Link>
+          <Link href="/methodology" className="transition-colors hover:text-text">
+            Methodology
+          </Link>
           <Link href="/about" className="transition-colors hover:text-text">
             About
           </Link>
@@ -99,8 +111,12 @@ export default function ContentShell({
           <CookieSettingsButton />
         </nav>
         <p className="mt-4 leading-relaxed text-text-muted/70">
-          Salary figures are modelled estimates built from public World Bank, UNDP and
-          US BLS data — not individual offers. See each page for methodology.
+          Salary figures are modelled estimates built from public World Bank, UNDP,
+          ILOSTAT and US BLS data — not individual offers. See our{" "}
+          <Link href="/methodology" className="text-accent hover:underline">
+            methodology
+          </Link>{" "}
+          for details.
         </p>
         <p className="mt-2 text-text-muted/60">© {new Date().getFullYear()} {OPERATOR.name} · SalaryCompare.ai</p>
       </footer>

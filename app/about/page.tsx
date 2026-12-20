@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContentShell from "@/components/ContentShell";
-import { COUNTRIES, OCCUPATIONS, DATASET_META } from "@/lib/data";
+import Sources from "@/components/Sources";
+import { COUNTRIES, OCCUPATIONS } from "@/lib/data";
 import { abs, breadcrumbLd, OPERATOR } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "About SalaryCompare.ai",
   description:
-    "What SalaryCompare.ai is, how the salary estimates are built from public World Bank, UNDP and US BLS data, and how to read them.",
+    "What SalaryCompare.ai is, how the salary estimates are built from public World Bank, UNDP, ILOSTAT and US BLS data, and how to read them.",
   alternates: { canonical: "/about" },
 };
 
@@ -44,29 +45,18 @@ export default function AboutPage() {
         <p>
           Figures are <strong className="text-text">modelled estimates</strong>,
           not individual job offers. We start from official US occupational wage
-          medians and scale them per country using national income levels, then
-          layer in cost-of-living and quality-of-life indices. In short:
-        </p>
-        <p className="rounded-xl border border-border bg-surface/50 px-4 py-3 font-mono text-xs text-text">
-          {DATASET_META.methodology}
+          medians (US BLS OEWS), scale them per country using World Bank national
+          income levels, adjust occupation-group gaps with ILOSTAT ISCO-08
+          earnings where available, and layer in cost-of-living and
+          quality-of-life indices. See our{" "}
+          <Link href="/methodology" className="text-accent hover:underline">
+            full methodology
+          </Link>{" "}
+          for details and limitations.
         </p>
 
         <h2 className="pt-2 text-lg font-bold text-text">Our data sources</h2>
-        <ul className="list-disc space-y-1 ps-5">
-          {DATASET_META.sources.map((s) => (
-            <li key={s.id}>
-              <a
-                href={s.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent hover:underline"
-              >
-                {s.name}
-              </a>{" "}
-              <span className="text-text-muted/70">— {s.license}</span>
-            </li>
-          ))}
-        </ul>
+        <Sources />
 
         <h2 className="pt-2 text-lg font-bold text-text">How to read the estimates</h2>
         <p>
@@ -91,13 +81,21 @@ export default function AboutPage() {
 
         <h2 className="pt-2 text-lg font-bold text-text">How we stay free</h2>
         <p>
-          SalaryCompare.ai is free to use and is intended to be supported by advertising
-          in future (not currently active). We don&apos;t sell your data,
-          require an account, or hide data behind a paywall. See our{" "}
+          SalaryCompare.ai is free to use and supported by advertising so we can
+          keep our salary explorer and guides free to access. We don&apos;t
+          require an account or hide data behind a paywall. Read our{" "}
+          <Link href="/methodology" className="text-accent hover:underline">
+            Methodology
+          </Link>
+          ,{" "}
+          <Link href="/guides" className="text-accent hover:underline">
+            Salary Guides
+          </Link>
+          ,{" "}
           <Link href="/privacy" className="text-accent hover:underline">
             Privacy Policy
           </Link>{" "}
-          and{" "}
+          (including advertising and privacy choices) and{" "}
           <Link href="/cookies" className="text-accent hover:underline">
             Cookie Policy
           </Link>

@@ -58,6 +58,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    robots: { index: false, follow: true },
     alternates: { canonical: `/salary/${id}/${c.code.toLowerCase()}` },
     openGraph: { title, description, url: `/salary/${id}/${c.code.toLowerCase()}` },
   };
