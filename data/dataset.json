@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-15T01:01:34Z",
+    "generatedAt": "2026-12-21T14:38:53Z",
     "currency": "USD",
     "measure": "gross annual; US medians (BLS) scaled by national income level",
     "methodology": "Headline salary(occupation, country) = US median annual wage (BLS OEWS 2023) × income_factor × local_price_level — estimated market pay in USD at the country's price level. income_factor = GNI per capita PPP (World Bank) relative to the US; local_price_level = World Bank relative price level (US = 1.0), also shown as the cost-of-living index (US = 60). The 'real value' (purchasing-power) figure removes the price level: US median × income_factor. Quality of life = UNDP HDI × 100. All per-country, per-occupation values are ESTIMATES, not directly measured; because one US wage is scaled by national economics, the country ranking is similar across professions.",
@@ -35,10 +35,10 @@
     {
       "code": "CH",
       "name": "Switzerland",
-      "incomeFactor": 1.1074,
+      "incomeFactor": 1.1073,
       "costOfLiving": 66,
       "qualityOfLife": 97,
-      "gniPppUsd": 94430,
+      "gniPppUsd": 94420,
       "hdi": 0.967,
       "years": {
         "gni": 2024,
@@ -61,10 +61,10 @@
     {
       "code": "DK",
       "name": "Denmark",
-      "incomeFactor": 0.9796,
+      "incomeFactor": 0.9954,
       "costOfLiving": 53,
       "qualityOfLife": 95,
-      "gniPppUsd": 83530,
+      "gniPppUsd": 84880,
       "hdi": 0.952,
       "years": {
         "gni": 2024,
@@ -74,10 +74,10 @@
     {
       "code": "AU",
       "name": "Australia",
-      "incomeFactor": 0.8162,
+      "incomeFactor": 0.8189,
       "costOfLiving": 54,
       "qualityOfLife": 95,
-      "gniPppUsd": 69600,
+      "gniPppUsd": 69830,
       "hdi": 0.946,
       "years": {
         "gni": 2024,
@@ -100,10 +100,10 @@
     {
       "code": "NL",
       "name": "Netherlands",
-      "incomeFactor": 0.9905,
+      "incomeFactor": 0.9835,
       "costOfLiving": 48,
       "qualityOfLife": 95,
-      "gniPppUsd": 84460,
+      "gniPppUsd": 83860,
       "hdi": 0.946,
       "years": {
         "gni": 2024,
@@ -126,10 +126,10 @@
     {
       "code": "GB",
       "name": "United Kingdom",
-      "incomeFactor": 0.7297,
+      "incomeFactor": 0.7287,
       "costOfLiving": 51,
       "qualityOfLife": 94,
-      "gniPppUsd": 62220,
+      "gniPppUsd": 62140,
       "hdi": 0.94,
       "years": {
         "gni": 2024,
@@ -139,10 +139,10 @@
     {
       "code": "SE",
       "name": "Sweden",
-      "incomeFactor": 0.8756,
+      "incomeFactor": 0.8826,
       "costOfLiving": 48,
       "qualityOfLife": 95,
-      "gniPppUsd": 74660,
+      "gniPppUsd": 75260,
       "hdi": 0.952,
       "years": {
         "gni": 2024,
@@ -152,10 +152,10 @@
     {
       "code": "FI",
       "name": "Finland",
-      "incomeFactor": 0.7633,
+      "incomeFactor": 0.7638,
       "costOfLiving": 49,
       "qualityOfLife": 94,
-      "gniPppUsd": 65090,
+      "gniPppUsd": 65130,
       "hdi": 0.942,
       "years": {
         "gni": 2024,
@@ -165,10 +165,10 @@
     {
       "code": "IE",
       "name": "Ireland",
-      "incomeFactor": 1.2404,
+      "incomeFactor": 1.2403,
       "costOfLiving": 48,
       "qualityOfLife": 95,
-      "gniPppUsd": 105770,
+      "gniPppUsd": 105760,
       "hdi": 0.95,
       "years": {
         "gni": 2024,
@@ -191,10 +191,10 @@
     {
       "code": "IL",
       "name": "Israel",
-      "incomeFactor": 0.668,
+      "incomeFactor": 0.6691,
       "costOfLiving": 57,
       "qualityOfLife": 92,
-      "gniPppUsd": 56960,
+      "gniPppUsd": 57050,
       "hdi": 0.915,
       "years": {
         "gni": 2024,
@@ -217,10 +217,10 @@
     {
       "code": "ES",
       "name": "Spain",
-      "incomeFactor": 0.6793,
+      "incomeFactor": 0.6789,
       "costOfLiving": 37,
       "qualityOfLife": 91,
-      "gniPppUsd": 57920,
+      "gniPppUsd": 57890,
       "hdi": 0.911,
       "years": {
         "gni": 2024,
@@ -230,10 +230,10 @@
     {
       "code": "PT",
       "name": "Portugal",
-      "incomeFactor": 0.6044,
+      "incomeFactor": 0.5722,
       "costOfLiving": 34,
       "qualityOfLife": 87,
-      "gniPppUsd": 51540,
+      "gniPppUsd": 48790,
       "hdi": 0.874,
       "years": {
         "gni": 2024,
@@ -243,10 +243,10 @@
     {
       "code": "FR",
       "name": "France",
-      "incomeFactor": 0.7474,
+      "incomeFactor": 0.7449,
       "costOfLiving": 44,
       "qualityOfLife": 91,
-      "gniPppUsd": 63730,
+      "gniPppUsd": 63520,
       "hdi": 0.91,
       "years": {
         "gni": 2024,
@@ -256,10 +256,10 @@
     {
       "code": "IT",
       "name": "Italy",
-      "incomeFactor": 0.729,
+      "incomeFactor": 0.7289,
       "costOfLiving": 39,
       "qualityOfLife": 91,
-      "gniPppUsd": 62160,
+      "gniPppUsd": 62150,
       "hdi": 0.906,
       "years": {
         "gni": 2024,
@@ -269,10 +269,10 @@
     {
       "code": "NO",
       "name": "Norway",
-      "incomeFactor": 1.2777,
+      "incomeFactor": 1.2463,
       "costOfLiving": 51,
       "qualityOfLife": 97,
-      "gniPppUsd": 108950,
+      "gniPppUsd": 106270,
       "hdi": 0.966,
       "years": {
         "gni": 2024,
@@ -295,10 +295,10 @@
     {
       "code": "BE",
       "name": "Belgium",
-      "incomeFactor": 0.8852,
+      "incomeFactor": 0.8858,
       "costOfLiving": 46,
       "qualityOfLife": 94,
-      "gniPppUsd": 75480,
+      "gniPppUsd": 75530,
       "hdi": 0.942,
       "years": {
         "gni": 2024,
@@ -334,10 +334,10 @@
     {
       "code": "KR",
       "name": "South Korea",
-      "incomeFactor": 0.7263,
+      "incomeFactor": 0.7285,
       "costOfLiving": 36,
       "qualityOfLife": 93,
-      "gniPppUsd": 61930,
+      "gniPppUsd": 62120,
       "hdi": 0.929,
       "years": {
         "gni": 2024,
@@ -347,10 +347,10 @@
     {
       "code": "PL",
       "name": "Poland",
-      "incomeFactor": 0.581,
+      "incomeFactor": 0.5837,
       "costOfLiving": 29,
       "qualityOfLife": 88,
-      "gniPppUsd": 49540,
+      "gniPppUsd": 49770,
       "hdi": 0.881,
       "years": {
         "gni": 2024,
@@ -360,10 +360,10 @@
     {
       "code": "CZ",
       "name": "Czechia",
-      "incomeFactor": 0.654,
+      "incomeFactor": 0.6583,
       "costOfLiving": 33,
       "qualityOfLife": 90,
-      "gniPppUsd": 55770,
+      "gniPppUsd": 56130,
       "hdi": 0.895,
       "years": {
         "gni": 2024,
@@ -373,10 +373,10 @@
     {
       "code": "GR",
       "name": "Greece",
-      "incomeFactor": 0.5032,
+      "incomeFactor": 0.5047,
       "costOfLiving": 33,
       "qualityOfLife": 89,
-      "gniPppUsd": 42910,
+      "gniPppUsd": 43040,
       "hdi": 0.893,
       "years": {
         "gni": 2024,
@@ -386,10 +386,10 @@
     {
       "code": "AE",
       "name": "United Arab Emirates",
-      "incomeFactor": 0.9574,
-      "costOfLiving": 38,
+      "incomeFactor": 0.9798,
+      "costOfLiving": 39,
       "qualityOfLife": 94,
-      "gniPppUsd": 81640,
+      "gniPppUsd": 83550,
       "hdi": 0.937,
       "years": {
         "gni": 2024,
@@ -412,10 +412,10 @@
     {
       "code": "IN",
       "name": "India",
-      "incomeFactor": 0.1241,
+      "incomeFactor": 0.1247,
       "costOfLiving": 15,
       "qualityOfLife": 64,
-      "gniPppUsd": 10580,
+      "gniPppUsd": 10630,
       "hdi": 0.644,
       "years": {
         "gni": 2024,
@@ -425,10 +425,10 @@
     {
       "code": "CN",
       "name": "China",
-      "incomeFactor": 0.3161,
+      "incomeFactor": 0.3165,
       "costOfLiving": 29,
       "qualityOfLife": 79,
-      "gniPppUsd": 26950,
+      "gniPppUsd": 26990,
       "hdi": 0.788,
       "years": {
         "gni": 2024,
@@ -438,10 +438,10 @@
     {
       "code": "BR",
       "name": "Brazil",
-      "incomeFactor": 0.2535,
+      "incomeFactor": 0.2548,
       "costOfLiving": 28,
       "qualityOfLife": 76,
-      "gniPppUsd": 21620,
+      "gniPppUsd": 21730,
       "hdi": 0.76,
       "years": {
         "gni": 2024,
@@ -451,10 +451,10 @@
     {
       "code": "MX",
       "name": "Mexico",
-      "incomeFactor": 0.2944,
+      "incomeFactor": 0.2951,
       "costOfLiving": 33,
       "qualityOfLife": 78,
-      "gniPppUsd": 25100,
+      "gniPppUsd": 25160,
       "hdi": 0.781,
       "years": {
         "gni": 2024,
@@ -464,10 +464,10 @@
     {
       "code": "ZA",
       "name": "South Africa",
-      "incomeFactor": 0.1779,
+      "incomeFactor": 0.1855,
       "costOfLiving": 24,
       "qualityOfLife": 72,
-      "gniPppUsd": 15170,
+      "gniPppUsd": 15820,
       "hdi": 0.717,
       "years": {
         "gni": 2024,
@@ -477,10 +477,10 @@
     {
       "code": "TR",
       "name": "Türkiye",
-      "incomeFactor": 0.522,
+      "incomeFactor": 0.523,
       "costOfLiving": 21,
       "qualityOfLife": 86,
-      "gniPppUsd": 44510,
+      "gniPppUsd": 44600,
       "hdi": 0.855,
       "years": {
         "gni": 2024,
@@ -490,10 +490,10 @@
     {
       "code": "AR",
       "name": "Argentina",
-      "incomeFactor": 0.3501,
+      "incomeFactor": 0.3497,
       "costOfLiving": 28,
       "qualityOfLife": 85,
-      "gniPppUsd": 29850,
+      "gniPppUsd": 29820,
       "hdi": 0.849,
       "years": {
         "gni": 2024,
@@ -555,10 +555,10 @@
     {
       "code": "IS",
       "name": "Iceland",
-      "incomeFactor": 0.9713,
+      "incomeFactor": 0.9694,
       "costOfLiving": 62,
       "qualityOfLife": 96,
-      "gniPppUsd": 82820,
+      "gniPppUsd": 82660,
       "hdi": 0.959,
       "years": {
         "gni": 2024,
@@ -594,10 +594,10 @@
     {
       "code": "LV",
       "name": "Latvia",
-      "incomeFactor": 0.5002,
+      "incomeFactor": 0.4994,
       "costOfLiving": 32,
       "qualityOfLife": 88,
-      "gniPppUsd": 42650,
+      "gniPppUsd": 42580,
       "hdi": 0.879,
       "years": {
         "gni": 2024,
@@ -646,10 +646,10 @@
     {
       "code": "RO",
       "name": "Romania",
-      "incomeFactor": 0.562,
+      "incomeFactor": 0.5647,
       "costOfLiving": 25,
       "qualityOfLife": 83,
-      "gniPppUsd": 47920,
+      "gniPppUsd": 48150,
       "hdi": 0.827,
       "years": {
         "gni": 2024,
@@ -659,10 +659,10 @@
     {
       "code": "BG",
       "name": "Bulgaria",
-      "incomeFactor": 0.4673,
+      "incomeFactor": 0.472,
       "costOfLiving": 13,
       "qualityOfLife": 80,
-      "gniPppUsd": 39850,
+      "gniPppUsd": 40250,
       "hdi": 0.799,
       "years": {
         "gni": 2024,
@@ -672,10 +672,10 @@
     {
       "code": "HR",
       "name": "Croatia",
-      "incomeFactor": 0.5829,
+      "incomeFactor": 0.5765,
       "costOfLiving": 29,
       "qualityOfLife": 88,
-      "gniPppUsd": 49700,
+      "gniPppUsd": 49160,
       "hdi": 0.878,
       "years": {
         "gni": 2024,
@@ -698,10 +698,10 @@
     {
       "code": "QA",
       "name": "Qatar",
-      "incomeFactor": 1.4349,
+      "incomeFactor": 1.3188,
       "costOfLiving": 36,
       "qualityOfLife": 88,
-      "gniPppUsd": 122350,
+      "gniPppUsd": 112450,
       "hdi": 0.875,
       "years": {
         "gni": 2024,
@@ -724,10 +724,10 @@
     {
       "code": "MY",
       "name": "Malaysia",
-      "incomeFactor": 0.4399,
+      "incomeFactor": 0.4406,
       "costOfLiving": 18,
       "qualityOfLife": 81,
-      "gniPppUsd": 37510,
+      "gniPppUsd": 37570,
       "hdi": 0.807,
       "years": {
         "gni": 2024,
@@ -789,10 +789,10 @@
     {
       "code": "MA",
       "name": "Morocco",
-      "incomeFactor": 0.1206,
+      "incomeFactor": 0.1213,
       "costOfLiving": 24,
       "qualityOfLife": 70,
-      "gniPppUsd": 10280,
+      "gniPppUsd": 10340,
       "hdi": 0.698,
       "years": {
         "gni": 2024,
@@ -867,10 +867,10 @@
     {
       "code": "CY",
       "name": "Cyprus",
-      "incomeFactor": 0.6591,
+      "incomeFactor": 0.6666,
       "costOfLiving": 37,
       "qualityOfLife": 91,
-      "gniPppUsd": 56200,
+      "gniPppUsd": 56840,
       "hdi": 0.907,
       "years": {
         "gni": 2024,
@@ -880,10 +880,10 @@
     {
       "code": "MT",
       "name": "Malta",
-      "incomeFactor": 0.7194,
+      "incomeFactor": 0.6627,
       "costOfLiving": 38,
       "qualityOfLife": 92,
-      "gniPppUsd": 61340,
+      "gniPppUsd": 56510,
       "hdi": 0.915,
       "years": {
         "gni": 2024,
@@ -893,10 +893,10 @@
     {
       "code": "RS",
       "name": "Serbia",
-      "incomeFactor": 0.3609,
+      "incomeFactor": 0.3614,
       "costOfLiving": 25,
       "qualityOfLife": 80,
-      "gniPppUsd": 30770,
+      "gniPppUsd": 30820,
       "hdi": 0.805,
       "years": {
         "gni": 2024,
@@ -919,10 +919,10 @@
     {
       "code": "UY",
       "name": "Uruguay",
-      "incomeFactor": 0.4031,
+      "incomeFactor": 0.4027,
       "costOfLiving": 40,
       "qualityOfLife": 83,
-      "gniPppUsd": 34370,
+      "gniPppUsd": 34340,
       "hdi": 0.83,
       "years": {
         "gni": 2024,
@@ -932,10 +932,10 @@
     {
       "code": "PA",
       "name": "Panama",
-      "incomeFactor": 0.4598,
+      "incomeFactor": 0.4616,
       "costOfLiving": 28,
       "qualityOfLife": 82,
-      "gniPppUsd": 39210,
+      "gniPppUsd": 39360,
       "hdi": 0.82,
       "years": {
         "gni": 2024,
@@ -971,10 +971,10 @@
     {
       "code": "OM",
       "name": "Oman",
-      "incomeFactor": 0.4619,
+      "incomeFactor": 0.4634,
       "costOfLiving": 29,
       "qualityOfLife": 82,
-      "gniPppUsd": 39390,
+      "gniPppUsd": 39510,
       "hdi": 0.819,
       "years": {
         "gni": 2024,
@@ -1075,10 +1075,10 @@
     {
       "code": "AL",
       "name": "Albania",
-      "incomeFactor": 0.3108,
+      "incomeFactor": 0.3107,
       "costOfLiving": 26,
       "qualityOfLife": 79,
-      "gniPppUsd": 26500,
+      "gniPppUsd": 26490,
       "hdi": 0.789,
       "years": {
         "gni": 2024,
@@ -1088,10 +1088,10 @@
     {
       "code": "MK",
       "name": "North Macedonia",
-      "incomeFactor": 0.3005,
+      "incomeFactor": 0.3239,
       "costOfLiving": 21,
       "qualityOfLife": 76,
-      "gniPppUsd": 25620,
+      "gniPppUsd": 27620,
       "hdi": 0.765,
       "years": {
         "gni": 2024,
@@ -1101,10 +1101,10 @@
     {
       "code": "BA",
       "name": "Bosnia and Herzegovina",
-      "incomeFactor": 0.2944,
+      "incomeFactor": 0.2945,
       "costOfLiving": 22,
       "qualityOfLife": 78,
-      "gniPppUsd": 25100,
+      "gniPppUsd": 25110,
       "hdi": 0.779,
       "years": {
         "gni": 2024,
@@ -1127,10 +1127,10 @@
     {
       "code": "GE",
       "name": "Georgia",
-      "incomeFactor": 0.2986,
+      "incomeFactor": 0.291,
       "costOfLiving": 20,
       "qualityOfLife": 81,
-      "gniPppUsd": 25460,
+      "gniPppUsd": 24810,
       "hdi": 0.814,
       "years": {
         "gni": 2024,
@@ -1140,10 +1140,10 @@
     {
       "code": "AM",
       "name": "Armenia",
-      "incomeFactor": 0.2586,
-      "costOfLiving": 22,
+      "incomeFactor": 0.2585,
+      "costOfLiving": 23,
       "qualityOfLife": 79,
-      "gniPppUsd": 22050,
+      "gniPppUsd": 22040,
       "hdi": 0.786,
       "years": {
         "gni": 2024,
@@ -1153,10 +1153,10 @@
     {
       "code": "AZ",
       "name": "Azerbaijan",
-      "incomeFactor": 0.2847,
+      "incomeFactor": 0.2846,
       "costOfLiving": 17,
       "qualityOfLife": 76,
-      "gniPppUsd": 24280,
+      "gniPppUsd": 24270,
       "hdi": 0.76,
       "years": {
         "gni": 2024,
@@ -1244,10 +1244,10 @@
     {
       "code": "TT",
       "name": "Trinidad and Tobago",
-      "incomeFactor": 0.4198,
+      "incomeFactor": 0.4211,
       "costOfLiving": 31,
       "qualityOfLife": 81,
-      "gniPppUsd": 35800,
+      "gniPppUsd": 35910,
       "hdi": 0.814,
       "years": {
         "gni": 2024,
@@ -1257,10 +1257,10 @@
     {
       "code": "MN",
       "name": "Mongolia",
-      "incomeFactor": 0.1996,
+      "incomeFactor": 0.2082,
       "costOfLiving": 21,
       "qualityOfLife": 74,
-      "gniPppUsd": 17020,
+      "gniPppUsd": 17750,
       "hdi": 0.741,
       "years": {
         "gni": 2024,
@@ -1296,10 +1296,10 @@
     {
       "code": "UZ",
       "name": "Uzbekistan",
-      "incomeFactor": 0.1482,
+      "incomeFactor": 0.1697,
       "costOfLiving": 16,
       "qualityOfLife": 73,
-      "gniPppUsd": 12640,
+      "gniPppUsd": 14470,
       "hdi": 0.727,
       "years": {
         "gni": 2024,
@@ -1322,10 +1322,10 @@
     {
       "code": "IQ",
       "name": "Iraq",
-      "incomeFactor": 0.1706,
-      "costOfLiving": 25,
+      "incomeFactor": 0.1539,
+      "costOfLiving": 26,
       "qualityOfLife": 67,
-      "gniPppUsd": 14550,
+      "gniPppUsd": 13120,
       "hdi": 0.673,
       "years": {
         "gni": 2024,
@@ -1335,10 +1335,10 @@
     {
       "code": "SN",
       "name": "Senegal",
-      "incomeFactor": 0.0564,
-      "costOfLiving": 20,
+      "incomeFactor": 0.0645,
+      "costOfLiving": 21,
       "qualityOfLife": 52,
-      "gniPppUsd": 4810,
+      "gniPppUsd": 5500,
       "hdi": 0.517,
       "years": {
         "gni": 2024,
@@ -1348,10 +1348,10 @@
     {
       "code": "UG",
       "name": "Uganda",
-      "incomeFactor": 0.0374,
+      "incomeFactor": 0.0375,
       "costOfLiving": 20,
       "qualityOfLife": 55,
-      "gniPppUsd": 3190,
+      "gniPppUsd": 3200,
       "hdi": 0.55,
       "years": {
         "gni": 2024,
@@ -1387,10 +1387,10 @@
     {
       "code": "BW",
       "name": "Botswana",
-      "incomeFactor": 0.2376,
+      "incomeFactor": 0.2374,
       "costOfLiving": 22,
       "qualityOfLife": 71,
-      "gniPppUsd": 20260,
+      "gniPppUsd": 20240,
       "hdi": 0.708,
       "years": {
         "gni": 2024,
@@ -1413,10 +1413,10 @@
     {
       "code": "FJ",
       "name": "Fiji",
-      "incomeFactor": 0.1702,
+      "incomeFactor": 0.1709,
       "costOfLiving": 25,
       "qualityOfLife": 73,
-      "gniPppUsd": 14510,
+      "gniPppUsd": 14570,
       "hdi": 0.729,
       "years": {
         "gni": 2024,
@@ -1491,10 +1491,10 @@
     {
       "code": "IR",
       "name": "Iran",
-      "incomeFactor": 0.2328,
+      "incomeFactor": 0.2329,
       "costOfLiving": 100,
       "qualityOfLife": 78,
-      "gniPppUsd": 19850,
+      "gniPppUsd": 19860,
       "hdi": 0.78,
       "years": {
         "gni": 2024,
@@ -1504,10 +1504,10 @@
     {
       "code": "LB",
       "name": "Lebanon",
-      "incomeFactor": 0.1383,
-      "costOfLiving": 23,
+      "incomeFactor": 0.1311,
+      "costOfLiving": 28,
       "qualityOfLife": 72,
-      "gniPppUsd": 11790,
+      "gniPppUsd": 11180,
       "hdi": 0.723,
       "years": {
         "gni": 2024,
@@ -1530,10 +1530,10 @@
     {
       "code": "BT",
       "name": "Bhutan",
-      "incomeFactor": 0.1964,
+      "incomeFactor": 0.1971,
       "costOfLiving": 14,
       "qualityOfLife": 68,
-      "gniPppUsd": 16750,
+      "gniPppUsd": 16810,
       "hdi": 0.681,
       "years": {
         "gni": 2024,
@@ -1543,10 +1543,10 @@
     {
       "code": "MV",
       "name": "Maldives",
-      "incomeFactor": 0.2724,
-      "costOfLiving": 31,
+      "incomeFactor": 0.2755,
+      "costOfLiving": 30,
       "qualityOfLife": 76,
-      "gniPppUsd": 23230,
+      "gniPppUsd": 23490,
       "hdi": 0.762,
       "years": {
         "gni": 2024,
@@ -1621,10 +1621,10 @@
     {
       "code": "MU",
       "name": "Mauritius",
-      "incomeFactor": 0.4098,
+      "incomeFactor": 0.4436,
       "costOfLiving": 23,
       "qualityOfLife": 80,
-      "gniPppUsd": 34940,
+      "gniPppUsd": 37830,
       "hdi": 0.796,
       "years": {
         "gni": 2024,
@@ -1673,10 +1673,10 @@
     {
       "code": "GA",
       "name": "Gabon",
-      "incomeFactor": 0.2419,
-      "costOfLiving": 23,
+      "incomeFactor": 0.2428,
+      "costOfLiving": 25,
       "qualityOfLife": 69,
-      "gniPppUsd": 20630,
+      "gniPppUsd": 20700,
       "hdi": 0.693,
       "years": {
         "gni": 2024,
@@ -1699,10 +1699,10 @@
     {
       "code": "BJ",
       "name": "Benin",
-      "incomeFactor": 0.0516,
+      "incomeFactor": 0.061,
       "costOfLiving": 20,
       "qualityOfLife": 50,
-      "gniPppUsd": 4400,
+      "gniPppUsd": 5200,
       "hdi": 0.504,
       "years": {
         "gni": 2024,
@@ -1725,10 +1725,10 @@
     {
       "code": "PG",
       "name": "Papua New Guinea",
-      "incomeFactor": 0.0537,
+      "incomeFactor": 0.0536,
       "costOfLiving": 36,
       "qualityOfLife": 57,
-      "gniPppUsd": 4580,
+      "gniPppUsd": 4570,
       "hdi": 0.568,
       "years": {
         "gni": 2024,
